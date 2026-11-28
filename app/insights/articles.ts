@@ -22,6 +22,95 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "auto-work-instruction-s-completion-criteria-cannot-observed",
+    "slug": "recording-unobservable-completion-criterion-closing-task",
+    "category": "3PL & Warehousing",
+    "title": "Recording an Unobservable Completion Criterion Before Closing a Task",
+    "description": "How to hold a task open when its stated completion criterion cannot be checked at the location where the work is done.",
+    "excerpt": "When a completion criterion cannot be observed, record the specific gap and the confirming party instead of closing the task on a substitute check.",
+    "keywords": [
+      "unobservable completion criterion",
+      "task close hold",
+      "missing confirmation record",
+      "instruction scope gap",
+      "linked resolution record"
+    ],
+    "publishedAt": "2026-11-30",
+    "modifiedAt": "2026-11-30",
+    "readTime": "5 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "If the stated completion criterion cannot be observed at the task location, the instruction should be treated as unresolved rather than satisfied by the nearest available check.",
+      "The unresolved item should name the specific missing criterion and the party able to confirm it, and any later confirmation should stay linked to that open item.",
+      "Work already performed under the ambiguous criterion should be recorded separately from the balance held pending confirmation."
+    ],
+    "sources": [],
+    "keyAnswer": "A task should not be closed on a substitute check when the instruction's completion criterion cannot be observed where the work happens. The gap should name the exact criterion and the party able to confirm it, and completed work should be kept separate from the balance awaiting that confirmation.",
+    "sections": [
+      {
+        "heading": "Why a nearby check is not the stated completion criterion",
+        "paragraphs": [
+          "A work instruction often names a completion criterion that cannot be seen or measured at the point where the task is carried out. The criterion might depend on a document held elsewhere, a decision made by another team, or a condition that only becomes visible after the task location has changed. When that happens, the nearest available check is not the same as the stated criterion. Counting cartons on a dock, for example, does not confirm that a client has approved the contents for release if the instruction requires that approval.",
+          "Treating the nearest check as satisfaction creates a record that looks complete but is not. The instruction should be treated as unresolved rather than satisfied by the nearest available check. This is a record-keeping decision, not a judgment about whether the work was done well. The task remains open because the specific condition named in the instruction has not been observed at the task location, and no substitute observation can stand in for it."
+        ]
+      },
+      {
+        "heading": "Naming the exact missing criterion and confirming party",
+        "paragraphs": [
+          "An unresolved item is only useful if it says what is missing and who can supply it. The record should name the specific missing criterion in the words of the instruction, not a paraphrase that drifts toward whatever check was available. If the instruction requires a signed release from a named client contact, the open item should say so. If it requires a measurement taken at a different site, the open item should identify that measurement and where it is taken.",
+          "The record should also name the party able to confirm the criterion. That party might be a client contact, a quality reviewer, a carrier representative, or another internal team. Naming the party does not mean the task owner must chase the confirmation immediately; it means the open item has a clear owner for resolution. The unresolved item should name the specific missing criterion and the party able to confirm it, and any later confirmation should stay linked to that open item. A note that says only \"pending confirmation\" leaves the next person to reconstruct what was needed and from whom."
+        ],
+        "bullets": [
+          "State the criterion as written in the instruction, not as the check that happened to be available.",
+          "Identify the party who can confirm the criterion and how that confirmation is expected to arrive.",
+          "Keep the open item visible in the task record rather than in a separate informal note."
+        ]
+      },
+      {
+        "heading": "Separating work done from work held pending confirmation",
+        "paragraphs": [
+          "Work performed under an ambiguous criterion should not be blended with the balance that is waiting. If part of a task can proceed while the unobservable criterion is outstanding, the record should show what was done and what remains held. Work already performed under the ambiguous criterion should be recorded separately from the balance held pending confirmation. This separation matters when the task is reviewed later, because it shows which units or steps were completed and which were not.",
+          "The separation also affects how the task is reported. A task with completed work and a held balance is not the same as a task with no work done, and it is not the same as a closed task. Recording the completed portion separately keeps the physical work visible without implying that the instruction as a whole has been satisfied. The held balance should remain clearly associated with the missing criterion so that a later reviewer can see why it was not closed."
+        ]
+      },
+      {
+        "heading": "Linking the later confirmation to the original open item",
+        "paragraphs": [
+          "When the confirming party eventually supplies the missing confirmation, that confirmation should attach to the original open item rather than arriving as a new, unrelated record. A confirmation that is filed separately can leave the original task looking unresolved even though the condition has been met, or can be applied to the wrong task if similar work is underway. The link should preserve the identity of the open item, the criterion it named, and the party who confirmed it.",
+          "The linked record also supports a clean close. Once the confirmation is attached, the task can be closed with a traceable path from the original instruction to the evidence that satisfied it. If the confirmation arrives in a different form than expected, or covers only part of the held balance, the open item should remain open for the remainder rather than being closed on a partial match. The goal is a record that shows what was required, what was observed, and who confirmed it, without relying on memory or informal messages."
+        ]
+      },
+      {
+        "heading": "Questions to ask before closing a task with an unobservable criterion",
+        "paragraphs": [
+          "Before a task is closed, a reviewer should be able to answer a few practical questions from the record alone. What exactly did the instruction require as completion? Can that requirement be observed at the task location, and if not, who can confirm it? What work has already been done, and what balance is held? Where is the confirmation linked, and does it match the original open item?",
+          "These questions are useful during handovers, audits, and routine reviews. They also help when an instruction is revised, because a clear open item shows which parts of the original instruction were satisfied and which were not. A task that cannot answer these questions should remain open until the record is complete, even if the physical work appears finished."
+        ],
+        "bullets": [
+          "Does the record name the criterion in the instruction's own terms?",
+          "Is the confirming party identified, and is the expected form of confirmation stated?",
+          "Are completed work and held balance recorded separately?",
+          "Is the later confirmation linked to the original open item rather than filed elsewhere?"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Can a task be closed if the missing confirmation is expected soon?",
+        "answer": "The task should remain open until the confirmation is actually recorded and linked to the open item. An expected confirmation is not the same as an observed one, and closing early removes the visibility that the open item was meant to preserve."
+      },
+      {
+        "question": "What if the confirming party never responds?",
+        "answer": "The open item should remain visible with the named criterion and party. The record can note that confirmation is outstanding, but it should not be closed on a substitute check. Escalation or revision of the instruction is a separate decision that should be recorded against the open item."
+      },
+      {
+        "question": "Does this apply when only part of the task depends on the unobservable criterion?",
+        "answer": "Yes. The portion of work that can proceed should be recorded as completed, and the balance held pending confirmation should be recorded separately. The task as a whole stays open until the held balance is resolved or the instruction is revised."
+      }
+    ],
+    "searchIntent": "When a work instruction's completion criteria cannot be observed at the task location, what should be recorded before the task is treated as finished?"
+  },
+  {
     "briefId": "multi-piece-parcel-counts",
     "slug": "checking-multi-piece-shipment-one-order-has-several-labels",
     "category": "Fulfillment",
