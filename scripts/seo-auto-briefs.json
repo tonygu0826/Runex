@@ -1,7 +1,7 @@
 {
   "version": 1,
   "refillPending": true,
-  "consecutiveFailures": 1,
+  "consecutiveFailures": 0,
   "briefs": [
     {
       "id": "auto-should-putaway-task-recorded-only-part-received-quantity",
@@ -559,7 +559,53 @@
         "at": "2026-11-26T22:18:09.385Z",
         "rationale": "Grounded in handover-continuity (state completed, remaining, next party confirms) and permissions-boundaries (extension beyond approved scope needs further recorded decision). The decision—a handover that distinguishes confirmed scope, confirming party, and unconfirmed remainder so the next party does not extend work—is distinct from existing handover briefs (warehouse-shift-task-continuity, held-stock handover) and approval-ceiling briefs, which cover task-step continuity and quantity/time/cost limits rather than partly confirmed instruction scope."
       }
+    },
+    {
+      "id": "auto-two-records-share-same-reference-text-come-different",
+      "area": "Matching a repeated business reference across two source records before treating them as one entity",
+      "readerQuestion": "When two records share the same reference text but come from different senders, what should be checked before treating them as the same shipment or order?",
+      "evidence": [
+        "The shared reference should be read together with its owner, sender or original source, since matching text alone does not establish that two records describe the same entity.",
+        "The records should be checked for which entity each identifier stands for — physical item, package, shipment, order or business reference — before one is allowed to stand for the other.",
+        "If the source context cannot be reconciled, the records should remain separate and the discrepancy flagged rather than merged on the strength of the matching text."
+      ],
+      "foundationRefs": [
+        "reference-context",
+        "entity-identity",
+        "exception-resolution"
+      ],
+      "reviewedPlan": {
+        "briefId": "auto-two-records-share-same-reference-text-come-different",
+        "title": "Checking Shared Reference Text Across Records From Different Senders",
+        "description": "Matching reference text from different senders is checked against its owner and entity type before two records are treated as one.",
+        "excerpt": "Shared reference text is not enough: check the owner, sender and entity type before merging two records into one shipment or order.",
+        "keywords": [
+          "shared reference text",
+          "reference owner and sender",
+          "entity identity check",
+          "matching text not proof",
+          "unreconciled records kept separate"
+        ],
+        "keyAnswer": "When two records share reference text but come from different senders, the reference should be read with its owner, sender or original source, because matching text alone does not establish that they describe the same entity. Each identifier should also be checked for which entity it stands for, so one does not silently stand for a different one. If the source context cannot be reconciled, the records should stay separate and the discrepancy flagged rather than merged.",
+        "operationalBasis": [
+          "The shared reference should be read together with its owner, sender or original source, since matching text alone does not establish that two records describe the same entity.",
+          "The records should be checked for which entity each identifier stands for — physical item, package, shipment, order or business reference — before one is allowed to stand for the other.",
+          "If the source context cannot be reconciled, the records should remain separate and the discrepancy flagged rather than merged on the strength of the matching text."
+        ],
+        "searchIntent": "When two records share the same reference text but come from different senders, what should be checked before treating them as the same shipment or order?",
+        "outline": [
+          "Reading the reference with its owner and sender",
+          "Checking which entity each identifier represents",
+          "Deciding whether the records describe the same entity",
+          "Keeping unreconciled records separate and flagged"
+        ]
+      },
+      "review": {
+        "approved": true,
+        "model": "deepseek-v4-flash",
+        "at": "2026-11-28T20:54:09.050Z",
+        "rationale": "Each evidence statement is a reasonable conditional deduction from the cited foundation: reference-context (matching text alone does not establish same entity; retain owner/sender), entity-identity (one identifier should not silently stand for a different entity), and exception-resolution (unresolved discrepancy should remain flagged rather than erased). The decision—whether two records from different senders sharing reference text describe the same shipment/order—is a distinct operational check not covered by published briefs (which address alias mapping, order-import deduplication, and receipt-reference splits but not cross-sender reference-text identity reconciliation). No invented external facts, platform rules, or numeric limits."
+      }
     }
-  ],
-  "lastFailure": "No automatic brief was approved after 6 requests. auto-work-instruction-revised-while-task-partly-done-should: Evidence is reasonably grounded in instruction-revisions and partial-completion. However, the decision overlaps heavily with published coverage: kit-instruction-revisions (introducing a revised instruction after assembly started, separating earlier-version units and separately authorising rework) and order-edit-version-control (version and transition boundary, completed versus open). The core answer—identify completed vs open work, record version and transition boundary, treat reclassification/rework separately—is essentially the same framework already published, with only wording and entity framing changed.; auto-operational-event-arrives-after-newer-verified-event: Evidence is grounded in event-order and evidence-provenance. But the decision duplicates published coverage: out-of-order-events (preserve event time and received time, do not overwrite newer status solely because an older event arrived last, retain late update for investigation) and event-order guidance. The proposed answer adds only a generic 'record the specific information still needed' step, which is not a materially distinct decision framework.; auto-task-handed-over-after-instruction-revision-should-party: Evidence is grounded in instruction-scope and handover-continuity. However, it overlaps with published warehouse-shift-task-continuity (handover states completed step, next action, references, receiver confirms condition) and with the approved handover/instruction-scope briefs, plus the instruction-revision coverage. The combination of 'state version in force, separate completed/remaining, receiver confirms scope, escalate excess scope' is a recombination of existing published frameworks rather than a distinct useful decision.\nWhen a client disputes a handling charge, what should be checked to separate a quantity-basis error from a rate-reference error before any correction?: A new brief must cite 2-6 distinct approved foundation IDs.; auto-stock-record-corrected-after-count-should-correction-not: Evidence is a reasonable deduction from physical-record-alignment and exception-resolution, but the decision is already covered by the published brief auto-correction-approved-should-approval-state-whether-stock, which asks the same question (whether a correction approval also permits physical movement) with nearly identical evidence. This is a wording/ID variant, not a distinct decision.; auto-reported-warehouse-figure-challenged-should-checked-came: Evidence is well grounded in evidence-provenance and reporting-boundaries, but the decision overlaps existing coverage: proof-of-delivery-corrections (cite the version reviewed, keep original distinguishable) and auto-two-exception-reports-show-different-counts-same-issue (trace before treating a figure as meaningful). The 'trace to originating record and flag if unsupported' framing is a recombination of these rather than a new operational decision.\nHow can a hypothetical worked example show the difference between a completed quantity and an outstanding balance without being read as a real result?: Article contains unsupported wording: \"customer result\". Remove or rewrite that claim without replacing it with another absolute or unsourced claim.; auto-specified-packing-material-unavailable-should-confirmed: Evidence is reasonably grounded in material-configuration, instruction-scope and exception-resolution. However, the decision is not distinct: the published brief 'packing-material-equivalence' already covers confirming an alternative packing material against the function and dimensions required by the current instruction, rejecting appearance-based substitution, and identifying the accepted alternative in the work instruction. This candidate restates that framework (function/configuration check, hold if unconfirmed, record the deviation) with only wording changes and a generic 'record material used' step, which is not a new operational decision.; auto-packing-run-starts-should-checked-confirm-material-hand: Evidence is grounded in material-configuration, instruction-revisions and evidence-provenance. But the core decision—confirming material configuration against the current instruction before use and holding when unconfirmed—overlaps the published 'packing-material-equivalence' brief. The added pre-run timing and recording against the instruction version in force are generic applications of instruction-revisions rather than a distinct useful decision; the answer framework remains the same material-equivalence check. Also overlaps the first candidate, which covers the same configuration-versus-appearance confirmation."
+  ]
 }
