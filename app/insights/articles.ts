@@ -22,6 +22,73 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "supplier-overdelivery-instructions",
+    "slug": "separating-overdelivered-units-accepted-receipt",
+    "category": "3PL & Warehousing",
+    "title": "Separating Overdelivered Units From an Accepted Receipt",
+    "description": "How to record units presented above the expected quantity so the accepted receipt balance stays distinct from the extra units.",
+    "excerpt": "Record the expected quantity apart from the additional units presented, and keep the instruction for extras linked to the supplier reference.",
+    "keywords": [
+      "overdelivery record",
+      "expected versus additional units",
+      "extra units instruction",
+      "supplier reference link",
+      "accepted receipt balance"
+    ],
+    "publishedAt": "2026-12-01",
+    "modifiedAt": "2026-12-01",
+    "readTime": "4 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "An overdelivery record should distinguish the expected quantity from the additional units actually presented.",
+      "Accepting the expected balance should not silently approve ownership or billing of the extra units.",
+      "The instruction for extra units should be linked to the supplier reference and the overdelivery quantity."
+    ],
+    "sources": [],
+    "keyAnswer": "An overdelivery record should distinguish the expected quantity from the additional units actually presented, so the accepted receipt balance stays separate from the extras. Accepting the expected balance should not silently approve ownership or billing of the extra units, and the instruction for those units should be linked to the supplier reference and the overdelivery quantity.",
+    "sections": [
+      {
+        "heading": "Recording expected quantity apart from units presented",
+        "paragraphs": [
+          "When a delivery arrives with more units than the expected quantity, the receiving record should not simply show a single total. The expected quantity and the additional units actually presented are two different facts, and each needs its own place in the record. The expected quantity is the figure the receipt was built around; the additional units are what was physically observed beyond that figure. Keeping them separate from the start prevents the extra units from being absorbed into the accepted balance without a decision.",
+          "A practical way to do this is to record the expected quantity as the baseline, then log the overdelivery as a distinct observation with its own quantity. The observation should note that the units were presented above the expected amount, without implying that they are approved for ownership or billing. This separation matters because the accepted receipt balance should reflect only what was expected and accepted, while the extra units remain visible as an open item until an instruction is recorded."
+        ]
+      },
+      {
+        "heading": "Why accepting the expected balance is not approval of extras",
+        "paragraphs": [
+          "Accepting the expected balance is a routine step: the warehouse confirms that the expected quantity arrived and can be processed. That acceptance should not be read as approval of the additional units. The extra units are a separate question involving ownership, billing and the supplier's instruction. If the receipt record treats the total presented as accepted, the extras can quietly become part of the accepted balance, and the distinction between what was expected and what was extra is lost.",
+          "The operational risk is that the extra units may later be billed, stored or dispatched without a clear decision. To avoid this, the acceptance of the expected balance should be recorded as a distinct event, and the overdelivery should remain flagged as unresolved. The record should make clear that accepting the expected quantity does not extend to the extras, so anyone reading the receipt later can see that the additional units still await an instruction."
+        ]
+      },
+      {
+        "heading": "Linking the extra-units instruction to the supplier reference",
+        "paragraphs": [
+          "Once the overdelivery is recorded, the next step is to obtain and record an instruction for the extra units. That instruction should be linked to the supplier reference and to the overdelivery quantity, so the decision is traceable to the specific delivery and the specific units involved. Without that link, an instruction can become detached from the physical units it applies to, and later questions about ownership or billing become difficult to resolve.",
+          "The instruction might be to return the units, hold them pending a decision, or accept them under a separate arrangement. Whatever the outcome, the record should show the supplier reference, the overdelivery quantity and the instruction itself. This keeps the extra units visible as a distinct item with its own history, rather than allowing them to merge into the accepted receipt balance. The link also supports reconciliation if the supplier later queries the delivery."
+        ]
+      },
+      {
+        "heading": "Keeping the overdelivery quantity visible until a decision is recorded",
+        "paragraphs": [
+          "The overdelivery quantity should remain visible in the record until a decision is recorded. It should not be closed or cleared simply because the expected balance was accepted. Visibility means that anyone reviewing the receipt can see that additional units were presented and that an instruction is still pending or has been recorded. This is particularly important when the receipt is used for billing or inventory purposes, because the extra units should not be counted as accepted stock without a decision.",
+          "A useful practice is to treat the overdelivery as an open item with its own status. The status might be pending instruction, instruction received, or resolved. The key point is that the overdelivery quantity stays distinct from the accepted receipt balance throughout. When a decision is finally recorded, it should reference the overdelivery record and the supplier reference, so the closure is traceable. Until then, the extra units remain visible and separate, which supports clear ownership and billing later."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Should the extra units be included in the accepted receipt balance if the supplier later says to keep them?",
+        "answer": "If the supplier instructs that the extra units are to be accepted, that decision should be recorded as a separate instruction linked to the overdelivery record. The accepted receipt balance can then be updated to reflect the additional units, but the link to the original overdelivery and supplier reference should be preserved so the history remains clear."
+      },
+      {
+        "question": "What if the overdelivery is discovered after the receipt has been closed?",
+        "answer": "The overdelivery should still be recorded as a distinct observation with its own quantity and supplier reference, even if the expected balance was already accepted. The record should note that the extra units were identified after acceptance, and the instruction for those units should be linked to the overdelivery record rather than retroactively changing the accepted balance without a decision."
+      }
+    ],
+    "searchIntent": "How should units delivered above the expected quantity be separated from an accepted receipt?"
+  },
+  {
     "briefId": "auto-work-instruction-s-completion-criteria-cannot-observed",
     "slug": "recording-unobservable-completion-criterion-closing-task",
     "category": "3PL & Warehousing",
