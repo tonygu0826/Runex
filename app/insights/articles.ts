@@ -22,6 +22,77 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "test-order-environment-boundaries",
+    "slug": "keeping-integration-test-orders-out-live-warehouse-queues",
+    "category": "3PL & Warehousing",
+    "title": "Keeping Integration Test Orders Out of Live Warehouse Queues",
+    "description": "A practical way to separate test order traffic from live picking and carrier label creation before it reaches operational queues.",
+    "excerpt": "Set an explicit environment boundary, mark test data at both ends, and confirm a test event cannot trigger a live dispatch task.",
+    "keywords": [
+      "integration test orders",
+      "test data environment boundary",
+      "live picking prevention",
+      "carrier label test traffic",
+      "acceptance testing dispatch task"
+    ],
+    "publishedAt": "2026-12-02",
+    "modifiedAt": "2026-12-02",
+    "readTime": "5 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "Test traffic should have an explicit environment boundary before it reaches operational queues.",
+      "A sample order should be identified as test data in both its sender and receiver records.",
+      "Acceptance testing should confirm that a test event cannot create an unintended live dispatch task."
+    ],
+    "sources": [],
+    "keyAnswer": "Test order traffic should pass through an explicit environment boundary before it reaches operational queues, so a test event is not treated as live warehouse work. A sample order should be identified as test data in both its sender and receiver records, and acceptance testing should confirm that a test event cannot create an unintended live dispatch task.",
+    "sections": [
+      {
+        "heading": "Where the environment boundary sits before operational queues",
+        "paragraphs": [
+          "An environment boundary is the point where test order traffic is separated from the systems and queues that drive live warehouse work. It should sit before any event can reach picking, packing, carrier label creation or dispatch. In practice, this means test orders should not be able to enter the same queue that warehouse staff use to release live work, even if the order data looks complete and valid.",
+          "The boundary can be implemented in different ways depending on the integration design. A separate test endpoint, a distinct message header, or a routing rule that sends test traffic to a non-operational queue are all examples of how the separation might be achieved. The important point is that the boundary is explicit and documented, not inferred from the content of the order. If the only thing distinguishing a test order from a live order is a note in a free-text field, the boundary is weak and should be reviewed.",
+          "A practical question for a buyer to ask is: where exactly does the test traffic stop? The answer should identify the system, the queue or the service that receives test orders and confirm that no downstream process treats those orders as live work. If the answer is unclear or relies on manual monitoring, the boundary may not be sufficient."
+        ]
+      },
+      {
+        "heading": "Marking test data in sender and receiver records",
+        "paragraphs": [
+          "A sample order should be identified as test data in both its sender and receiver records. This means the party sending the test order marks it as test data in a way that the receiving system can recognise, and the receiving system records that same identification. If only one side marks the order, the other side may treat it as live traffic, especially if the order is later replayed, retried or forwarded.",
+          "The marking should be part of the order record itself, not a separate note that can be lost. It should survive the order being stored, retrieved and passed between systems. A common failure is that the test flag is present in the original message but not carried into the warehouse management system's order record, so a later process sees only a normal order. The receiver should confirm that the test identification is stored and visible wherever the order can be viewed or acted on.",
+          "Buyers should ask how the test marking is represented and whether it is preserved through each step of the integration. They should also ask what happens if a test order is resubmitted or corrected: does the test identification remain attached, or does a new submission lose the flag? The answer helps show whether the boundary is robust or depends on a single point in the flow."
+        ]
+      },
+      {
+        "heading": "Checking that a test event cannot create a live dispatch task",
+        "paragraphs": [
+          "Acceptance testing should confirm that a test event cannot create an unintended live dispatch task. This is not the same as confirming that a test order is processed correctly in a test environment. It means testing the boundary itself: sending a test event and verifying that no live picking task, carrier label request or dispatch instruction is generated in the operational system.",
+          "The test should cover the paths that could plausibly create live work. For example, if a test order is submitted with a valid shipping service and a real-looking address, does the system still hold it at the boundary? If a test event is retried after a timeout, does the retry remain test traffic? If a test order is cancelled or amended, do those events also stay outside the live queue? Each of these scenarios should be checked against the same boundary rule.",
+          "A useful acceptance test records what was sent, what the receiver recorded, and what operational queues were checked. The result should show that the test event was identified as test data at both ends and that no live dispatch task appeared. If the test cannot demonstrate this, the boundary should be treated as unconfirmed rather than assumed to work."
+        ]
+      },
+      {
+        "heading": "What acceptance testing should demonstrate before go-live",
+        "paragraphs": [
+          "Before go-live, acceptance testing should demonstrate three things: that test traffic passes through an explicit environment boundary, that test data is marked in both sender and receiver records, and that a test event cannot create an unintended live dispatch task. These are related but distinct checks, and each should be evidenced rather than inferred from a successful test order in a sandbox.",
+          "The testing should include the cases most likely to cross the boundary. A test order that looks exactly like a live order, a test order that is retried, and a test order that is amended after submission are all worth checking. The goal is not to exhaust every possible scenario but to show that the boundary holds when the test data is realistic and when normal integration behaviours such as retries occur.",
+          "Buyers should ask for the test evidence, not just a statement that testing was completed. The evidence should identify the test order, the marking used, the systems involved and the operational queues checked. It should also state what would happen if a test order were mistakenly released: is there a way to recognise and remove it before it creates a live label or pick task? Having a recovery step is not a substitute for a working boundary, but it is a reasonable question to ask."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Can a test order be safely processed in the live warehouse system if it is clearly labelled?",
+        "answer": "Labelling alone is not the same as an environment boundary. A test order that enters the live system may still create picking tasks or carrier label requests if any downstream process does not recognise the label. The safer approach is to keep test traffic outside operational queues entirely and to verify that boundary through acceptance testing."
+      },
+      {
+        "question": "What should we check if a test order is retried after a timeout?",
+        "answer": "A retry should remain test traffic. The retry should carry the same test identification as the original submission, and the receiver should record it as test data. Acceptance testing should include a retry scenario to confirm that the boundary is not bypassed when the integration retries a message."
+      }
+    ],
+    "searchIntent": "How should integration test orders be kept from creating live picking or carrier labels?"
+  },
+  {
     "briefId": "supplier-overdelivery-instructions",
     "slug": "separating-overdelivered-units-accepted-receipt",
     "category": "3PL & Warehousing",
