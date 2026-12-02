@@ -1,7 +1,7 @@
 {
   "version": 1,
   "refillPending": true,
-  "consecutiveFailures": 0,
+  "consecutiveFailures": 1,
   "briefs": [
     {
       "id": "auto-should-putaway-task-recorded-only-part-received-quantity",
@@ -654,5 +654,6 @@
         "rationale": "Every evidence statement is a reasonable conditional deduction from the cited foundations: hypothetical-examples supports treating a worked example as an illustration with stated assumptions rather than a result, and material-configuration supports checking required function and configuration before substitution and leaving unmatched substitutions unconfirmed. The decision—how a reader should guard against adopting a material substitution by analogy from a worked example—is distinct from the published packing-material-equivalence brief (which addresses confirming an alternative against the current instruction) and from other approved briefs; it targets the reader's use of illustrative examples, a decision not otherwise covered."
       }
     }
-  ]
+  ],
+  "lastFailure": "No automatic brief was approved after 5 requests. When a warehouse data exchange is retried, how should the sender tell accepted business processing apart from a merely successful transmission?: A new brief must cite 2-6 distinct approved foundation IDs.; auto-revised-work-instruction-arrives-mid-task-should-work: Evidence is a reasonable conditional deduction from instruction-revisions and partial-completion, but the decision is already covered by the published brief kit-instruction-revisions (revised kit instruction version, effective work-order boundary, units assembled under earlier version, separately authorised rework), which addresses introducing a revision after work has started and separating completed from open work. This candidate restates that framework with generic wording rather than a distinct operational decision.; auto-operational-event-arrives-after-later-event-was-already: Evidence is well grounded in event-order and evidence-provenance, but the same decision is already published as out-of-order-events (preserve event and received time, late event must not overwrite newer status solely on arrival order, retain late update for investigation). This candidate is a near-identical restatement with no new operational distinction.\nInvalid review reason: use 20-800 characters.\nWhen a stock total combines units recorded in different pack levels, what should be checked before the total is reconciled or reported?: A new brief must cite 2-6 distinct approved foundation IDs.; When a specified packing material is unavailable, what should be confirmed about a proposed substitute's configuration before it is used on affected units?: Topic overlaps with existing article \"Confirming an Alternative Packing Material Before It Replaces the Specified One\": the title, keywords and search intent are too similar. Choose another editorial brief or a materially different search intent.; When a handling charge covers work completed on only part of a task's units, what quantity basis should the charge state?: A new brief must cite 2-6 distinct approved foundation IDs."
 }
