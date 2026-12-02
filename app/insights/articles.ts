@@ -22,6 +22,174 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "lot-selection-priorities",
+    "slug": "specifying-which-lot-pick-picking-instruction",
+    "category": "3PL & Warehousing",
+    "title": "Specifying Which Lot to Pick in a Picking Instruction",
+    "description": "A method for stating lot preference, customer restriction and substitution rules in a picking instruction.",
+    "excerpt": "Name a permitted lot preference or a required lot, separate rotation defaults from customer restrictions, and record any substitution instruction.",
+    "keywords": [
+      "lot selection picking instruction",
+      "permitted lot preference",
+      "order-specific lot restriction",
+      "default rotation preference",
+      "recorded substitution instruction"
+    ],
+    "publishedAt": "2026-12-04",
+    "modifiedAt": "2026-12-04",
+    "readTime": "5 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "A picking instruction should specify the choice among available product lots through a permitted lot preference or a specifically required lot.",
+      "A default rotation preference should be distinguished from an order-specific customer restriction.",
+      "An exception to the requested lot selection should require a recorded instruction before substitution."
+    ],
+    "sources": [],
+    "keyAnswer": "A picking instruction should state the choice among available lots either as a permitted lot preference or as a specifically required lot. A default rotation preference should be kept distinct from an order-specific customer restriction. Where the requested lot cannot be used, a recorded instruction should exist before any substitution is made.",
+    "sections": [
+      {
+        "heading": "Choosing between a permitted preference and a required lot",
+        "paragraphs": [
+          "When several lots of the same product are available, the picking instruction needs to say how the picker should choose among them. The first decision is whether the instruction expresses a permitted preference or a specifically required lot. A permitted preference tells the picker which lot is preferred but leaves room to use another available lot if the preferred one is not accessible or not sufficient for the quantity ordered. A required lot removes that discretion: the order should be picked from the named lot, and a different lot should not be used without a separate instruction.",
+          "The distinction matters because it changes what the picker is expected to do when the preferred lot is short. Under a permitted preference, the picker can complete the line from another available lot and note the lot actually used. Under a required lot, a shortfall should be treated as an exception rather than resolved by quietly switching lots. The instruction should make clear which of these two forms applies, and it should name the lot or the preference rule in a way that can be matched to the lots physically available at the pick face."
+        ],
+        "bullets": [
+          "State whether the instruction is a permitted preference or a required lot.",
+          "Name the preferred or required lot identifier as it appears on the stock record.",
+          "Say what the picker should do if the named lot cannot cover the ordered quantity."
+        ]
+      },
+      {
+        "heading": "Keeping rotation defaults apart from customer restrictions",
+        "paragraphs": [
+          "Many warehouses apply a default rotation preference, such as picking older stock first, so that stock does not age unnecessarily. That default is a general operating rule. It is not the same as an order-specific customer restriction, which may require a particular lot, a particular date characteristic or a particular supplier lot for that customer's order. The picking instruction should show both where they apply, but it should not blur them into a single instruction.",
+          "If the default rotation preference and the customer restriction point to different lots, the instruction should make the order-specific restriction take precedence and say so. A picker who sees only a rotation rule may reasonably choose the older lot, even when the customer's instruction names a different one. Separating the two in the instruction lets the picker see which rule governs the line and gives the warehouse a clear basis for explaining the lot that was picked. It also makes it easier to review whether a restriction was missed or whether the default was correctly overridden."
+        ],
+        "bullets": [
+          "Label the default rotation rule as a general preference, not an order-specific requirement.",
+          "Show any customer lot restriction as a separate line in the instruction.",
+          "State which rule applies when the two point to different lots."
+        ]
+      },
+      {
+        "heading": "What a recorded substitution instruction should contain",
+        "paragraphs": [
+          "Where the requested lot cannot be used, a recorded instruction should exist before any substitution is made. The record should identify the order or order line, the lot that was requested, the lot proposed as a substitute and the reason the requested lot could not be used. It should also identify who gave the instruction, so that a later review can trace the decision rather than relying on memory or an informal message.",
+          "The substitution record should be specific enough that the picker does not have to interpret it. A general note that a substitute is acceptable is weaker than a record naming the permitted substitute lot and any limits on its use. If the customer has not agreed to a substitute, the instruction should say that the line is to be held rather than picked from another lot. The record should stay linked to the order line so that the lot actually dispatched can be compared with the lot that was requested."
+        ],
+        "bullets": [
+          "Identify the order line, requested lot and proposed substitute lot.",
+          "Record the reason for the substitution and the party who authorised it.",
+          "State any limit on the substitute, such as a maximum quantity or a single permitted lot."
+        ]
+      },
+      {
+        "heading": "Checking the instruction against the lots actually available",
+        "paragraphs": [
+          "A lot instruction is only useful if it can be matched to the stock on hand at the time of picking. Before the instruction is released, the named lot should be checked against the available quantity in the pick location. If the lot is not present, or holds less than the ordered quantity, the instruction should be flagged rather than left for the picker to resolve at the shelf. This check is especially important for required lots, where a shortfall changes the order from a routine pick into an exception.",
+          "The check should also confirm that the lot identifier in the instruction matches the identifier on the stock record and on the physical label. Similar lot codes, or codes that differ only in a separator or a leading character, are a common source of mismatch. Where the instruction cannot be reconciled with the available lots, the line should be held and the discrepancy recorded, rather than picked from the nearest available lot. A short note on the check performed helps the next person understand why a line was held or why a particular lot was used."
+        ],
+        "bullets": [
+          "Compare the instructed lot with the quantity available in the pick location.",
+          "Confirm the lot identifier matches the stock record and the physical label.",
+          "Hold and record the line when the instruction cannot be matched to available stock."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Can a picking instruction include both a default rotation preference and a customer lot restriction?",
+        "answer": "Yes, provided the two are shown separately and the instruction states which one governs the line when they point to different lots. The customer restriction should be identifiable as an order-specific requirement rather than folded into the general rotation rule."
+      },
+      {
+        "question": "What should happen if the required lot is short at the time of picking?",
+        "answer": "The line should be treated as an exception rather than completed from another lot. A recorded substitution instruction should be obtained before any different lot is used, and the shortfall should be noted against the order line."
+      }
+    ],
+    "searchIntent": "How should the choice among several available product lots be specified in a picking instruction?"
+  },
+  {
+    "briefId": "freight-claim-document-bundle",
+    "slug": "assembling-shipment-evidence-freight-discrepancy-review",
+    "category": "Distribution",
+    "title": "Assembling Shipment Evidence for a Freight Discrepancy Review",
+    "description": "A method for tying dispatch, handoff and delivery evidence to one shipment and flagging gaps before resolution is requested.",
+    "excerpt": "Connect dispatch quantities, handoff observations and delivery evidence to one shipment, separate observed facts from explanations, and name missing evidence first.",
+    "keywords": [
+      "freight discrepancy evidence bundle",
+      "dispatch and handoff records",
+      "delivery evidence link",
+      "observed facts versus explanations",
+      "missing evidence before resolution"
+    ],
+    "publishedAt": "2026-12-03",
+    "modifiedAt": "2026-12-03",
+    "readTime": "5 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "A discrepancy bundle should connect the dispatch quantities, handoff observations and delivery evidence to one shipment.",
+      "Observed facts should be distinguished from proposed explanations for the discrepancy.",
+      "The document bundle should identify missing evidence before a resolution is requested."
+    ],
+    "sources": [],
+    "keyAnswer": "A discrepancy bundle should connect the dispatch quantities, handoff observations and delivery evidence to the same shipment reference. Observed facts should be kept separate from proposed explanations for the discrepancy, and the bundle should identify missing evidence before a resolution is requested.",
+    "sections": [
+      {
+        "heading": "Tying dispatch, handoff and delivery records to one shipment",
+        "paragraphs": [
+          "A freight discrepancy review begins with a single, stable shipment reference. Every record that describes what was sent, what changed hands and what arrived should carry that reference so the bundle can be read as one account rather than several unrelated documents. Dispatch records show the quantities and items the warehouse released. Handoff records show what a carrier or receiving party observed at the point of transfer. Delivery evidence shows what the recipient recorded on arrival. When these three layers share a shipment reference, a reviewer can follow the freight from origin to destination without guessing which document belongs to which movement.",
+          "Practical assembly means checking that each record names the same shipment, the same units and the same event it describes. A dispatch note that lists cartons but not the shipment reference, or a delivery receipt that names a different reference, creates a gap that should be resolved before the bundle is treated as complete. Where a record covers only part of a shipment, such as a partial collection or a split delivery, the bundle should show which portion it addresses and leave the balance visible rather than implying the whole shipment is covered."
+        ],
+        "bullets": [
+          "Confirm the shipment reference appears on dispatch, handoff and delivery records.",
+          "Check that quantities and item descriptions refer to the same units across records.",
+          "Note any record that covers only part of the shipment and state the portion it addresses."
+        ]
+      },
+      {
+        "heading": "Separating observed facts from proposed explanations",
+        "paragraphs": [
+          "A discrepancy bundle is stronger when it keeps what was observed apart from what someone thinks happened. An observation is a recorded fact: a count at handoff, a condition noted on a delivery receipt, a quantity stated on a dispatch document. An explanation is a proposed reason for the difference, such as a suggestion that cartons were misloaded or that a label was misread. Both can be useful, but they serve different purposes. Observations can be checked against one another; explanations invite agreement or disagreement and should not be presented as if they were established facts.",
+          "In practice, this means labelling each entry in the bundle according to its role. A handoff count belongs in the observed record. A note that a driver believed a pallet looked short belongs in a separate commentary or explanation section, clearly attributed and not merged into the factual account. This separation helps a reviewer see where the evidence actually conflicts and where the conflict is only apparent because an explanation has been treated as a finding. It also makes later corrections easier, because a changed explanation does not disturb the underlying observations."
+        ]
+      },
+      {
+        "heading": "Naming the missing evidence before requesting resolution",
+        "paragraphs": [
+          "Before a resolution is requested, the bundle should state what is missing. A gap might be a handoff record that was never completed, a delivery receipt without a signature or count, or a dispatch document that does not identify the units in question. Naming these gaps does two things: it prevents a reviewer from assuming the bundle is complete, and it gives the parties a clear list of what would strengthen the review. A bundle that silently omits a record is weaker than one that says plainly which record is absent and why it matters.",
+          "The missing-evidence list should be specific. Instead of noting that delivery evidence is incomplete, the bundle should identify which delivery event lacks a record and what that record would normally show. Where a gap cannot be filled, the bundle should say so and describe how the remaining evidence should be read in light of that gap. This keeps the review honest about its limits and avoids presenting a partial account as a full one."
+        ],
+        "bullets": [
+          "List each missing record and the event it would have documented.",
+          "State whether the gap can be filled or must be treated as a limitation.",
+          "Describe how the remaining evidence should be read given the gap."
+        ]
+      },
+      {
+        "heading": "Recording the bundle as the reference for the review",
+        "paragraphs": [
+          "Once assembled, the bundle should be recorded as the reference point for the discrepancy review. That means giving it a stable identifier, noting the date it was assembled and listing the records it contains. Any later document, correction or explanation should be linked to that reference rather than replacing it silently. If a record is amended, the bundle should show both the original and the amendment, with a note on what changed and when. This preserves the trail that the review depends on.",
+          "Recording the bundle also means stating its scope. A reviewer should be able to see which shipment, which time period and which records the bundle covers, and which it does not. Where the bundle is used to support a resolution request, the request should cite the bundle reference and acknowledge any named gaps. This keeps the conversation grounded in the evidence that was actually assembled and makes it easier to revisit the review if new records come to light."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Should a discrepancy bundle include proposed explanations at all?",
+        "answer": "Yes, but they should be kept separate from observed facts and clearly attributed. An explanation can help direct attention to a possible cause, but it should not be presented as a finding until it is supported by evidence."
+      },
+      {
+        "question": "What if a handoff record was never created?",
+        "answer": "The bundle should name the missing record, describe the event it would have covered and state how the remaining evidence should be read. A gap that is disclosed is easier to work with than one that is left implicit."
+      },
+      {
+        "question": "How should a bundle handle a shipment that was only partly delivered?",
+        "answer": "The bundle should show which portion of the shipment each record addresses and keep the undelivered balance visible. It should not imply that a partial record covers the whole shipment."
+      }
+    ],
+    "searchIntent": "How should shipment evidence be assembled when a freight discrepancy is being reviewed?"
+  },
+  {
     "briefId": "test-order-environment-boundaries",
     "slug": "keeping-integration-test-orders-out-live-warehouse-queues",
     "category": "3PL & Warehousing",
