@@ -22,6 +22,90 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "failed-message-quarantine",
+    "slug": "failed-warehouse-message-quarantine",
+    "category": "3PL & Warehousing",
+    "title": "Isolating Repeatedly Failing Warehouse Messages Without Hiding Unfinished Work",
+    "description": "A practical way to set aside failing warehouse messages while keeping the unfinished business task visible and traceable.",
+    "excerpt": "How to quarantine failing warehouse messages while preserving the payload, the open business task and the link to any corrected version.",
+    "keywords": [
+      "failed warehouse message quarantine",
+      "message retry queue isolation",
+      "original payload retention",
+      "unfinished business task visibility",
+      "corrected message version link"
+    ],
+    "publishedAt": "2026-12-05",
+    "modifiedAt": "2026-12-05",
+    "readTime": "5 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "An isolated message should retain its original payload, business reference and processing error.",
+      "Removing a message from the active retry queue should not mark the underlying business task complete.",
+      "A corrected message should remain linked to the failed version and its eventual processing outcome."
+    ],
+    "sources": [],
+    "keyAnswer": "Move the failing message out of the active retry queue while keeping its original payload, business reference and processing error intact. Removing it from retry should not mark the underlying business task complete, and any corrected message should stay linked to the failed version and its eventual processing outcome.",
+    "sections": [
+      {
+        "heading": "What to keep with a message when it leaves the retry queue",
+        "paragraphs": [
+          "When a warehouse message fails repeatedly, the first instinct is often to remove it from the active retry queue so it stops consuming attention and system resources. That step is reasonable, but it should not erase the context that makes the failure understandable. Before the message is set aside, capture the original payload exactly as it was received, the business reference it relates to (such as an order, receipt or shipment identifier), and the processing error that caused the failure. These three elements form the minimum record for any quarantined message.",
+          "The original payload matters because it shows what the sender intended, not what a later corrected version might say. The business reference connects the technical failure to the operational work it was meant to trigger. The processing error explains why the message could not be completed, which helps the right person diagnose the issue. Without these, a quarantined message becomes an orphaned technical artefact that is difficult to act on and easy to forget."
+        ],
+        "bullets": [
+          "Store the payload as received, without editing or normalising it.",
+          "Record the business reference in a way that can be searched alongside active work.",
+          "Log the specific error or rejection reason, including the step at which processing stopped."
+        ]
+      },
+      {
+        "heading": "Why the business task stays open after isolation",
+        "paragraphs": [
+          "Removing a message from the retry queue is a technical action, not a business decision. The underlying task, such as receiving stock, picking an order or confirming a shipment, remains unfinished until the work is actually completed or explicitly cancelled. If the quarantine process marks the task as complete simply because the message is no longer retrying, the warehouse loses visibility of work that still needs attention. That can lead to missed receipts, unshipped orders or incorrect inventory balances.",
+          "A better approach is to keep the business task in an open or pending state with a clear note that its message has been quarantined. This preserves the connection between the technical failure and the operational gap. It also gives supervisors a way to see which tasks are waiting on a corrected message rather than assuming they are done. The task should only move to a completed state when the underlying work has been performed and recorded through a valid message or an approved manual process."
+        ]
+      },
+      {
+        "heading": "Recording the processing error alongside the original payload",
+        "paragraphs": [
+          "The processing error is not just a log line; it is part of the quarantine record. Store it with the original payload so that anyone reviewing the message can see what went wrong without reconstructing the failure from separate logs. This is especially important when the error is intermittent or depends on the state of related data, such as a missing product record or an unexpected unit of measure.",
+          "The error record should be specific enough to guide a fix. For example, note whether the message was rejected for a schema violation, a business rule conflict or a downstream system unavailability. Avoid vague labels like failed or error without context. If the error changes between retries, record the final error that caused the quarantine, and optionally note earlier errors if they add diagnostic value. The goal is to make the quarantine record self-contained for the person who will correct and resubmit the message."
+        ]
+      },
+      {
+        "heading": "Linking a corrected message to the failed version",
+        "paragraphs": [
+          "When a corrected message is prepared, it should not be treated as a brand-new, unrelated message. The corrected version should carry a reference to the original failed message, such as the original message identifier or a quarantine record number. This link allows anyone reviewing the business task to see the full history: the original attempt, the error, the quarantine, the correction and the eventual processing outcome. Without that link, the corrected message may appear to be the first attempt, and the failure history is lost.",
+          "The link also helps prevent duplicate processing. If the original message partially succeeded before failing, or if a manual workaround was used, the corrected message should be checked against the original business reference to ensure the same work is not performed twice. The corrected message should be processed through the normal validation and recording steps, and its outcome should be attached to the same business task. This keeps the audit trail complete and supports later review of how the failure was resolved."
+        ],
+        "bullets": [
+          "Include the original message identifier or quarantine reference in the corrected message metadata.",
+          "Record the correction details, such as which field or value was changed and why.",
+          "Attach the processing outcome of the corrected message to the original business task record."
+        ]
+      },
+      {
+        "heading": "Reviewing quarantined messages before treating work as finished",
+        "paragraphs": [
+          "Quarantined messages should be reviewed on a regular cadence, not left indefinitely. A periodic review helps confirm that each quarantined message still has an open business task, that the error has been addressed or escalated, and that no corrected message is waiting to be processed. The review should also check for quarantined messages whose business tasks have been completed through other means, so the quarantine record can be closed with a note explaining the resolution.",
+          "Before any business task is treated as finished, confirm that its quarantined message has either been corrected and processed successfully, or that the task was completed through an approved alternative and the quarantine record reflects that decision. This final check prevents a common failure mode: a task marked complete in one system while its failed message sits forgotten in quarantine, creating a mismatch between operational reality and system records. The review should be documented so that the reasoning is available if questions arise later."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Should a quarantined message be deleted after the business task is completed another way?",
+        "answer": "Deleting the message removes the evidence of what failed and how it was resolved. Instead, close the quarantine record with a note explaining the alternative completion and keep the original payload, error and business reference for traceability."
+      },
+      {
+        "question": "How long should quarantined messages be retained?",
+        "answer": "Retention depends on your operational and audit needs. The key is to keep the quarantine record until the related business task is resolved and any downstream reconciliation is complete, then follow your organisation's record-keeping policy."
+      }
+    ],
+    "searchIntent": "How should repeatedly failing warehouse messages be isolated without hiding the unfinished work?"
+  },
+  {
     "briefId": "lot-selection-priorities",
     "slug": "specifying-which-lot-pick-picking-instruction",
     "category": "3PL & Warehousing",
