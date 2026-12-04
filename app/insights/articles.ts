@@ -22,6 +22,97 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "carton-artwork-approval",
+    "slug": "approving-print-ready-carton-artwork-version-ordering",
+    "category": "3PL & Warehousing",
+    "title": "Approving a Print-Ready Carton Artwork Version Before Ordering",
+    "description": "A conditional check that ties carton artwork approval to an exact file revision and the intended carton specification.",
+    "excerpt": "Identify the exact file revision and carton specification, compare the proof with required text and placement, and order against the approved revision.",
+    "keywords": [
+      "carton artwork approval",
+      "print-ready proof revision",
+      "carton specification match",
+      "approved revision reference",
+      "final attachment ambiguity"
+    ],
+    "publishedAt": "2026-12-06",
+    "modifiedAt": "2026-12-06",
+    "readTime": "5 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "An artwork approval should identify the exact file revision and the intended carton specification.",
+      "The reviewer should compare the print-ready proof with the required text and placement instructions.",
+      "Ordering should refer to the approved revision rather than an attachment described only as final."
+    ],
+    "sources": [],
+    "keyAnswer": "An artwork approval should name the exact file revision and the carton specification it applies to, so the approved version can be identified later. The reviewer should compare the print-ready proof with the required text and placement instructions before approval is recorded. Packaging orders should refer to that approved revision rather than an attachment described only as final.",
+    "sections": [
+      {
+        "heading": "Naming the file revision and carton specification",
+        "paragraphs": [
+          "Before any carton artwork is approved, the approval record should state two things precisely: the exact file revision being approved and the carton specification it applies to. A file name alone is often not enough, because files can be renamed, re-sent or saved under similar names. A revision identifier, such as a version number or a unique reference supplied with the file, makes the approved version distinguishable from earlier or later drafts. The carton specification should also be named, including the carton size, board or material description, print method and any finishing details that affect how the artwork will appear. If the artwork is intended for more than one carton specification, each specification should be listed rather than assumed.",
+          "This naming step is not administrative decoration. It creates the reference that everyone later relies on when the packaging order is placed, when a printer asks which file to use, or when a warehouse receives cartons and needs to check them against what was approved. A useful question to ask is: if two files arrive with similar names, how will we know which one was approved? The answer should be a recorded revision reference and a specification reference, not a memory of which email was most recent."
+        ],
+        "bullets": [
+          "Record the file revision identifier exactly as supplied, not just the file name.",
+          "Name the carton specification the artwork applies to, including size, material and print details.",
+          "If one artwork serves several specifications, list each one in the approval record."
+        ]
+      },
+      {
+        "heading": "Comparing the proof with required text and placement",
+        "paragraphs": [
+          "The reviewer should compare the print-ready proof with the required text and placement instructions. This means checking that all mandatory wording appears exactly as required, including product names, descriptions, ingredient or material statements where applicable, warnings, contact details and any regulatory or retailer-specific text that the client has supplied. It also means checking placement: that text sits in the intended panels, that it does not overlap folds, seams or other print elements, and that it remains legible at the intended print size. The proof should be reviewed as a print-ready document, not as a rough layout, because small differences in colour, bleed or resolution can matter at the printing stage.",
+          "A practical approach is to review the proof against a written checklist derived from the client's instructions, rather than relying on a general impression. The checklist should identify each required element and where it should appear. Where an instruction is ambiguous, the reviewer should seek clarification before approval rather than choosing an interpretation. This is also the point to confirm that the proof corresponds to the named revision and specification from the previous step; if the proof and the file reference do not match, the approval should pause until they do."
+        ],
+        "bullets": [
+          "Check all required text against the client's written instructions.",
+          "Confirm placement on panels and around folds, seams and other print elements.",
+          "Pause approval if the proof does not match the named revision or specification."
+        ]
+      },
+      {
+        "heading": "Recording the approval against the revision",
+        "paragraphs": [
+          "Once the proof has been checked, the approval should be recorded against the specific revision and specification. The record should identify who approved it, when, and what was reviewed. It should also note any conditions or exceptions, such as an agreed change to a text position or a confirmed colour variation. This record becomes the authoritative reference for the approved artwork. It should be stored where the people placing the packaging order can find it, and it should be distinguishable from earlier approvals that have been superseded.",
+          "A common weakness is an approval that exists only as a reply in an email thread, with no clear statement of which file was approved. That creates ambiguity later when someone forwards an attachment described only as final. A stronger practice is to record the approval in a dedicated log or system entry that links the revision reference, the specification reference and the reviewer's confirmation. If the approval is later withdrawn or amended, the change should be recorded against the same reference so the history remains visible."
+        ],
+        "bullets": [
+          "Record who approved, when, and which revision and specification were reviewed.",
+          "Note any conditions or exceptions agreed during the review.",
+          "Keep the approval record where ordering staff can find it."
+        ]
+      },
+      {
+        "heading": "Referring to the approved revision when ordering",
+        "paragraphs": [
+          "Packaging orders should refer to the approved revision rather than an attachment described only as final. The order should cite the revision reference and the carton specification from the approval record, so the printer or supplier can confirm they are working from the same version. If the order is placed by email, the message should name the revision explicitly rather than relying on an attached file whose name may not match the approval. If the supplier's system requires a file upload, the uploaded file should be checked against the approved revision before submission.",
+          "This step closes the loop between approval and production. It also gives both parties a clear point of reference if a question arises about what was ordered. A useful question to ask before ordering is: does this order name the approved revision, or does it rely on an attachment that could be confused with another version? If the answer is the latter, the order should be corrected before it is sent. The same discipline applies when reordering: the approved revision should be cited again, and any later revision should go through its own approval before it replaces the earlier one."
+        ],
+        "bullets": [
+          "Cite the approved revision reference and carton specification in the order.",
+          "Check any uploaded file against the approved revision before submission.",
+          "Treat a reorder as a new order that must cite the approved revision."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "What if the printer asks for the final file after approval?",
+        "answer": "The response should identify the approved revision by its recorded reference, not simply send an attachment labelled final. If the printer needs a file, the file supplied should be checked against the approval record so the revision and specification match."
+      },
+      {
+        "question": "Can a verbal approval be enough?",
+        "answer": "A verbal approval leaves no reliable record of which revision was reviewed. The approval should be recorded against the exact file revision and carton specification so it can be identified later."
+      },
+      {
+        "question": "What should happen if a change is needed after approval?",
+        "answer": "A change should be treated as a new revision that goes through its own review and approval. The earlier approval should remain distinguishable as superseded, and any order should cite the newly approved revision."
+      }
+    ],
+    "searchIntent": "How should a print-ready carton artwork version be approved before packaging is ordered?"
+  },
+  {
     "briefId": "failed-message-quarantine",
     "slug": "failed-warehouse-message-quarantine",
     "category": "3PL & Warehousing",
