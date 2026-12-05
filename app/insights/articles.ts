@@ -22,6 +22,109 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "forward-pick-replenishment-demand",
+    "slug": "forward-pick-replenishment-task",
+    "category": "3PL & Warehousing",
+    "title": "Telling a Forward-Pick Replenishment Task Apart From a Customer Allocation",
+    "description": "A forward-pick replenishment task moves the same inventory between bins and should not be recorded as a second customer reservation.",
+    "excerpt": "How to keep forward-pick replenishment tasks distinct from new customer stock allocations in warehouse records.",
+    "keywords": [
+      "forward-pick replenishment task",
+      "customer stock allocation",
+      "source and destination bins",
+      "second customer reservation",
+      "destination balance confirmation"
+    ],
+    "publishedAt": "2026-12-07",
+    "modifiedAt": "2026-12-07",
+    "readTime": "5 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "A forward-pick replenishment task should identify the source and destination bins for the same inventory.",
+      "Moving units to a pick face should not be recorded as a second customer reservation.",
+      "The destination balance should be confirmed before a replenishment task is marked complete."
+    ],
+    "sources": [],
+    "keyAnswer": "A forward-pick replenishment task should name the source bin and the destination pick face for the same inventory, so it reads as an internal move rather than a new customer allocation. Moving units to a pick face should not be recorded as a second customer reservation, and the destination balance should be confirmed before the task is marked complete.",
+    "sections": [
+      {
+        "heading": "What separates a replenishment move from a customer allocation",
+        "paragraphs": [
+          "A forward-pick replenishment task and a customer stock allocation both move units in the warehouse records, but they answer different questions. A replenishment task asks where the same inventory should sit so picking can continue; a customer allocation asks which order or customer has a claim on specific units. When the two are recorded through the same reservation mechanism, the same physical stock can appear to be promised twice, once to the pick face and once to a customer.",
+          "The practical distinction is the purpose and the parties involved. Replenishment is an internal relocation within the warehouse, with no change in ownership or customer commitment. A customer allocation creates or confirms a claim on stock for a specific order. If a warehouse record cannot show that difference, a routine pick-face move can look like new demand and distort available-to-promise figures."
+        ],
+        "bullets": [
+          "Replenishment: same inventory, new bin, no customer claim created.",
+          "Customer allocation: specific units committed to an order or customer.",
+          "Ask which record changes the stock's location versus which record changes who has a claim on it."
+        ]
+      },
+      {
+        "heading": "Recording the source bin and destination pick face on one task",
+        "paragraphs": [
+          "A forward-pick replenishment task should identify the source bin and the destination pick face on a single task record. The source bin tells the picker where the units are coming from; the destination pick face tells the receiver where they must arrive. Keeping both on one task makes the internal move traceable without creating a separate allocation record for the destination.",
+          "This matters when several people or systems touch the same stock. If the source and destination are split across two unrelated records, one record can be closed while the other remains open, and the units can appear to be in two places. A single task with both bin references gives the warehouse one object to track from release to completion. The task should also carry the item and quantity so the move can be checked against the physical units."
+        ],
+        "bullets": [
+          "Name the source bin and the destination pick face on the same task.",
+          "Include the item and quantity so the move can be verified.",
+          "Avoid splitting one physical move across two unrelated records."
+        ]
+      },
+      {
+        "heading": "Why a pick-face move should not create a second reservation",
+        "paragraphs": [
+          "Moving units to a pick face should not be recorded as a second customer reservation. The units already exist in stock; replenishment changes their location, not their ownership or order commitment. If the move creates a new reservation, the same units can be counted once as reserved for the destination and again as available or reserved elsewhere, which makes the stock position harder to trust.",
+          "A useful test is to ask what would happen if the replenishment task were cancelled. If cancelling it releases a customer claim, the record was probably built as an allocation rather than a move. Replenishment records should be reversible as internal movements, leaving customer commitments unchanged. Where a system automatically reserves stock on any bin transfer, that behaviour should be reviewed before it is used for pick-face replenishment."
+        ],
+        "bullets": [
+          "Replenishment changes location, not the customer claim on the units.",
+          "A second reservation can make the same stock appear committed twice.",
+          "Check whether cancelling the task would wrongly release a customer allocation."
+        ]
+      },
+      {
+        "heading": "Confirming the destination balance before the task is closed",
+        "paragraphs": [
+          "The destination balance should be confirmed before a replenishment task is marked complete. Confirmation means checking that the units named on the task are physically present at the destination pick face and that the destination balance reflects them. Without that check, a task can be closed on the assumption that the move happened, while the pick face remains short or the source bin still shows units that have already left.",
+          "The confirmation step should be tied to the same task record, not handled as a separate adjustment. If the destination balance does not match the expected quantity, the task should stay open or be flagged for review rather than closed and corrected later. This keeps the source, destination and quantity connected, and it gives the next person a clear record of what was confirmed and when."
+        ],
+        "bullets": [
+          "Confirm the physical units at the destination pick face.",
+          "Check that the destination balance reflects the moved quantity.",
+          "Keep the task open or flagged if the balance does not match."
+        ]
+      },
+      {
+        "heading": "Questions to ask before changing the record design",
+        "paragraphs": [
+          "Before adjusting how replenishment and allocation are recorded, ask which system or team owns the reservation logic. A warehouse management system, an order management system or a client integration may each create reservations, and the fix needs to sit with the record that actually creates the claim. Ask for a worked example showing a replenishment task and a customer allocation side by side, including what happens to available stock after each.",
+          "Also ask how exceptions are handled. If a replenishment task is short, damaged or cancelled, the record should show what happened without silently changing a customer allocation. The answers should describe the current process, not a promised future state. Where the process is unclear, a hypothetical example can help test the design before it is applied to live inventory."
+        ],
+        "bullets": [
+          "Which record creates the customer reservation?",
+          "Can you show a replenishment task and an allocation side by side?",
+          "What happens to the task and the stock if the move is short or cancelled?"
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Does a forward-pick replenishment task ever need a customer reference?",
+        "answer": "Not as a new allocation. The task may carry a reference to the demand that prompted the replenishment, but that reference should not create a second reservation for the same units. The customer claim should remain on the original order record."
+      },
+      {
+        "question": "What if the destination pick face already holds some of the same item?",
+        "answer": "The task should still name the quantity being moved and the destination bin. Confirming the destination balance means checking that the existing quantity plus the moved quantity matches what the record shows, rather than assuming the pick face was empty."
+      },
+      {
+        "question": "How should a cancelled replenishment task be recorded?",
+        "answer": "A cancelled task should show that the internal move did not complete, with the source and destination bins and the quantity affected. It should not release or create a customer allocation as a side effect."
+      }
+    ],
+    "searchIntent": "How should a forward-pick replenishment task be distinguished from a new customer stock allocation?"
+  },
+  {
     "briefId": "carton-artwork-approval",
     "slug": "approving-print-ready-carton-artwork-version-ordering",
     "category": "3PL & Warehousing",
