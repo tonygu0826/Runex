@@ -22,6 +22,74 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "order-cutoff-timezones",
+    "slug": "interpreting-order-cutoff-across-sales-warehouse-time-zones",
+    "category": "Fulfillment",
+    "title": "Interpreting an Order Cutoff Across Sales and Warehouse Time Zones",
+    "description": "A cutoff agreement should name its time zone, and incoming timestamps should keep their original offset beside the interpreted warehouse time.",
+    "excerpt": "Name the cutoff time zone, preserve original offsets, and test receipt time apart from order creation time.",
+    "keywords": [
+      "order cutoff time zone",
+      "cutoff agreement time zone",
+      "timestamp original offset",
+      "warehouse interpreted time",
+      "receipt time versus creation time",
+      "cutoff boundary testing"
+    ],
+    "publishedAt": "2026-12-08",
+    "modifiedAt": "2026-12-08",
+    "readTime": "4 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "An order cutoff agreement should name the time zone used to interpret the deadline.",
+      "Incoming timestamps should preserve their original offset alongside the interpreted warehouse time.",
+      "Tests near the cutoff should distinguish receipt time from the time an order was created."
+    ],
+    "sources": [],
+    "keyAnswer": "An order cutoff agreement should state which time zone the deadline is interpreted in, so the sales channel and warehouse work from the same reference. Incoming timestamps should keep their original offset alongside the interpreted warehouse time, and tests near the cutoff should distinguish when an order was received from when it was created.",
+    "sections": [
+      {
+        "heading": "Naming the time zone that governs the cutoff",
+        "paragraphs": [
+          "An order cutoff is only useful when everyone reading it knows which clock it refers to. A sales channel may present a deadline in local time, while the warehouse preparing the work may operate on a different time zone. If the agreement does not name the governing time zone, two teams can read the same cutoff and plan different work. The cutoff agreement should state the time zone used to interpret the deadline, and that statement should travel with the cutoff wherever it is displayed or exchanged.",
+          "Naming the time zone is not the same as converting every timestamp into one universal format. The agreement should be clear about the reference used for the deadline itself, so a late order and an on-time order are classified against the same standard. A buyer reviewing an integration should ask where the cutoff time zone is recorded, who can change it, and whether the sales channel and warehouse both read that same field rather than maintaining separate assumptions."
+        ]
+      },
+      {
+        "heading": "Keeping the original offset beside the warehouse time",
+        "paragraphs": [
+          "Incoming timestamps should preserve their original offset alongside the interpreted warehouse time. This means a message that carries a local time with an offset should not have that offset stripped away and replaced by a warehouse-local value. Keeping both values allows a reviewer to see what the sender recorded and what the warehouse understood, which matters when an order sits close to the cutoff or when a dispute arises about timing.",
+          "The practical benefit is traceability. If an order is rejected as late, the record can show the original timestamp with its offset and the warehouse interpretation used for the decision. Without the original offset, the interpreted time becomes the only evidence, and it is harder to tell whether a difference came from the sender's clock, a conversion step, or the cutoff rule itself. A buyer should ask whether the integration stores both values and whether the original offset remains visible in exception reports."
+        ]
+      },
+      {
+        "heading": "Separating receipt time from order creation time",
+        "paragraphs": [
+          "Tests near the cutoff should distinguish receipt time from the time an order was created. An order may be created in a sales system before it is received by the warehouse integration, and the gap between those events can move an order across the cutoff boundary. If a test only checks the creation timestamp, it may not reveal how the warehouse will classify an order that arrives later. The test should record both events and show which one the cutoff rule actually uses.",
+          "This distinction also affects how exceptions are explained. An order created before the cutoff but received after it is a different case from an order created after the cutoff. Keeping both times visible lets the sales channel and warehouse discuss the same facts rather than debating which clock was used. A buyer should ask for a worked example showing an order that crosses the boundary between creation and receipt, and confirm that the cutoff decision is tied to the event named in the agreement."
+        ]
+      },
+      {
+        "heading": "Testing orders that fall close to the cutoff",
+        "paragraphs": [
+          "Boundary testing should include orders placed just before and just after the cutoff, expressed in the governing time zone, and should show the original offset and the interpreted warehouse time for each. The test should also include an order whose creation time and receipt time fall on opposite sides of the boundary. These cases are where time zone interpretation is most likely to produce disagreement, and they are the cases most worth documenting before go-live.",
+          "A useful test record states the cutoff time zone, the original timestamp with offset, the interpreted warehouse time, the receipt time, and the resulting classification. If a test fails, the record should show which value drove the outcome rather than only that the order was late or on time. A buyer should ask whether boundary tests are repeated when the cutoff time zone changes, when a sales channel changes its timestamp format, or when daylight saving transitions affect the offset. The goal is a repeatable check that keeps the sales channel and warehouse reading the same deadline in the same way."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Should the cutoff be stored as a time and a time zone, or converted to one universal time?",
+        "answer": "The agreement should name the time zone used to interpret the deadline. Storing the cutoff with its named time zone keeps the rule readable, while incoming timestamps should still preserve their original offset alongside the interpreted warehouse time so the conversion remains traceable."
+      },
+      {
+        "question": "What should a boundary test record when an order is created before the cutoff but received after it?",
+        "answer": "The test should record the creation time, the receipt time, the original offset, the interpreted warehouse time and the resulting classification. Separating receipt time from creation time shows which event the cutoff rule used and makes the outcome explainable to both teams."
+      }
+    ],
+    "searchIntent": "How should an order cutoff be interpreted when the sales channel and warehouse use different time zones?"
+  },
+  {
     "briefId": "forward-pick-replenishment-demand",
     "slug": "forward-pick-replenishment-task",
     "category": "3PL & Warehousing",
