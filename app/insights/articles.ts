@@ -22,6 +22,83 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "auto-two-records-share-same-reference-text-come-different",
+    "slug": "checking-shared-reference-text-across-records-different-senders",
+    "category": "3PL & Warehousing",
+    "title": "Checking Shared Reference Text Across Records From Different Senders",
+    "description": "Shared reference text from different senders is checked against its owner and entity type before two records are treated as one.",
+    "excerpt": "Matching reference text alone does not prove two records describe the same shipment or order; check the owner, sender and entity type first.",
+    "keywords": [
+      "shared reference text",
+      "reference owner and sender",
+      "entity identity check",
+      "matching text not proof",
+      "unreconciled records kept separate"
+    ],
+    "publishedAt": "2026-12-09",
+    "modifiedAt": "2026-12-09",
+    "readTime": "5 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "The shared reference should be read together with its owner, sender or original source, since matching text alone does not establish that two records describe the same entity.",
+      "The records should be checked for which entity each identifier stands for — physical item, package, shipment, order or business reference — before one is allowed to stand for the other.",
+      "If the source context cannot be reconciled, the records should remain separate and the discrepancy flagged rather than merged on the strength of the matching text."
+    ],
+    "sources": [],
+    "keyAnswer": "When two records share reference text but come from different senders, read the reference together with its owner, sender or original source, because matching text alone does not establish that they describe the same entity. Check which entity each identifier stands for before one is allowed to stand for the other. If the source context cannot be reconciled, keep the records separate and flag the discrepancy rather than merging them on the strength of the matching text.",
+    "sections": [
+      {
+        "heading": "Reading the reference with its owner and sender",
+        "paragraphs": [
+          "A reference number that appears on two records is easy to treat as a link, but the text itself carries no ownership. The same string can be issued by different parties for different purposes, and a match between two senders does not show that either sender intended the same meaning. The first step is to read the reference alongside the party that supplied it, the record it arrived on and any original source document. That context tells you whether the text is a client order number, a supplier reference, a carrier booking or an internal identifier.",
+          "Consider a hypothetical case where a supplier sends an advice note quoting reference 10482 and a separate forwarder sends a booking confirmation quoting the same digits. The two records share text but not necessarily an owner. Before any merge, confirm which organisation issued each reference and whether the sender is authorised to use it for that entity. If the owner cannot be identified from the record or the accompanying document, the match is unproven and should not be used to combine the records."
+        ],
+        "bullets": [
+          "Identify the party that issued the reference, not only the party that transmitted it.",
+          "Check whether the reference appears on an original source document or only in a secondary message.",
+          "Record the sender and owner alongside the reference so later reviewers can see the basis for any match."
+        ]
+      },
+      {
+        "heading": "Checking which entity each identifier represents",
+        "paragraphs": [
+          "Even when the same party issues both references, the identifier may stand for different things. A number can refer to a physical item, a package, a shipment, an order or a business reference such as an invoice or a contract. Two records that share text may be describing different levels of that hierarchy. One sender might quote an order number while another quotes the shipment that fulfils it. Treating those as the same entity would collapse a parent and a child record into one.",
+          "The check is to ask, for each record, what the identifier is attached to in that sender's context. If one record uses the text as a package identifier and the other uses it as an order reference, the match is coincidental at the level that matters. The records should not be merged until the entity type is confirmed as equivalent. Where the entity type is unclear, the safe position is to treat the identifiers as distinct and to note the ambiguity for the party that can resolve it."
+        ]
+      },
+      {
+        "heading": "Deciding whether the records describe the same entity",
+        "paragraphs": [
+          "A decision to treat two records as one should rest on more than matching text. The reviewer needs the owner, the sender, the entity type and any supporting attributes such as quantity, date, destination or counterparty. If those attributes conflict, the conflict is evidence against a merge even when the reference text is identical. If they align and the ownership is clear, the records can be linked with the basis recorded.",
+          "This is a judgement about evidence, not a rule that matching text is wrong in itself. The point is that the match is a prompt to check, not a conclusion. A reviewer who cannot establish ownership or entity type should leave the records separate. That choice keeps the operational picture honest: two records remain visible as two, and the question of whether they are related stays open rather than being settled by assumption."
+        ],
+        "bullets": [
+          "Compare supporting attributes, not only the reference string.",
+          "Record the evidence that supports a link, including the owner and entity type.",
+          "Treat unresolved ownership or entity type as a reason to keep records separate."
+        ]
+      },
+      {
+        "heading": "Keeping unreconciled records separate and flagged",
+        "paragraphs": [
+          "When the source context cannot be reconciled, the records should remain separate and the discrepancy flagged. Separation is not a failure to resolve the question; it is a way of preserving both records until the party that can confirm the relationship does so. The flag should name the shared text, the senders involved and the specific point that could not be reconciled, so the next reviewer does not repeat the same check from the beginning.",
+          "A flagged pair also protects downstream work. If one record is used for receiving and the other for dispatch, merging them on weak evidence could hide a genuine difference in quantity or destination. Keeping them separate means any later confirmation can be attached to the open question rather than overwriting one record with the other. The practical test is whether a colleague could see, from the record alone, why the two were not combined and what would be needed to combine them."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "If the reference text is identical, why not merge the records and correct later?",
+        "answer": "Merging on text alone assumes an ownership and entity relationship that has not been shown. If the assumption is wrong, the correction has to unpick combined quantities, statuses or destinations. Keeping the records separate and flagging the match preserves the option to link them once the owner and entity type are confirmed."
+      },
+      {
+        "question": "What should a flag record contain?",
+        "answer": "A useful flag identifies the shared reference text, the sender and owner of each record, the entity type each identifier appears to represent, and the specific point that could not be reconciled. It should also name the party able to confirm the relationship, so the open question has a route to resolution."
+      }
+    ],
+    "searchIntent": "When two records share the same reference text but come from different senders, what should be checked before treating them as the same shipment or order?"
+  },
+  {
     "briefId": "order-cutoff-timezones",
     "slug": "interpreting-order-cutoff-across-sales-warehouse-time-zones",
     "category": "Fulfillment",
