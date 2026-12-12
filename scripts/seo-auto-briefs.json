@@ -1,7 +1,7 @@
 {
   "version": 1,
   "refillPending": true,
-  "consecutiveFailures": 10,
+  "consecutiveFailures": 11,
   "briefs": [
     {
       "id": "auto-should-putaway-task-recorded-only-part-received-quantity",
