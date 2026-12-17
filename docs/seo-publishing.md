@@ -5,6 +5,28 @@ An editorial brief is consumed when its ID or two distinct evidence statements
 appear in a published article, including superseded articles. Historical evidence
 text in `scripts/seo-editorial-briefs.mjs` must remain stable.
 
+## Gemini setup
+
+Before merging, set the repository Actions secret `GEMINI_API_KEY` to a
+Gemini API key with access to `gemini-3.5-flash-lite` and sufficient quota.
+Both workflows run on a change to their configuration on main. The optional
+Actions **variable** `GEMINI_MODEL` selects a different compatible Gemini text
+model for both workflows; leave it unset for the default. Never put a key in
+the model variable. Only the generation and refill steps receive the secret.
+No DeepSeek key is needed or reused.
+
+Planning, drafting, repairs, proposals and independent review use the Gemini
+generateContent API in JSON mode. Existing review records keep the model that
+approved them. Missing credentials and permanent request errors (including
+401/402/403) stop the current operation without repeated API calls. For 429
+or transient server errors, retries still share the original bounded budget.
+Local timeout overrides are `GEMINI_REQUEST_TIMEOUT_MS` and `GEMINI_RETRY_DELAY_MS`.
+
+After activation, check the model name in both workflows. Confirm a current
+article on Insights and the two future dates in `/api/seo-status`; the queue
+does not backdate missed releases. Confirm new reviewed entries in the
+automatic pool separately from article generation.
+
 ## Generation flow
 
 1. Remove consumed briefs. If none remain, fail explicitly before contacting the
@@ -70,7 +92,7 @@ archive. A `--require-capacity` check stops an exhausted run before any model
 request. Daily runs report capacity; a separate automatic replenishment job
 checks at 08:17 Toronto time and starts a refill at 30 unused briefs, targeting
 60. A partial refill remains pending and continues on the next run even after
-capacity has risen above 30. It uses the existing DeepSeek key and model.
+capacity has risen above 30. It uses the same Gemini settings as publishing.
 
 Normal low-capacity crossings are handled automatically without a human issue.
 One GitHub issue is maintained only if refill attempts fail twice consecutively
@@ -93,13 +115,13 @@ Review and replenish the pool before it is exhausted:
 
 ## Verification without publishing
 
-`node --test tests/seo-*.test.mjs tests/deepseek-client.test.mjs` exercises the
+`node --test tests/seo-*.test.mjs` exercises the
 real archived metadata with injected model responses and isolated writes. It
 requires no API key, makes no paid model calls and does not update live articles.
 `npm test` additionally builds and checks rendered pages, canonical URLs,
 redirects, metadata and the sitemap.
 
-These tests do not establish live DeepSeek availability. Following a merge,
+These tests do not establish live Gemini availability. Following a merge,
 verify an authorised run through an approved plan, a fully validated article,
 a commit and its matching live page. A controlled rerun uses the same freshness
 checks; it must not create a second article after today's article exists.

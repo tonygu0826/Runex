@@ -54,7 +54,7 @@ function issueBody(health, runUrl) {
     `Observed at this checkpoint: [workflow run](${runUrl}).\n\n` +
     `Review the full archive and add at least ${Math.max(0, 60 - health.remaining)} distinct, grounded reader questions to restore a 60-day editorial buffer. ` +
     `Do not rename covered briefs, weaken duplicate checks or recycle articles. Run the editorial plan probes before merging.\n\n` +
-    `Remaining reader questions:\n${health.unused.map((brief) => `- ${brief.id}: ${brief.readerQuestion || brief.area}`).join("\n") || "- None; generation will stop before contacting DeepSeek."}\n`;
+    `Remaining reader questions:\n${health.unused.map((brief) => `- ${brief.id}: ${brief.readerQuestion || brief.area}`).join("\n") || "- None; generation will stop before contacting Gemini."}\n`;
 }
 
 // Maintain one repository-owned issue. Normal days cause no issue mutation;

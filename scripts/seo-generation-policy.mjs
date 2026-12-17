@@ -36,7 +36,7 @@ export function qualityFailureAction(message) {
   ) {
     return "switch-brief";
   }
-  if (/DeepSeek request (?:failed|timed out)/i.test(value)) return "fresh-draft";
+  if (/Gemini request (?:failed|timed out)/i.test(value)) return "fresh-draft";
   return "repair-draft";
 }
 
