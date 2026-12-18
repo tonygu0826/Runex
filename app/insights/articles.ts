@@ -22,6 +22,147 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "out-of-order-events",
+    "slug": "handling-late-shipment-event-arrives-after-newer-status",
+    "category": "Supply Chain",
+    "title": "Handling a Late Shipment Event That Arrives After a Newer Status",
+    "description": "How to record a late-arriving shipment event without letting it overwrite a newer status, and how to keep the sequence open to review.",
+    "excerpt": "A late shipment event should keep its own event time and receipt time, should not overwrite a newer status, and should stay in the history for review.",
+    "keywords": [
+      "late-arriving shipment event",
+      "event time versus receipt time",
+      "out-of-sequence shipment status",
+      "shipment event history retention",
+      "older event after newer status"
+    ],
+    "publishedAt": "2026-12-19",
+    "modifiedAt": "2026-12-19",
+    "readTime": "4 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "A shipment event should preserve both its event time and the time it was received.",
+      "A late-arriving event should not overwrite a newer status solely because it arrived last.",
+      "The event history should retain the late update so the sequence can be investigated."
+    ],
+    "sources": [],
+    "keyAnswer": "A shipment event should preserve both its event time and the time it was received, so a late arrival can be recognised as late. A late-arriving event should not overwrite a newer status solely because it arrived last, and the event history should retain the late update so the sequence can be investigated.",
+    "sections": [
+      {
+        "heading": "Recording event time alongside receipt time",
+        "paragraphs": [
+          "Every shipment event carries two distinct timestamps: the event time, when the physical or reported activity occurred, and the receipt time, when the record reached your system. A late-arriving event is simply one whose receipt time is later than that of a newer status, even though its event time is earlier. If the system stores only one timestamp, that distinction is lost and the late event looks like the most recent activity.",
+          "When an event is ingested, preserve both values without overwriting either. The event time should come from the source that reported the activity, and the receipt time should be recorded by the receiving system at the moment of ingestion. If a source supplies only a receipt time or an ambiguous timestamp, flag the event as having an unverified event time rather than assuming it matches receipt time. This record-level detail is what allows later review to see that an event arrived out of sequence."
+        ]
+      },
+      {
+        "heading": "Why arrival order is not status order",
+        "paragraphs": [
+          "A shipment status should reflect the most recent event by event time, not the last message to arrive. A late-arriving event may describe an earlier milestone, such as a pickup scan that arrives after a delivery confirmation. Treating arrival order as status order would move the shipment backward and could trigger incorrect downstream actions, such as re-notifying a carrier or reopening a closed task.",
+          "The practical rule is that a late-arriving event should not overwrite a newer status solely because it arrived last. Before any status change, compare the incoming event time with the event time of the current status. If the incoming event is older, record it in the history and leave the current status in place. If the event times are equal or the sequence is unclear, hold the status change for review rather than choosing one by arrival order."
+        ]
+      },
+      {
+        "heading": "Keeping the late event in the history",
+        "paragraphs": [
+          "A late event is still evidence. It may explain a gap in the sequence, reveal a delayed scan, or show that a milestone was recorded by a different party at a different time. The event history should retain the late update so the sequence can be investigated, with both timestamps intact and a note that it arrived after a newer status.",
+          "Retention does not mean the late event is ignored. It means the event is stored as part of the shipment record without being promoted to current status. If the late event contradicts the current status, the contradiction should remain visible in the history rather than being resolved silently. This keeps the record open to review and gives the team the information needed to decide whether the current status is still correct."
+        ]
+      },
+      {
+        "heading": "Reviewing the sequence before any status change",
+        "paragraphs": [
+          "When a late event appears to conflict with the current status, the sequence should be reviewed before any status change is made. The review should look at the event times, the sources that reported each event, and whether any milestone is missing between them. A common question is whether the late event was delayed in transmission or whether it describes activity that happened after the current status was recorded but was reported with an earlier event time.",
+          "The review should also identify who can confirm the correct sequence. If the source of the late event can confirm its event time, that confirmation should be linked to the event record. If the sequence cannot be reconciled, the shipment should remain flagged for review rather than having its status changed on the strength of arrival order. Any resulting status change should cite the reviewed event and the reason the sequence was accepted."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Should a late-arriving event ever change the current shipment status?",
+        "answer": "It can, but only after the sequence has been reviewed and the event time is confirmed to be later than the current status event time. Arrival order alone is not a reason to change status."
+      },
+      {
+        "question": "What should be recorded if the event time is missing from a late update?",
+        "answer": "Record the receipt time and flag the event time as unverified. Do not assume the event time matches receipt time, and hold any status change until the sequence can be confirmed."
+      }
+    ],
+    "searchIntent": "How should shipment updates be handled when an older event arrives after a newer status?"
+  },
+  {
+    "briefId": "warehouse-location-renumbering",
+    "slug": "renaming-warehouse-bins-while-stock-still-sits-them",
+    "category": "3PL & Warehousing",
+    "title": "Renaming Warehouse Bins While Stock Still Sits in Them",
+    "description": "A practical way to change bin identifiers without breaking the link between stored units, open tasks and the location names staff rely on.",
+    "excerpt": "Pair old and new bin identifiers in a renaming map, change labels and system names inside an agreed transition boundary, and reconcile open tasks before retiring old names.",
+    "keywords": [
+      "warehouse bin renaming",
+      "location renaming map",
+      "bin label transition",
+      "open task reconciliation",
+      "old bin identifier retirement"
+    ],
+    "publishedAt": "2026-12-18",
+    "modifiedAt": "2026-12-18",
+    "readTime": "5 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "A location renaming map should pair each old bin identifier with its new identifier.",
+      "Physical labels and system location names should be changed within an agreed transition boundary.",
+      "Open tasks using old bin references should be reconciled before the old names are retired."
+    ],
+    "sources": [],
+    "keyAnswer": "Build a renaming map that pairs each old bin identifier with its new one, then change physical labels and system location names within an agreed transition boundary. Before the old names are retired, reconcile any open tasks that still reference them so stock links are not left pointing at identifiers nobody uses.",
+    "sections": [
+      {
+        "heading": "Why a renaming map comes before any label is touched",
+        "paragraphs": [
+          "Renaming a bin while stock still occupies it is not a simple label swap. The old identifier may be referenced by stored units, open putaway or picking tasks, and staff habits. A location renaming map is the first control: it pairs each old bin identifier with its new identifier in one agreed record. That pairing gives everyone a single reference for what the old name becomes, so physical labels and system names can be changed without guessing which new name corresponds to which old location.",
+          "The map should be specific enough to answer a simple question: if a task or stock record still shows the old name, what is the new name? Without that pairing, a label change can leave the system and the floor describing the same bin in two different ways. The map does not need to be elaborate, but it should be agreed before any label is removed or any system location name is edited."
+        ]
+      },
+      {
+        "heading": "Deciding the transition boundary between old and new names",
+        "paragraphs": [
+          "A transition boundary is the agreed point or period during which old and new names are allowed to coexist. It answers when the change starts, which locations are included, and when the old names stop being valid. The boundary should be set before work begins so that staff, system users and anyone reviewing open tasks know whether an old reference is still expected or already out of date.",
+          "The boundary also helps separate the physical change from the record change. Physical labels and system location names should be changed within that agreed boundary, not left to drift on different schedules. If some bins are renamed on the floor before the system is updated, or the system is updated before labels are changed, the map becomes harder to apply and open tasks are more likely to cite a name that no longer matches the physical location."
+        ]
+      },
+      {
+        "heading": "Changing physical labels and system names in step",
+        "paragraphs": [
+          "The practical work is to change the physical label and the system location name for each bin as part of the same transition, using the renaming map as the reference. The order of individual steps can vary by site, but the pairing should not: the new label on the bin and the new name in the system should describe the same location. Staff should be able to look at a bin and a task and see the same identifier, or know from the map which old name it replaces.",
+          "While stock remains in the bin, the change should not disturb the link between stored units and their location. The renaming map is what preserves that link during the transition: a unit recorded under the old name can be matched to the new name through the map rather than being treated as unlocated. The boundary should be communicated to everyone who uses the location names, so a reference to the old name is understood as part of the transition rather than a separate location."
+        ]
+      },
+      {
+        "heading": "Reconciling open tasks that still cite old bin references",
+        "paragraphs": [
+          "Open tasks are where renaming most often creates confusion. A putaway, pick or count task may still carry the old bin reference even after the label and system name have changed. Before old names are retired, those tasks should be reviewed and reconciled against the renaming map so each one points to the correct current location. A task that still cites an old identifier should be updated or explicitly closed against the map, not left to be interpreted later.",
+          "Reconciliation is also a check on the transition itself. If open tasks consistently reference old names that the map says have been replaced, that may show the system change and the task queue are out of step. The goal is not to force every task to a new name immediately, but to make sure no open task is left pointing at an identifier that nobody uses. The map provides the link between the old reference and the current one."
+        ]
+      },
+      {
+        "heading": "Retiring old identifiers once stock links are confirmed",
+        "paragraphs": [
+          "Old identifiers should be retired only after the stock links and open tasks that reference them have been confirmed against the renaming map. Retirement means the old name is no longer used for the location, so any remaining reference to it becomes ambiguous. Confirming the links first prevents stored units or unfinished work from being left attached to a name that has been withdrawn.",
+          "A useful final check is to ask whether any stock record or open task still depends on the old identifier. If so, the map should show the new identifier it corresponds to, and the record should be reconciled before retirement. Once old names are retired, the renaming map remains the record of what changed, so a later question about an old bin name can be answered without reopening the transition."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Can bin labels be changed before the system location names?",
+        "answer": "They can be sequenced, but both changes should sit inside the agreed transition boundary and follow the renaming map. Changing labels ahead of system names is workable only if staff and open tasks can still match the old and new names through the map."
+      },
+      {
+        "question": "What should happen to an open task that still shows an old bin name?",
+        "answer": "It should be reconciled against the renaming map before the old name is retired, so the task points to the correct current location rather than an identifier nobody uses."
+      }
+    ],
+    "searchIntent": "How should warehouse bin names be changed while stock still occupies the affected locations?"
+  },
+  {
     "briefId": "auto-two-records-share-same-reference-text-come-different",
     "slug": "checking-shared-reference-text-across-records-different-senders",
     "category": "3PL & Warehousing",
