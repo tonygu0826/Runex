@@ -22,6 +22,73 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "paginated-stock-snapshots",
+    "slug": "keeping-multi-page-stock-export-within-one-snapshot",
+    "category": "3PL & Warehousing",
+    "title": "Keeping a Multi-Page Stock Export Within One Snapshot",
+    "description": "A multi-page stock export should keep balances within one snapshot, check page completeness separately, and flag any export that is not one simultaneous balance.",
+    "excerpt": "Keep every page of a stock export within the same snapshot, check page completeness apart from the quantities, and tell the receiving team when a single simultaneous balance cannot be preserved.",
+    "keywords": [
+      "multi-page stock export",
+      "single snapshot boundary",
+      "page completeness check",
+      "mixed observation moments",
+      "export not one balance"
+    ],
+    "publishedAt": "2026-12-20",
+    "modifiedAt": "2026-12-20",
+    "readTime": "4 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "A stock export spanning several pages should keep balances within the same snapshot instead of mixing observations from different moments.",
+      "Page completeness should be checked independently of the inventory quantities within each page.",
+      "If a consistent boundary cannot be preserved, the receiving team should be told that the export is not one simultaneous balance."
+    ],
+    "sources": [],
+    "keyAnswer": "A stock export spanning several pages should keep balances within the same snapshot instead of mixing observations from different moments. Page completeness should be checked independently of the inventory quantities within each page. If a consistent boundary cannot be preserved, the receiving team should be told that the export is not one simultaneous balance.",
+    "sections": [
+      {
+        "heading": "What one snapshot means across several pages",
+        "paragraphs": [
+          "A stock export that runs to several pages is often read as a single balance, but that reading is only valid if every page reflects the same observation moment. When page one is generated at one time and page two at another, the combined file mixes balances from different moments. The result may look complete while containing quantities that never coexisted. The operational goal is to keep all pages within one snapshot boundary so the receiving team can treat the export as one simultaneous balance.",
+          "In practice, this means the export process should establish a single observation point and ensure every page is drawn from that same point. If the system cannot hold a consistent view across pages, the export should not be presented as one balance. The boundary is not a formatting detail; it determines whether the receiving team can compare the export with other records or use it for decisions that assume a single point in time."
+        ]
+      },
+      {
+        "heading": "Checking page completeness apart from the quantities",
+        "paragraphs": [
+          "Page completeness and inventory quantities are separate checks. A page can be complete in the sense that every expected row or record is present, while the quantities on that page still come from different moments. Conversely, a page can be missing rows even when the quantities shown are internally consistent. Checking completeness independently means confirming that the export includes all pages and all expected records before interpreting the balances.",
+          "The completeness check should ask whether the page set is whole: are there gaps in page numbering, missing records at page boundaries, or a final page that does not match the expected record count? These questions are about the export's structure, not about whether the stock levels look reasonable. Keeping the two checks separate prevents a quantity that seems plausible from hiding a missing page, and prevents a missing page from being mistaken for a stock change."
+        ]
+      },
+      {
+        "heading": "When a consistent boundary cannot be preserved",
+        "paragraphs": [
+          "There are situations where a single snapshot boundary cannot be maintained across all pages. The export process may be unable to hold a consistent view while pages are generated, or the source system may not support a stable observation point for the duration of the export. In those cases, the export still may be produced, but it should not be treated as one simultaneous balance.",
+          "The decision point is whether to delay the export, split it into clearly labelled separate exports, or proceed with a flag. Each option has trade-offs. Delaying may be appropriate when the receiving team needs a true single-moment balance. Splitting into separate exports with their own observation times can preserve clarity if the receiving team can work with multiple moments. Proceeding with a flag is a last resort that keeps the export moving while making the limitation visible."
+        ]
+      },
+      {
+        "heading": "Telling the receiving team the export is not one balance",
+        "paragraphs": [
+          "When a consistent boundary cannot be preserved, the receiving team should be told plainly that the export is not one simultaneous balance. The message should identify which pages or records come from different moments and what that means for interpretation. A vague note that the export is approximate is less useful than a clear statement that the file mixes observation moments and should not be read as a single balance.",
+          "The flag should travel with the export rather than being sent separately, so anyone who opens the file sees the limitation. The receiving team can then decide whether to request a new export, adjust their comparison, or use the file only for the parts that share a consistent moment. This keeps the limitation visible without discarding work that may still be useful."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "How can a receiving team tell whether a multi-page export is one snapshot?",
+        "answer": "The export should state its observation boundary and confirm that all pages were drawn from that boundary. If the boundary is missing or the pages carry different observation times, the export should be treated as not one simultaneous balance until confirmed otherwise."
+      },
+      {
+        "question": "Does a complete page set mean the export is a valid snapshot?",
+        "answer": "No. Page completeness confirms that all expected pages and records are present, but it does not confirm that the quantities share one observation moment. Completeness and snapshot consistency are separate checks."
+      }
+    ],
+    "searchIntent": "How can a stock export spanning several pages avoid mixing balances from different moments?"
+  },
+  {
     "briefId": "out-of-order-events",
     "slug": "handling-late-shipment-event-arrives-after-newer-status",
     "category": "Supply Chain",
