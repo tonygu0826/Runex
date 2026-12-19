@@ -22,6 +22,80 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "stock-feed-staleness",
+    "slug": "recognising-warehouse-availability-feed-stops-updating",
+    "category": "Fulfillment",
+    "title": "Recognising When a Warehouse Availability Feed Stops Updating",
+    "description": "A sales channel can spot a stalled availability feed by checking its last successful refresh time rather than trusting a repeated balance.",
+    "excerpt": "How a sales channel can tell a repeated balance from a failed feed, and who reviews availability before new commitments.",
+    "keywords": [
+      "stale availability feed",
+      "last successful refresh",
+      "repeated balance versus failed feed",
+      "availability review before commitment",
+      "warehouse feed monitoring"
+    ],
+    "publishedAt": "2026-12-21",
+    "modifiedAt": "2026-12-21",
+    "readTime": "4 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "An availability feed should expose when its balance was last refreshed successfully.",
+      "A repeated balance should be distinguishable from a feed that has failed to deliver a fresh observation.",
+      "The agreed response to a stale feed should identify who reviews availability before new commitments are made."
+    ],
+    "sources": [],
+    "keyAnswer": "An availability feed should expose when its balance was last refreshed successfully, so a repeated figure can be read as a feed that has not delivered a fresh observation rather than as a stable stock level. The agreed response to a stale feed should name who reviews availability before new commitments are made.",
+    "sections": [
+      {
+        "heading": "Why an unchanged balance is not evidence of unchanged stock",
+        "paragraphs": [
+          "A sales channel that receives the same availability figure twice might read it as a stable stock level. That reading is unsafe when the feed has stopped delivering fresh observations. The repeated number could mean nothing has changed, or it could mean the feed is no longer updating. Treating the second case as the first can lead to commitments the warehouse cannot meet.",
+          "The distinction matters because availability drives promises to buyers. If a feed stalls while stock is actually being picked, received or adjusted, a repeated balance can misrepresent what is on hand. The sales channel needs a way to see whether the figure is current before relying on it."
+        ]
+      },
+      {
+        "heading": "Recording the last successful refresh alongside the balance",
+        "paragraphs": [
+          "An availability feed should expose when its balance was last refreshed successfully. That timestamp, shown next to the quantity, lets the sales channel judge the age of the observation. A balance with a recent refresh time is a fresh observation; a balance with an old refresh time is a stale one, even if the number itself looks plausible.",
+          "The refresh time should reflect a successful delivery of a new observation, not merely a scheduled attempt or a repeated transmission of the previous value. When the feed cannot confirm a fresh observation, the timestamp should stop advancing. That pause is the signal the sales channel needs."
+        ]
+      },
+      {
+        "heading": "Telling a quiet feed apart from a failed delivery",
+        "paragraphs": [
+          "A quiet feed and a failed feed can look identical if only the balance is shown. A repeated balance should be distinguishable from a feed that has failed to deliver a fresh observation. The sales channel should be able to see whether the last refresh succeeded and when it occurred, so a stalled feed is not mistaken for stable stock.",
+          "One practical check is to compare the refresh time with the expected update rhythm. If the timestamp has not moved while the balance remains the same, the feed may be stalled. The sales channel should treat that condition as a reason to pause new commitments rather than as confirmation that availability is unchanged."
+        ]
+      },
+      {
+        "heading": "Naming who reviews availability before new commitments",
+        "paragraphs": [
+          "The agreed response to a stale feed should identify who reviews availability before new commitments are made. That named reviewer, whether in the sales channel or the warehouse, becomes the decision point when the refresh time stops advancing. The agreement should state what the reviewer checks and what authority they have to hold or release commitments.",
+          "Without a named reviewer, a stale feed can leave the sales channel guessing whether to trust the repeated balance. The agreement should also say how the reviewer confirms that a fresh observation has arrived and how that confirmation is recorded. This keeps the response consistent each time the feed stalls."
+        ]
+      },
+      {
+        "heading": "What the sales channel should show while a feed is stale",
+        "paragraphs": [
+          "While a feed is stale, the sales channel should show the age of the last successful refresh rather than presenting the repeated balance as current. A visible refresh time or a stale indicator tells buyers and sales staff that the figure may not reflect current stock. The display should avoid implying that the balance is confirmed when the feed has not delivered a fresh observation.",
+          "The sales channel should also make clear what action is expected: hold new commitments until the named reviewer confirms availability, or proceed only under an agreed exception. The display and the response should match, so the person reading the screen knows whether the number can be relied on for a promise."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "How often should the refresh time update?",
+        "answer": "The expected rhythm depends on the feed's design and the sales channel's needs. What matters is that the timestamp advances only on a successful fresh observation, so a stalled feed is visible."
+      },
+      {
+        "question": "Can a repeated balance ever be trusted?",
+        "answer": "A repeated balance can be trusted only when the feed confirms a recent successful refresh. Without that confirmation, the repeated figure should be treated as an unverified observation."
+      }
+    ],
+    "searchIntent": "How should a sales channel recognise that its warehouse availability feed has stopped updating?"
+  },
+  {
     "briefId": "paginated-stock-snapshots",
     "slug": "keeping-multi-page-stock-export-within-one-snapshot",
     "category": "3PL & Warehousing",
