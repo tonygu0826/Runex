@@ -14,7 +14,7 @@ function harness(responses, overrides = {}) {
   return {
     writes, calls, logs,
     run: () => generateSeoArticle({
-      env: { DEEPSEEK_API_KEY: "mock-only", DEEPSEEK_RETRY_DELAY_MS: "1" },
+      env: { GEMINI_API_KEY: "mock-only", GEMINI_RETRY_DELAY_MS: "1" },
       readSource: async () => realSource,
       writeSource: async (_path, data) => writes.push(data),
       logger: { log: (message) => logs.push(message), warn: (message) => logs.push(message) },
@@ -34,6 +34,7 @@ test("plans first against the real archive, then validates and writes exactly on
   const h = harness([unitPlan, unitDraft()]);
   const result = await h.run();
   assert.equal(h.calls.length, 2);
+  assert.ok(h.calls.every(({ model, apiKey }) => model === "gemini-3.5-flash-lite" && apiKey === "mock-only"));
   assert.match(h.calls[0].messages[1].content, /PLAN_ONLY/);
   assert.match(h.calls[1].messages[1].content, /WRITE_ARTICLE/);
   assert.equal(h.calls[0].maxTokens, 2_000);
@@ -45,6 +46,21 @@ test("plans first against the real archive, then validates and writes exactly on
   assert.equal(articles[0].briefId, unitPlan.briefId);
   assert.deepEqual(articles.slice(1), archive);
   assert.ok(result.wordCount >= 450 && result.article.qualityGatePassed);
+});
+
+test("the old provider key alone cannot start article generation", async () => {
+  const h = harness([], { env: { DEEPSEEK_API_KEY: "old-only" } });
+  await assert.rejects(h.run(), /GEMINI_API_KEY/);
+  assert.equal(h.calls.length, 0);
+  assert.equal(h.writes.length, 0);
+});
+
+test("a permanent Gemini failure stops article generation without retries or writes", async () => {
+  const error = Object.assign(new Error("Gemini request failed (403)"), { retryable: false });
+  const h = harness([error, unitPlan, unitDraft()]);
+  await assert.rejects(h.run(), /403/);
+  assert.equal(h.calls.length, 1);
+  assert.equal(h.writes.length, 0);
 });
 
 test("rejects a colliding plan, excludes its brief, and finds a new plan before drafting", async () => {
@@ -67,8 +83,12 @@ test("repairs a plan's exact metadata error before spending a request on prose",
 test("repairs unsafe draft wording without discarding the approved plan or relaxing the gate", async () => {
   const draft = unitDraft();
   draft.sections[0].paragraphs[0] += " This always works.";
-  const h = harness([unitPlan, draft, { replacements: [{ field: "sections.0.paragraphs.0", text: unitDraft().sections[0].paragraphs[0] }] }]);
+  const model = "gemini-2.5-flash";
+  const h = harness([unitPlan, draft, { replacements: [{ field: "sections.0.paragraphs.0", text: unitDraft().sections[0].paragraphs[0] }] }], {
+    env: { GEMINI_API_KEY: "mock-only", GEMINI_MODEL: model },
+  });
   await h.run();
+  assert.ok(h.calls.every((call) => call.model === model));
   assert.match(h.calls[2].messages[1].content, /REPAIR_FIELDS_ONLY/);
   assert.match(h.calls[2].messages.map((item) => item.content).join("\n"), /unsupported wording: "always"/);
   assert.match(h.calls[2].messages[1].content, /sections.0.paragraphs.0/);
@@ -93,7 +113,7 @@ test("repairs wording in the excerpt and FAQ in a single bounded request", async
 test("field repair retries preserve the draft across a network timeout", async () => {
   const draft = unitDraft();
   draft.sections[0].paragraphs[0] += " This always works.";
-  const h = harness([unitPlan, draft, new Error("DeepSeek request timed out after 120000 ms."), {
+  const h = harness([unitPlan, draft, new Error("Gemini request timed out after 120000 ms."), {
     replacements: [{ field: "sections.0.paragraphs.0", text: unitDraft().sections[0].paragraphs[0] }],
   }]);
   const result = await h.run();
@@ -119,13 +139,13 @@ test("repaired fields still undergo full-article copied-prose checks", async () 
   draft.sections[0].paragraphs[0] += " This always works.";
   const h = harness([unitPlan, draft, {
     replacements: [{ field: "sections.0.paragraphs.0", text: archive.slice(0, 6).map((article) => article.keyAnswer).join(" ") }],
-  }], { env: { DEEPSEEK_API_KEY: "mock-only", SEO_GENERATION_MAX_ATTEMPTS: "3" } });
+  }], { env: { GEMINI_API_KEY: "mock-only", SEO_GENERATION_MAX_ATTEMPTS: "3" } });
   await assert.rejects(h.run(), /overlaps too heavily/);
   assert.equal(h.writes.length, 0);
 });
 
 test("exhausted legacy pool fails without any API request or write, including a manual topic", async () => {
-  const h = harness([], { briefs: legacyBriefs, env: { DEEPSEEK_API_KEY: "mock-only", ARTICLE_TOPIC: "returns" } });
+  const h = harness([], { briefs: legacyBriefs, env: { GEMINI_API_KEY: "mock-only", ARTICLE_TOPIC: "returns" } });
   await assert.rejects(h.run(), /No unused editorial briefs remain/);
   assert.equal(h.calls.length, 0);
   assert.equal(h.writes.length, 0);
@@ -133,7 +153,7 @@ test("exhausted legacy pool fails without any API request or write, including a 
 
 test("a manual topic can use the whole unused pool without bypassing coverage checks", async () => {
   const h = harness([unitPlan, unitDraft()], {
-    env: { DEEPSEEK_API_KEY: "mock-only", ARTICLE_TOPIC: "each, inner-pack and case quantities", GITHUB_RUN_NUMBER: "121" },
+    env: { GEMINI_API_KEY: "mock-only", ARTICLE_TOPIC: "each, inner-pack and case quantities", GITHUB_RUN_NUMBER: "121" },
   });
   await h.run();
   assert.match(h.calls[0].messages[1].content, /"id": "unit-of-measure-conversions"/);
@@ -163,7 +183,7 @@ test("planning and drafting share one request budget; invalid plans cannot write
 });
 
 test("network failures use bounded retries and do not mistake a plan for a published article", async () => {
-  const h = harness((_request, number) => number === 1 ? unitPlan : new Error("DeepSeek request timed out after 120000 ms."));
+  const h = harness((_request, number) => number === 1 ? unitPlan : new Error("Gemini request timed out after 120000 ms."));
   await assert.rejects(h.run(), /No article was published after 6 API requests/);
   assert.equal(h.calls.length, 6);
   assert.equal(h.writes.length, 0);
@@ -172,8 +192,8 @@ test("network failures use bounded retries and do not mistake a plan for a publi
 test("a body that copies existing prose is rejected and requires replanning", async () => {
   const draft = unitDraft();
   draft.sections.forEach((section) => { section.paragraphs = [archive.slice(0, 8).map((article) => article.keyAnswer).join(" ")]; });
-  const h = harness([unitPlan, draft, planFor(granularBriefs[1]), new Error("DeepSeek request timed out after 120000 ms.")], {
-    env: { DEEPSEEK_API_KEY: "mock-only", SEO_GENERATION_MAX_ATTEMPTS: "4" },
+  const h = harness([unitPlan, draft, planFor(granularBriefs[1]), new Error("Gemini request timed out after 120000 ms.")], {
+    env: { GEMINI_API_KEY: "mock-only", SEO_GENERATION_MAX_ATTEMPTS: "4" },
   });
   await assert.rejects(h.run(), /No article was published/);
   assert.ok(h.logs.some((line) => /overlaps too heavily/.test(line)), h.logs.join("\n"));
@@ -184,8 +204,8 @@ test("a body that copies existing prose is rejected and requires replanning", as
 
 test("the total deadline reserves build time and caps even oversized configured request timeouts", async () => {
   let clock = Date.UTC(2026, 8, 18);
-  const h = harness(() => { clock += GENERATION_BUDGET_MS; return new Error("DeepSeek request timed out after 120000 ms."); }, {
-    env: { DEEPSEEK_API_KEY: "mock-only", DEEPSEEK_REQUEST_TIMEOUT_MS: "9999999" },
+  const h = harness(() => { clock += GENERATION_BUDGET_MS; return new Error("Gemini request timed out after 120000 ms."); }, {
+    env: { GEMINI_API_KEY: "mock-only", GEMINI_REQUEST_TIMEOUT_MS: "9999999" },
     now: () => clock,
   });
   await assert.rejects(h.run(), /14-minute generation budget is exhausted/);

@@ -32,7 +32,7 @@ test("switches briefs for topic collisions but repairs bounded field failures", 
   assert.equal(qualityFailureAction('Title "New" is too similar to existing title "Old".'), "switch-brief");
   assert.equal(qualityFailureAction("Excerpt is 225 characters; shorten it."), "repair-draft");
   assert.equal(qualityFailureAction('Article contains unsupported wording: "always".'), "repair-draft");
-  assert.equal(qualityFailureAction("DeepSeek request timed out after 120000 ms."), "fresh-draft");
+  assert.equal(qualityFailureAction("Gemini request timed out after 120000 ms."), "fresh-draft");
 });
 
 test("removes rejected briefs from scheduled retries", () => {

@@ -71,14 +71,14 @@ test("the committed automatic pool contains only structurally validated, reviewe
   assert.throws(() => validateAutoStore({ ...empty(), briefs: [{ ...brief, id: "auto-artificial-rename" }] }), /Unreviewed/);
 });
 
-function harness({ store = empty(), manualBriefs = manualEditorialBriefs, responder, clock = () => Date.UTC(2026, 9, 12, 20), readOverride } = {}) {
+function harness({ store = empty(), manualBriefs = manualEditorialBriefs, responder, clock = () => Date.UTC(2026, 9, 12, 20), readOverride, env = {} } = {}) {
   let pool = JSON.stringify(store);
   const calls = [];
   const writes = [];
   const raw = refillCandidates();
   const candidates = raw.map((item, index) => validate(item, [...manualBriefs, ...raw.slice(0, index).map((prior) => validate(prior, manualBriefs))]));
   return { calls, writes, get pool() { return JSON.parse(pool); }, run: () => replenishEditorialPool({
-    env: { DEEPSEEK_API_KEY: "test-only", DEEPSEEK_RETRY_DELAY_MS: "1", ARTICLES_PATH: "archive", SEO_AUTO_POOL_PATH: "pool" },
+    env: { GEMINI_API_KEY: "test-only", GEMINI_RETRY_DELAY_MS: "1", ARTICLES_PATH: "archive", SEO_AUTO_POOL_PATH: "pool", ...env },
     manualBriefs, foundation: editorialFoundation, now: clock, wait: async () => {}, logger: { log() {}, warn() {} },
     readSource: readOverride || (async (path) => path === "archive" ? beforeAuto : pool),
     writeSource: async (path, value) => { assert.equal(path, "pool"); writes.push(value); pool = value; },
@@ -97,10 +97,35 @@ test("initial bootstrap really proposes, independently reviews and saves only a 
   assert.equal(h.writes.length, 1);
   assert.ok(h.calls[0].messages[1].content.startsWith("PROPOSE_NEW_BRIEFS"));
   assert.ok(h.calls[1].messages[1].content.startsWith("INDEPENDENT_SEMANTIC_REVIEW"));
+  assert.ok(h.calls.every(({ model, apiKey }) => model === "gemini-3.5-flash-lite" && apiKey === "test-only"));
   assert.ok(h.pool.briefs.every((item) => item.review.approved));
+  assert.ok(h.pool.briefs.every((item) => item.review.model === h.calls[1].model));
   assert.equal(h.pool.refillPending, false);
   validateAutoStore(h.pool);
   assert.equal(inspectEditorialPool(beforeAuto, [...manualEditorialBriefs, ...h.pool.briefs]).remaining, 63);
+});
+
+test("the selected Gemini model handles both proposals and reviews and is recorded with approvals", async () => {
+  const model = "gemini-2.5-flash";
+  const h = harness({ env: { GEMINI_MODEL: model } });
+  assert.equal((await h.run()).added, 2);
+  assert.deepEqual(h.calls.map((request) => request.model), [model, model]);
+  assert.ok(h.pool.briefs.every((item) => item.review.model === model));
+});
+
+test("the old provider key alone cannot start automatic replenishment", async () => {
+  const h = harness({ env: { GEMINI_API_KEY: undefined, DEEPSEEK_API_KEY: "old-only" } });
+  await assert.rejects(h.run(), /GEMINI_API_KEY/);
+  assert.equal(h.calls.length, 0);
+  assert.equal(h.writes.length, 0);
+});
+
+test("a permanent Gemini failure stops replenishment without retries or writes", async () => {
+  const error = Object.assign(new Error("Gemini request failed (403)"), { retryable: false });
+  const h = harness({ responder: () => error });
+  await assert.rejects(h.run(), /403/);
+  assert.equal(h.calls.length, 1);
+  assert.equal(h.writes.length, 0);
 });
 
 test("a healthy initialized pool makes no provider call or repository write", async () => {
@@ -128,7 +153,7 @@ test("rejected semantic input exhausts the bounded retry budget without adding a
 });
 
 test("network failures and oversized timeout settings remain bounded", async () => {
-  const h = harness({ responder: () => new Error("DeepSeek request timed out after 120000 ms.") });
+  const h = harness({ env: { GEMINI_REQUEST_TIMEOUT_MS: "9999999" }, responder: () => new Error("Gemini request timed out after 120000 ms.") });
   await assert.rejects(h.run(), /No automatic brief was approved/);
   assert.ok(h.calls.length <= 6);
   assert.ok(h.calls.every((item) => item.timeoutMs <= 120_000));
