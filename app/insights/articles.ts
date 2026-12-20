@@ -22,6 +22,80 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "inventory-owner-separation",
+    "slug": "keeping-identical-client-goods-distinguishable-storage-records",
+    "category": "3PL & Warehousing",
+    "title": "Keeping Identical Client Goods Distinguishable in Storage Records",
+    "description": "How an ownership dimension, owner-specific picking instructions and preserved ownership quantities keep identical client goods separable.",
+    "excerpt": "Identical product codes from different clients need an ownership dimension in storage records, owner-specific picking instructions and ownership quantities that survive physical combining.",
+    "keywords": [
+      "inventory ownership dimension",
+      "identical goods different clients",
+      "owner-specific picking instruction",
+      "ownership quantity reconciliation",
+      "shared product code storage records"
+    ],
+    "publishedAt": "2026-12-22",
+    "modifiedAt": "2026-12-22",
+    "readTime": "4 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "An inventory ownership dimension should identify whose units a record represents even when the product codes match.",
+      "A picking instruction should refer to both the product and the permitted inventory owner.",
+      "Combining stock physically should not erase the ownership quantities needed for later reconciliation."
+    ],
+    "sources": [],
+    "keyAnswer": "Storage records should carry an inventory ownership dimension that identifies whose units a record represents, even when product codes match. Picking instructions should name both the product and the permitted inventory owner. Combining stock physically should not erase the ownership quantities needed for later reconciliation.",
+    "sections": [
+      {
+        "heading": "Why a matching product code is not enough to identify whose units are held",
+        "paragraphs": [
+          "When two clients store goods that share the same product code, a storage record that identifies only the product cannot tell whose units are on hand. The code describes what the item is, not who owns it. Without an ownership dimension, a pick instruction that names only the product could be satisfied from either client's stock, and a balance report could show a combined quantity that no single client can reconcile against their own records.",
+          "The practical risk is not only mis-picking. It also appears in reconciliation: if a client asks how many of their units remain, a shared product code with no owner reference leaves the warehouse unable to answer from the record alone. The ownership dimension is what allows the same product code to appear on multiple records while keeping each client's quantity separate."
+        ]
+      },
+      {
+        "heading": "Adding an ownership dimension to storage records",
+        "paragraphs": [
+          "An inventory ownership dimension should identify whose units a record represents even when the product codes match. In practice, this means every storage record that holds client-owned goods carries an owner reference alongside the product code, location and quantity. The owner reference is not a substitute for the product code; it is an additional field that makes the record unambiguous when codes are shared.",
+          "The dimension should be applied consistently across receiving, putaway, storage and picking records so that a unit's owner is never inferred from context. If a record is created without an owner reference, it should be treated as incomplete rather than assumed to belong to the client whose goods happen to be nearby. Consistency matters more than the specific field name: the question to ask is whether every record that represents client-owned units can be traced to an owner without relying on memory or physical proximity."
+        ]
+      },
+      {
+        "heading": "Writing picking instructions that name product and permitted owner",
+        "paragraphs": [
+          "A picking instruction should refer to both the product and the permitted inventory owner. Naming the product alone leaves the picker to choose between identical units, and that choice may not match the order. Naming the owner as well makes the instruction specific enough to execute without a judgement call.",
+          "Where an order permits units from more than one owner, the instruction should say so explicitly rather than leaving the permitted set implied. Where only one owner is permitted, the instruction should name that owner and not present alternatives. The aim is to make the permitted source of units visible at the point of picking, so that a picker does not have to interpret a shared product code or guess which client's stock is intended."
+        ]
+      },
+      {
+        "heading": "Keeping ownership quantities intact when stock is combined physically",
+        "paragraphs": [
+          "Combining stock physically should not erase the ownership quantities needed for later reconciliation. Identical goods from two clients may share a bin or a pallet for space reasons, but the storage record should still show how many units belong to each owner. Physical combining is a handling decision; it is not a reason to merge ownership in the record.",
+          "If the record is reduced to a single combined quantity, the ownership split is lost and can only be reconstructed from memory or from picking history, which may not be reliable. Keeping the ownership quantities separate in the record allows a later count, pick or reconciliation to work from the same split that was recorded when the goods were stored. The physical arrangement can change without changing the ownership quantities the record holds."
+        ]
+      },
+      {
+        "heading": "Reconciling ownership balances after shared storage",
+        "paragraphs": [
+          "After goods have shared storage, reconciliation should start from the ownership quantities in the record rather than from a combined physical count. A count of the shared location confirms the total units present; the record's ownership split is what assigns those units to each client. If the two do not agree, the discrepancy should be investigated before any balance is adjusted, because a combined count alone cannot say which owner's quantity is wrong.",
+          "Questions a buyer should ask include: does every storage record for shared product codes carry an owner reference; do picking instructions name the permitted owner as well as the product; and when stock is combined physically, are the ownership quantities preserved in the record. The answers show whether identical goods from different clients can be separated when a pick, count or reconciliation depends on it."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Can two clients' identical goods share a bin if the record keeps ownership separate?",
+        "answer": "Yes. Physical sharing is a handling arrangement; the storage record should still show the ownership quantities for each client so that picking and reconciliation can distinguish them."
+      },
+      {
+        "question": "What should a picking instruction include when product codes match across clients?",
+        "answer": "It should name both the product and the permitted inventory owner, so the picker does not have to choose between identical units from different clients."
+      }
+    ],
+    "searchIntent": "How should identical goods belonging to different clients remain distinguishable in storage records?"
+  },
+  {
     "briefId": "stock-feed-staleness",
     "slug": "recognising-warehouse-availability-feed-stops-updating",
     "category": "Fulfillment",
