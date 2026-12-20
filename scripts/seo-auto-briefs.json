@@ -1,7 +1,7 @@
 {
   "version": 1,
   "refillPending": true,
-  "consecutiveFailures": 19,
+  "consecutiveFailures": 0,
   "briefs": [
     {
       "id": "auto-should-putaway-task-recorded-only-part-received-quantity",
@@ -653,7 +653,94 @@
         "at": "2026-12-01T03:49:19.129Z",
         "rationale": "Every evidence statement is a reasonable conditional deduction from the cited foundations: hypothetical-examples supports treating a worked example as an illustration with stated assumptions rather than a result, and material-configuration supports checking required function and configuration before substitution and leaving unmatched substitutions unconfirmed. The decision—how a reader should guard against adopting a material substitution by analogy from a worked example—is distinct from the published packing-material-equivalence brief (which addresses confirming an alternative against the current instruction) and from other approved briefs; it targets the reader's use of illustrative examples, a decision not otherwise covered."
       }
+    },
+    {
+      "id": "auto-warehouse-report-shared-one-client-should-define-which",
+      "area": "Scoping a warehouse report to one client's stock",
+      "readerQuestion": "When a warehouse report is shared with one client, what should define which stock and movements the report includes before its totals are used?",
+      "evidence": [
+        "A client-facing report should state the client ownership dimension it was filtered on, so units of the same product held for another client are not counted in the total.",
+        "The report should name its observation window and included locations or statuses, and a comparison with another report should be treated as not comparable where those definitions differ."
+      ],
+      "foundationRefs": [
+        "reporting-boundaries",
+        "client-ownership"
+      ],
+      "reviewedPlan": {
+        "briefId": "auto-warehouse-report-shared-one-client-should-define-which",
+        "title": "Defining the Included Scope of a Client-Specific Warehouse Report",
+        "description": "A client report needs an explicit ownership filter, observation window and included locations before its totals are compared or shared.",
+        "excerpt": "Before a client-specific warehouse report is used, state whose stock it covers, over what window and which locations, so shared storage is not counted twice.",
+        "keywords": [
+          "client-specific warehouse report",
+          "report ownership filter",
+          "report observation window",
+          "included locations and statuses",
+          "shared storage reporting"
+        ],
+        "keyAnswer": "A client-facing report should state the ownership dimension it was filtered on and the observation window and locations it covers. Where two reports use different ownership, window or scope definitions, their totals should be treated as not comparable rather than read as a change.",
+        "operationalBasis": [
+          "A client-facing report should state the client ownership dimension it was filtered on, so units of the same product held for another client are not counted in the total.",
+          "The report should name its observation window and included locations or statuses, and a comparison with another report should be treated as not comparable where those definitions differ."
+        ],
+        "searchIntent": "When a warehouse report is shared with one client, what should define which stock and movements the report includes before its totals are used?",
+        "outline": [
+          "Naming the ownership dimension a report was filtered on",
+          "Stating the observation window and included locations",
+          "Checking comparability before reading a difference",
+          "What to do when the definitions cannot be matched"
+        ]
+      },
+      "review": {
+        "approved": true,
+        "model": "deepseek-v4-flash",
+        "at": "2026-12-20T17:43:14.463Z",
+        "rationale": "Both evidence statements are conditional deductions from the approved foundations: reporting-boundaries supports stating observation window, included scope and non-comparability where definitions differ, and client-ownership supports naming the ownership dimension so another client's identical product is not counted. The decision — what must be defined before a client-specific report's totals are used — is distinct from published coverage (stock-feed-staleness, paginated-stock-snapshots, exception-report comparison) and from the unused inventory-owner-separation brief, which addresses distinguishing owners in storage records and picking instructions rather than scoping a client-facing report's window and locations. No invented facts, numeric limits or service claims."
+      }
+    },
+    {
+      "id": "auto-recipient-asks-warehouse-report-cover-more-locations-was",
+      "area": "Approving a report export beyond its agreed scope",
+      "readerQuestion": "When a recipient asks for a warehouse report to cover more locations or a longer period than was approved, what should happen before the wider export is produced?",
+      "evidence": [
+        "An approval for a report export should state the locations, period and fields permitted, and a request extending beyond that boundary should require a further recorded decision.",
+        "The wider export should be described with its own observation window and included scope rather than presented as the same report with more rows."
+      ],
+      "foundationRefs": [
+        "permissions-boundaries",
+        "reporting-boundaries"
+      ],
+      "reviewedPlan": {
+        "briefId": "auto-recipient-asks-warehouse-report-cover-more-locations-was",
+        "title": "Handling a Request to Widen an Approved Warehouse Report Export",
+        "description": "A request for more locations, a longer period or extra fields than the approved export covers needs a new recorded decision and a restated scope.",
+        "excerpt": "When a recipient asks for a wider warehouse report, confirm the approved boundary, record a new decision for the extension and restate the window and scope.",
+        "keywords": [
+          "report export approval scope",
+          "widening a report export",
+          "report permission boundary",
+          "new decision for extra report scope",
+          "export observation window"
+        ],
+        "keyAnswer": "An approved report export should name the locations, period and fields it covers, and a request beyond that boundary should trigger a further recorded decision rather than an assumed extension. The extended export should carry its own observation window and included scope so it is not read as the original report.",
+        "operationalBasis": [
+          "An approval for a report export should state the locations, period and fields permitted, and a request extending beyond that boundary should require a further recorded decision.",
+          "The wider export should be described with its own observation window and included scope rather than presented as the same report with more rows."
+        ],
+        "searchIntent": "When a recipient asks for a warehouse report to cover more locations or a longer period than was approved, what should happen before the wider export is produced?",
+        "outline": [
+          "What an export approval should state",
+          "Recognising a request that exceeds the approved boundary",
+          "Recording the decision for the wider scope",
+          "Restating the window and scope on the extended export"
+        ]
+      },
+      "review": {
+        "approved": true,
+        "model": "deepseek-v4-flash",
+        "at": "2026-12-20T17:43:14.464Z",
+        "rationale": "The first statement is a direct application of permissions-boundaries (an approval states the permitted action and scope; extension requires a further recorded decision), and the second follows from reporting-boundaries (a report identifies its observation window and included scope). The decision — what to do before producing a wider export than was approved — is distinct from the first candidate (which concerns defining scope of a client report already shared) and from unused extra-work-authorisation-ceilings, which concerns authorising extra warehouse work rather than widening a report export's locations, period or fields. No unsupported external facts or numeric limits."
+      }
     }
-  ],
-  "lastFailure": "No automatic brief was approved after 6 requests. ce to definition, mark not comparable). Changing 'two reports' to 'two periods\nNo supported novel topic: No candidate clears the novelty bar for the entity-identity and exception-resolution focus. Identifier-reuse across senders and refusing to merge on matching text are covered by auto-two-records-share-same-reference-text-come-different; naming the missing input, its owner, and keeping later confirmation linked are covered by auto-work-instruction-s-completion-criteria-cannot-observed and auto-only-part-work-instruction-s-scope-has-been-confirmed; unfinished-work handover with receiving-party confirmation is covered by warehouse-shift-task-continuity; distinguishing physical units from record c\nNo supported novel topic: No candidate clears the novelty bar for the handover-continuity and retry-continuity focus. Retry-continuity decisions are already occupied by failed-message-quarantine (isolating failing messages while keeping unfinished work visible and linking corrected versions), auto-should-retried-warehouse-task-message-checked-does-not (retry preserving original request identity, accepted versus pending work, transmission versus accepted processing), auto-carrier-booking-request-times-out-no-confirmation-should (unconfirmed retry without double tender), incremental-export-watermarks, and auto-incrementa\nNo supported novel topic: No candidate clears the novelty bar for the reporting-boundaries and permissions-boundaries focus. Stating observation window, included scope and calculation basis before comparing figures, and treating incompatible definitions as not comparable, is already covered by auto-two-exception-reports-show-different-counts-same-issue and order-cycle-time-boundaries. The permission point that visibility or approval for one action does not authorise a wider scope is covered by permissions-boundaries-based briefs extra-work-authorisation-ceilings, auto-correction-approved-should-approval-state-whether-s\nauto-revised-instruction-arrives-mid-task-should-handover-old: Evidence is a reasonable conditional deduction from instruction-revisions, handover-continuity and partial-completion. However, the decision overlaps heavily with published briefs kit-instruction-revisions (revised instruction version, effective work-order boundary, units assembled under earlier version, separately authorised rework) and warehouse-shift-task-continuity (handover of unfinished work, completed step vs next action, receiving shift confirmation). The mid-task handover framing is a recombination of the same version-boundary and handover-confirmation steps rather than a distinct new decision.; auto-late-event-arrives-after-verified-later-event-should-one: Evidence is well grounded in event-order, evidence-provenance and exception-resolution. But the decision duplicates the published brief out-of-order-events (preserve event time and received time, late event must not overwrite newer status, retain late update for investigation). The added 'verified' qualifier and uncertainty flag do not create a materially distinct decision framework.; auto-instruction-revised-while-units-already-staged-under: Evidence is a reasonable deduction from instruction-revisions, instruction-scope and permissions-boundaries. However, it substantially overlaps kit-instruction-revisions (units assembled under earlier version identified, rework separately authorised rather than inferred from new specification) and rework-first-sample-approval. The staged-units release-versus-rework framing restates the same version-boundary a\nDeepSeek request failed (402); provider request failed."
+  ]
 }
