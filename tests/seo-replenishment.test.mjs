@@ -18,6 +18,8 @@ const start = source.lastIndexOf("\n  {", anchor);
 assert.ok(anchor >= 0 && start > source.indexOf(marker));
 const beforeAuto = source.slice(0, source.indexOf(marker) + marker.length) + source.slice(start);
 const articles = extractExistingArticleSignals(beforeAuto);
+// This archive covers the original 40 questions and one from the first expansion.
+const afterTwoApprovals = manualEditorialBriefs.length - 41 + 2;
 const empty = () => ({ version: 1, briefs: [], refillPending: false, consecutiveFailures: 0 });
 const validate = (raw, existingBriefs = manualEditorialBriefs) => validateProposedBrief(raw, { existingArticles: articles, existingBriefs });
 const approved = (candidate) => ({ ...candidate, review: { approved: true, model: "mock-only", at: "2026-10-12T20:00:00Z", rationale: "The cited principles support the distinct task and its conditional recommendations." } });
@@ -93,14 +95,14 @@ test("initial bootstrap really proposes, independently reviews and saves only a 
   const result = await h.run();
   assert.equal(result.added, 2);
   assert.equal(result.requests, 2);
-  assert.equal(result.remaining, 63);
+  assert.equal(result.remaining, afterTwoApprovals);
   assert.equal(h.writes.length, 1);
   assert.ok(h.calls[0].messages[1].content.startsWith("PROPOSE_NEW_BRIEFS"));
   assert.ok(h.calls[1].messages[1].content.startsWith("INDEPENDENT_SEMANTIC_REVIEW"));
   assert.ok(h.pool.briefs.every((item) => item.review.approved));
   assert.equal(h.pool.refillPending, false);
   validateAutoStore(h.pool);
-  assert.equal(inspectEditorialPool(beforeAuto, [...manualEditorialBriefs, ...h.pool.briefs]).remaining, 63);
+  assert.equal(inspectEditorialPool(beforeAuto, [...manualEditorialBriefs, ...h.pool.briefs]).remaining, afterTwoApprovals);
 });
 
 test("a healthy initialized pool makes no provider call or repository write", async () => {
@@ -148,7 +150,7 @@ test("the final remote recheck protects approved history and newly consumed ques
   const second = approved(validate(refillCandidates()[1], [...manualEditorialBriefs, first]));
   const baseStore = { ...empty(), briefs: [first] };
   const nextStore = { ...empty(), briefs: [first, second] };
-  assert.equal(validatePendingPool({ baseStore, nextStore, source: beforeAuto }).remaining, 63);
+  assert.equal(validatePendingPool({ baseStore, nextStore, source: beforeAuto }).remaining, afterTwoApprovals);
   assert.throws(() => validatePendingPool({ baseStore, nextStore: { ...nextStore, briefs: [second] }, source: beforeAuto }), /delete or modify/);
   const newArticle = { ...second.reviewedPlan, slug: "recently-covered", publishedAt: "2026-10-12" };
   const changedSource = beforeAuto.replace(marker, `${marker}\n${JSON.stringify(newArticle, null, 2)},`);
