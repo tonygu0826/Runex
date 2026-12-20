@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { deepSeekRequestSettings, requestDeepSeekContent, retryDelayForAttempt, waitBeforeRetry } from "./deepseek-client.mjs";
+import { geminiRequestSettings, requestGeminiContent, retryDelayForAttempt, waitBeforeRetry } from "./seo-gemini-client.mjs";
 import {
   formatExistingCoverage,
   qualityFailureAction,
@@ -24,7 +24,7 @@ export async function generateSeoArticle({
   briefs = editorialBriefs,
   readSource = readFile,
   writeSource = writeFile,
-  requestContent = requestDeepSeekContent,
+  requestContent = requestGeminiContent,
   wait = waitBeforeRetry,
   logger = console,
   now = Date.now,
@@ -33,13 +33,9 @@ export async function generateSeoArticle({
 
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
   const articlesPath = env.ARTICLES_PATH || path.join(root, "app", "insights", "articles.ts");
-  const apiUrl = `${(env.DEEPSEEK_API_BASE || "https://api.deepseek.com").replace(/\/$/, "")}/chat/completions`;
-  const model = env.DEEPSEEK_MODEL || "deepseek-v4-flash";
-  const apiKey = env.DEEPSEEK_API_KEY;
-  const { timeoutMs: requestTimeoutMs, retryDelayMs } = deepSeekRequestSettings(env);
+  const { apiKey, model, timeoutMs: requestTimeoutMs, retryDelayMs } = geminiRequestSettings(env);
   const { maxAttempts } = seoGenerationSettings(env);
-
-  if (!apiKey) throw new Error("DEEPSEEK_API_KEY is missing.");
+  logger.log(`Article generation model: ${model}.`);
 
   const source = await readSource(articlesPath, "utf8");
   const marker = "export const articles: Article[] = [";
@@ -144,7 +140,7 @@ export async function generateSeoArticle({
     try {
       return JSON.parse(rawContent.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, ""));
     } catch (error) {
-      throw new Error(`DeepSeek returned invalid JSON: ${error.message}`);
+      throw new Error(`Gemini returned invalid JSON: ${error.message}`);
     }
   }
 
@@ -290,7 +286,7 @@ export async function generateSeoArticle({
       requests += 1;
       logger.log(`${phase === "plan" ? "Topic planning" : phase === "repair" ? "Targeted field repair" : "Article writing"} request ${requests}/${maxAttempts}.`);
       previousRawContent = await requestContent({
-        apiUrl, apiKey, model, messages,
+        apiKey, model, messages,
         timeoutMs: Math.min(requestTimeoutMs, 120_000, remainingMs),
         maxTokens: phase === "plan" ? 2_000 : 8_000,
       });
@@ -312,6 +308,7 @@ export async function generateSeoArticle({
       break;
     } catch (error) {
       lastError = error instanceof Error ? error : new Error(String(error));
+      if (lastError.retryable === false) break;
       failedBriefId = plan?.briefId || (typeof generated?.briefId === "string" ? generated.briefId : "");
       retryAction = qualityFailureAction(lastError.message);
       retryPhase = phase;
