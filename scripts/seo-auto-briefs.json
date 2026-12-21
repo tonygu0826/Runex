@@ -1,7 +1,7 @@
 {
   "version": 1,
   "refillPending": true,
-  "consecutiveFailures": 0,
+  "consecutiveFailures": 1,
   "briefs": [
     {
       "id": "auto-should-putaway-task-recorded-only-part-received-quantity",
@@ -742,5 +742,6 @@
         "rationale": "The first statement is a direct application of permissions-boundaries (an approval states the permitted action and scope; extension requires a further recorded decision), and the second follows from reporting-boundaries (a report identifies its observation window and included scope). The decision — what to do before producing a wider export than was approved — is distinct from the first candidate (which concerns defining scope of a client report already shared) and from unused extra-work-authorisation-ceilings, which concerns authorising extra warehouse work rather than widening a report export's locations, period or fields. No unsupported external facts or numeric limits."
       }
     }
-  ]
+  ],
+  "lastFailure": "No automatic brief was approved after 6 requests. Invalid review reason: use 20-800 characters.\nInvalid review reason: use 20-800 characters.\nInvalid review reason: use 20-800 characters."
 }
