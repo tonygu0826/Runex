@@ -22,6 +22,97 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "consolidated-delivery-order-links",
+    "slug": "linking-several-customer-orders-one-consolidated-delivery",
+    "category": "Fulfillment",
+    "title": "Linking Several Customer Orders to One Consolidated Delivery",
+    "description": "When several orders leave on one consolidated delivery, keep each order reference, its fulfilled quantities and any exception traceable to that delivery.",
+    "excerpt": "A consolidated delivery should preserve the order references inside it, keep per-order fulfilled quantities visible and trace any exception to the affected order contents.",
+    "keywords": [
+      "consolidated delivery order links",
+      "order reference in consolidated shipment",
+      "per-order fulfilled quantities",
+      "delivery exception traceability",
+      "multi-order shipment record"
+    ],
+    "publishedAt": "2026-12-23",
+    "modifiedAt": "2026-12-23",
+    "readTime": "5 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "A consolidated delivery should preserve the order references included in its physical shipment.",
+      "Delivery-level progress should not erase differences in the quantities fulfilled on individual orders.",
+      "A delivery exception should be traceable to the particular order contents affected."
+    ],
+    "sources": [],
+    "keyAnswer": "A consolidated delivery should preserve the order references included in its physical shipment, so the delivery record shows which orders travelled together. Delivery-level progress should not erase differences in the quantities fulfilled on individual orders, and any delivery exception should be traceable to the particular order contents affected.",
+    "sections": [
+      {
+        "heading": "Preserving order references inside the consolidated shipment",
+        "paragraphs": [
+          "When several customer orders are packed together for one delivery, the delivery record should list every order reference that is physically included. This is not just a note for the file; it is the link that lets a warehouse team, a carrier or a customer service representative answer which orders travelled on that load. Without those links, a delivery-level status such as 'shipped' or 'delivered' becomes a single label that hides the fact that multiple orders were inside.",
+          "The order references should be attached to the delivery at the point where the physical consolidation is confirmed, not added later from memory. If a delivery is built from several pick lists or packing documents, each document's order reference should be carried into the delivery record. A practical check is to compare the order references on the delivery record with the references on the packing documents before the load is sealed. If a reference is missing or duplicated, resolve it before the delivery leaves the dock."
+        ],
+        "bullets": [
+          "List every order reference included in the physical shipment on the delivery record.",
+          "Attach references when consolidation is confirmed, not after dispatch.",
+          "Compare delivery references with packing documents before sealing the load."
+        ]
+      },
+      {
+        "heading": "Keeping per-order fulfilled quantities visible at delivery level",
+        "paragraphs": [
+          "A consolidated delivery often contains orders that are not fulfilled in the same way. One order may be complete, another may be partially fulfilled because an item was unavailable, and a third may include a substitution. The delivery record should show the fulfilled quantity for each order line, not just a total quantity for the whole delivery. A single delivery-level quantity can mask a shortfall on one order and an over-shipment on another, making it harder to answer customer questions or reconcile invoices.",
+          "The delivery-level progress should not erase these differences. If the delivery is marked as dispatched or delivered, the per-order quantities should remain visible alongside that status. A useful practice is to keep the order-level fulfilled quantity as a separate field from the delivery-level total, and to flag any order where the fulfilled quantity differs from the ordered quantity. That flag gives the team a clear signal to check whether the difference was agreed, such as a partial shipment instruction, or whether it needs follow-up."
+        ],
+        "bullets": [
+          "Record fulfilled quantities per order line, not only as a delivery total.",
+          "Keep per-order quantities visible after the delivery status changes.",
+          "Flag orders where fulfilled quantity differs from ordered quantity for review."
+        ]
+      },
+      {
+        "heading": "Tracing a delivery exception to the affected order contents",
+        "paragraphs": [
+          "When a delivery exception occurs, such as a damaged carton, a missing parcel or a delivery refusal, the record should identify which order contents were affected. A delivery-level exception note that says 'one carton damaged' is not enough if the delivery contained several orders. The exception should link to the specific order reference and the item or quantity involved, so the right customer order can be corrected or re-shipped without disturbing the rest of the delivery.",
+          "This traceability depends on the order links being in place before the exception happens. If the delivery record already lists order references and per-order quantities, the exception can be attached to the affected order line. If those links are missing, the team may have to reconstruct them from packing documents, which takes time and can introduce errors. A practical approach is to record the exception against the order reference and the affected quantity at the moment it is observed, and to keep that exception visible even if the rest of the delivery is marked as complete."
+        ],
+        "bullets": [
+          "Link each exception to the specific order reference and affected contents.",
+          "Record the exception when observed, not after the delivery is closed.",
+          "Keep the exception visible even if the overall delivery status is complete."
+        ]
+      },
+      {
+        "heading": "Checking the order links before the delivery is closed",
+        "paragraphs": [
+          "Before a consolidated delivery is closed, the order links should be checked against the physical shipment and the delivery documents. This check is not about re-counting every unit; it is about confirming that the delivery record tells the same story as the packing documents and the carrier's handoff record. Ask whether every order reference on the packing documents appears on the delivery record, whether the per-order fulfilled quantities match the packed quantities, and whether any exception is linked to the correct order.",
+          "A closing check also helps catch cases where an order was added to the delivery late or removed before dispatch. If an order reference appears on the delivery record but not on the packing documents, or the reverse, that discrepancy should be resolved before the delivery is closed. The goal is to leave a record that can answer, for each order, what travelled, how much was fulfilled and whether any exception affected it. That record supports customer communication, invoice reconciliation and any later review without relying on memory or separate spreadsheets."
+        ],
+        "bullets": [
+          "Confirm every order reference on packing documents appears on the delivery record.",
+          "Check per-order fulfilled quantities against packed quantities.",
+          "Resolve any mismatch between delivery record and packing documents before closing."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "What if one order in a consolidated delivery is partially fulfilled?",
+        "answer": "The delivery record should show the fulfilled quantity for that order separately from the delivery total. The partial fulfilment should be flagged so the team can confirm whether it was agreed, such as under a partial shipment instruction, and whether the remaining quantity needs a next action."
+      },
+      {
+        "question": "How should a delivery exception be recorded when several orders are affected?",
+        "answer": "Record the exception against each affected order reference and the specific contents involved. If the exception affects only part of the delivery, keep the unaffected orders visible as complete while the affected order carries the exception link."
+      },
+      {
+        "question": "Does a delivery-level status replace the need for order-level links?",
+        "answer": "No. A delivery-level status such as dispatched or delivered describes the whole load, but it should not erase the order references or per-order fulfilled quantities. Those links remain necessary for customer answers, invoice checks and exception follow-up."
+      }
+    ],
+    "searchIntent": "How should several customer orders be linked when they leave on one consolidated delivery?"
+  },
+  {
     "briefId": "inventory-owner-separation",
     "slug": "keeping-identical-client-goods-distinguishable-storage-records",
     "category": "3PL & Warehousing",
