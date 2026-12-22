@@ -1,4 +1,5 @@
 import { expandedBriefs } from "./seo-editorial-expansion.mjs";
+import { operationsBriefs } from "./seo-operations-briefs.mjs";
 import autoPool from "./seo-auto-briefs.json" with { type: "json" };
 import { validateAutoStore } from "./seo-auto-store.mjs";
 
@@ -396,5 +397,5 @@ export const granularBriefs = [
   },
 ];
 
-export const manualEditorialBriefs = [...legacyBriefs, ...granularBriefs, ...expandedBriefs];
+export const manualEditorialBriefs = [...legacyBriefs, ...granularBriefs, ...expandedBriefs, ...operationsBriefs];
 export const editorialBriefs = [...manualEditorialBriefs, ...validateAutoStore(autoPool).briefs];

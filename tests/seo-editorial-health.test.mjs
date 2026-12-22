@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { editorialBriefs, manualEditorialBriefs, granularBriefs, legacyBriefs } from "../scripts/seo-editorial-briefs.mjs";
+import { editorialBriefs, granularBriefs, legacyBriefs } from "../scripts/seo-editorial-briefs.mjs";
 import { expandedBriefs } from "../scripts/seo-editorial-expansion.mjs";
+import { operationsBriefs } from "../scripts/seo-operations-briefs.mjs";
 import { capacityLevel, inspectEditorialPool, syncCapacityIssue } from "../scripts/seo-editorial-health.mjs";
 import { extractExistingArticleSignals, slugifyTitle } from "../scripts/seo-quality.mjs";
 import { validateTopicPlan } from "../scripts/seo-topic-planner.mjs";
@@ -21,7 +22,7 @@ test("reproduces the exhausted 40-brief pool and restores 62 distinct questions"
   const oldPool = inspectEditorialPool(exhaustedSource, [...legacyBriefs, ...granularBriefs]);
   assert.equal(oldPool.remaining, 0);
   assert.equal(oldPool.level, "depleted");
-  const health = inspectEditorialPool(exhaustedSource, manualEditorialBriefs);
+  const health = inspectEditorialPool(exhaustedSource, [...legacyBriefs, ...granularBriefs, ...expandedBriefs]);
   assert.equal(health.total, 102);
   assert.equal(health.consumed, 40);
   assert.equal(health.remaining, 62);
@@ -36,6 +37,24 @@ test("every new plan probe passes unchanged gates against all past and new cover
     coverage.unshift({ ...plan, slug: slugifyTitle(plan.title, 64, plan.keywords) });
   }
   assert.equal(coverage.length, 137);
+});
+
+test("the operations batch adds 50 usable questions against the December archive and one another", () => {
+  // Cut off later publications, including articles that will consume these briefs.
+  const cutoff = source.indexOf('"briefId": "inventory-owner-separation"');
+  const first = source.lastIndexOf("\n  {", cutoff);
+  assert.ok(cutoff >= 0 && first > source.indexOf(marker), "Review the December archive anchor.");
+  const archive = source.slice(0, source.indexOf(marker) + marker.length) + source.slice(first);
+  const health = inspectEditorialPool(archive);
+  const available = new Set(health.unused.map(brief => brief.id));
+  const coverage = extractExistingArticleSignals(archive);
+  assert.equal(coverage.length, 139);
+  assert.equal(operationsBriefs.length, 50);
+  for (const brief of operationsBriefs) {
+    assert.ok(available.has(brief.id), brief.id);
+    const plan = validateTopicPlan(planFor(brief), [brief], coverage);
+    coverage.unshift({ ...plan, slug: slugifyTitle(plan.title, 64, plan.keywords) });
+  }
 });
 
 test("invalid input cannot create false capacity; repeated IDs/questions are rejected", () => {
