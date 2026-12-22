@@ -22,6 +22,77 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "split-order-notification-contents",
+    "slug": "split-order-notification-should-tell-customer",
+    "category": "Fulfillment",
+    "title": "What a Split-Order Notification Should Tell the Customer",
+    "description": "When one order leaves in several dispatches, the notification should name the lines and quantities in each, link tracking to that dispatch and keep the outstanding balance visible.",
+    "excerpt": "A split-order notification should state which lines and quantities belong to each dispatch, tie each tracking reference to its own dispatch and show the outstanding order balance.",
+    "keywords": [
+      "split-order notification",
+      "separate dispatches one order",
+      "dispatch line and quantity",
+      "tracking reference per dispatch",
+      "outstanding order balance"
+    ],
+    "publishedAt": "2026-12-24",
+    "modifiedAt": "2026-12-24",
+    "readTime": "4 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "A split-order notification should state which lines and quantities belong to each dispatch.",
+      "A tracking reference should be linked to its particular dispatch rather than described as the whole order.",
+      "The outstanding order balance should remain visible alongside the units already dispatched."
+    ],
+    "sources": [],
+    "keyAnswer": "A split-order notification should state which order lines and quantities belong to each dispatch, and each tracking reference should be linked to its particular dispatch rather than described as the whole order. The outstanding order balance should remain visible alongside the units already dispatched.",
+    "sections": [
+      {
+        "heading": "Naming the lines and quantities in each dispatch",
+        "paragraphs": [
+          "When an order leaves in more than one dispatch, the notification needs to be specific about what is in each one. A customer who ordered three lines and receives a notification for the first dispatch should be able to see exactly which lines and how many units are included, rather than a general message that part of the order has shipped. This clarity matters because the customer may be receiving the order at different times or may need to reconcile the delivery against their own records.",
+          "For each dispatch, list the order line reference, the product description as the customer knows it, and the quantity included in that dispatch. If a line is split across dispatches, state the quantity in this dispatch and make clear that more of the same line is still to come. Avoid describing the dispatch as the order; it is one part of the order. The notification should also identify the order it relates to so the customer can connect the dispatch to their original purchase."
+        ]
+      },
+      {
+        "heading": "Linking each tracking reference to its own dispatch",
+        "paragraphs": [
+          "A tracking reference belongs to a particular dispatch, not to the whole order. The notification should present each tracking reference alongside the dispatch it covers, so the customer knows which parcels or shipment to follow. If the notification lists several tracking references, make the association explicit: for example, state that tracking reference A covers the items in dispatch one, and tracking reference B covers dispatch two. This prevents the customer from assuming a single tracking number follows the entire order.",
+          "Where a dispatch contains multiple parcels, the notification can list the tracking references for that dispatch together, but it should still make clear that they all belong to the same dispatch. If a tracking reference is not yet available at the time of notification, say so rather than leaving the customer to guess. The goal is to remove ambiguity about what each reference tracks."
+        ]
+      },
+      {
+        "heading": "Showing the outstanding balance beside dispatched units",
+        "paragraphs": [
+          "The notification should show the customer what has been dispatched and what remains outstanding. A simple way to do this is to include a summary for the order: the total quantity ordered, the quantity dispatched so far, and the quantity still to be dispatched. This balance should be visible in the same notification, not buried in a separate account page. When a line is partially dispatched, the outstanding balance for that line should be clear.",
+          "Keeping the outstanding balance visible helps the customer plan for the remaining delivery and reduces follow-up questions. It also sets expectations: if the remaining quantity has a known next action, such as a planned dispatch date, the notification can mention it, but only if that information is confirmed. If the next action is not yet known, the notification should still show the balance without inventing a date."
+        ]
+      },
+      {
+        "heading": "Checking the notification before it is sent",
+        "paragraphs": [
+          "Before a split-order notification goes out, a quick check can catch common problems. Confirm that the lines and quantities in the notification match the dispatch record, that each tracking reference is linked to the correct dispatch, and that the outstanding balance is calculated from the order total minus all dispatched quantities, including this one. If the order has been amended or partially cancelled, the balance should reflect the current order, not the original.",
+          "It also helps to check that the notification does not describe the dispatch as the complete order. Language such as \"your order has shipped\" can be misleading when only part of it has left. Use wording that makes the split clear, such as \"dispatch 1 of your order\" or \"part of your order has shipped.\" Finally, consider whether the customer needs any action, such as knowing that a second tracking reference will follow; if so, state it plainly."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Should the notification include a tracking reference for the whole order?",
+        "answer": "No. Each tracking reference should be linked to its particular dispatch. Describing a tracking reference as covering the whole order can confuse the customer when other dispatches are still to come."
+      },
+      {
+        "question": "What if a line is split across several dispatches?",
+        "answer": "State the quantity included in the current dispatch and show the remaining quantity for that line as part of the outstanding balance. The customer should be able to see that more of the same line is still to be dispatched."
+      },
+      {
+        "question": "Is it necessary to show the outstanding balance in every notification?",
+        "answer": "Yes. Keeping the outstanding order balance visible alongside the units already dispatched helps the customer understand what has arrived and what is still expected, without needing to check another source."
+      }
+    ],
+    "searchIntent": "What should a customer notification include when one order leaves in separate dispatches?"
+  },
+  {
     "briefId": "consolidated-delivery-order-links",
     "slug": "linking-several-customer-orders-one-consolidated-delivery",
     "category": "Fulfillment",
