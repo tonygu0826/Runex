@@ -135,8 +135,8 @@ export default async function ServicePage({ params }: PageProps) {
 
           <section className="service-quote-prep" id="quote-preparation" aria-labelledby="quote-preparation-title">
             <small>BEFORE REQUESTING A QUOTE</small>
-            <h2 id="quote-preparation-title">Information that makes the plan more useful</h2>
-            <p>A useful operating plan starts with the freight profile, expected activity and known exceptions. Exact requirements can be confirmed after the first conversation.</p>
+            <h2 id="quote-preparation-title">What to send for a quote</h2>
+            <p>Estimates are fine for a first conversation. Flag any details that still need confirmation before you book.</p>
             <ul>{service.planningInputs.map((item) => <li key={item}>{item}</li>)}</ul>
             <Link className="button button-primary" href={quoteHref}>{service.quoteLabel} <Arrow /></Link>
           </section>

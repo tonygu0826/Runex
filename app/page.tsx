@@ -29,7 +29,7 @@ const solutionCards = [
   {
     type: "IMPORTERS & DISTRIBUTORS",
     title: "Keep inbound freight moving",
-    text: "Coordinate receiving, pallet handling, short- or long-term storage and onward distribution without adding another handoff.",
+    text: "For goods arriving from China or other origins, plan receiving in Canada, pallet handling, short- or long-term storage and onward distribution.",
     href: "/solutions/transportation-cross-docking-canada",
   },
   {

@@ -45,7 +45,12 @@ export default async function ArticlePage({ params }: PageProps) {
     "Distribution": "transportation-cross-docking-canada",
     "Supply Chain": "transportation-cross-docking-canada",
   };
-  const relatedService = getService(serviceByCategory[article.category]);
+  const relatedService = getService(inquiryPath?.serviceSlug ?? serviceByCategory[article.category]);
+  const quoteQuery = inquiryPath?.query ?? (
+    article.category === "Fulfillment" ? "fulfillment" :
+    article.category === "Distribution" ? "transportation" :
+    article.category === "Supply Chain" ? undefined : relatedService?.quoteQuery
+  );
   const relatedArticles = getPublishedArticles()
     .filter((item) => item.slug !== article.slug && item.category === article.category)
     .slice(0, 3);
@@ -136,7 +141,14 @@ export default async function ArticlePage({ params }: PageProps) {
               )}
             </section>
 
-            <section className="article-contact"><div><small>NEED HELP WITH YOUR OPERATION?</small><h2>Build the right logistics workflow.</h2><p>Tell Runex what you receive, store, prepare and deliver. We will help map the next step.</p></div><a className="button button-primary" href="mailto:info@runexlogi.com?subject=Runex%20Logistics%20Inquiry">Contact our team <Arrow /></a></section>
+            <section className="article-contact">
+              <div>
+                <small>PLANNING A SHIPMENT?</small>
+                <h2>Request a logistics quote</h2>
+                <p>Share your quantities, destinations and timing in the form or <a href="mailto:info@runexlogi.com?subject=Runex%20Logistics%20Inquiry"><u>email our team</u></a>.</p>
+              </div>
+              <Link className="button button-primary" href={quoteQuery ? `/contact?service=${quoteQuery}` : "/contact"}>Get a Quote <Arrow /></Link>
+            </section>
           </div>
         </div>
       </article>

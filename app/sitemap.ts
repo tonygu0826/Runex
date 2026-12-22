@@ -10,10 +10,11 @@ const baseUrl = "https://runexlogi.com";
 export default function sitemap(): MetadataRoute.Sitemap {
   const publishedArticles = getPublishedArticles();
   const siteUpdated = new Date("2026-11-12");
+  const serviceUpdate = new Date("2026-12-22");
   return [
-    { url: baseUrl, lastModified: siteUpdated },
-    { url: `${baseUrl}/solutions`, lastModified: siteUpdated },
-    ...services.map((service) => ({ url: `${baseUrl}/solutions/${service.slug}`, lastModified: siteUpdated })),
+    { url: baseUrl, lastModified: serviceUpdate },
+    { url: `${baseUrl}/solutions`, lastModified: serviceUpdate },
+    ...services.map((service) => ({ url: `${baseUrl}/solutions/${service.slug}`, lastModified: serviceUpdate })),
     { url: `${baseUrl}/about`, lastModified: siteUpdated },
     { url: `${baseUrl}/insights`, lastModified: new Date(publishedArticles[0]?.publishedAt ?? siteUpdated) },
     { url: `${baseUrl}/contact`, lastModified: siteUpdated },

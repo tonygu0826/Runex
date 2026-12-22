@@ -91,7 +91,7 @@ for (const [slug, heading] of [
     assert.match(html, new RegExp(`<h1[^>]*>${heading}</h1>`));
     assert.match(html, /"@type":"Service"/);
     assert.match(html, /"@type":"BreadcrumbList"/);
-    assert.match(html, /Information that makes the plan more useful/);
+    assert.match(html, /What to send for a quote/);
     assert.match(html, /RELATED OPERATIONAL INSIGHTS/);
     assert.match(html, /href=["']\/insights\//);
   });
@@ -224,7 +224,7 @@ test("renders native mobile navigation and responsive hero assets", async () => 
 });
 
 test("service quote paths preselect the relevant requested work", async () => {
-  for (const [slug, query] of [["fba-ecommerce-prep-canada", "fba"], ["transportation-cross-docking-canada", "crossdock"]]) {
+  for (const [slug, query] of [["warehousing-fulfillment-canada", "warehousing"], ["fba-ecommerce-prep-canada", "fba"], ["transportation-cross-docking-canada", "crossdock"]]) {
     const html = await (await render(`/solutions/${slug}`)).text();
     assert.match(html, new RegExp(`href="/contact\\?service=${query}"`));
     assert.match(html, /What to include/);
@@ -244,5 +244,22 @@ test("only the revised evidence-reviewed priority guide becomes indexable", asyn
     const legacyHtml = await (await render(`/insights/${legacy}`)).text();
     assert.match(legacyHtml, /content="noindex, follow"/);
     assert.doesNotMatch(sitemap, new RegExp(legacy));
+  }
+});
+
+test("articles send readers to the relevant service without losing the email option", async () => {
+  for (const [slug, service, detail] of [
+    ["practical-3pl-quote-brief-preparation", "warehousing", "weekly order volume"],
+    ["packing-photo-instructions-match-images-parcels", "fulfillment", "fulfillment quote"],
+    ["coordinating-cross-docking-short-transfer-window", "crossdock", "affected cartons"],
+    ["assembling-shipment-evidence-freight-discrepancy-review", "transportation", "freight forwarder"],
+  ]) {
+    const response = await render("/insights/" + slug);
+    assert.equal(response.status, 200, slug);
+    const article = (await response.text()).match(/<article>([\s\S]*?)<\/article>/)?.[1] || "";
+    assert.ok(article.includes(detail), slug);
+    const links = [...article.matchAll(/href="\/contact\?service=([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(links, [service, service], slug);
+    assert.match(article, /mailto:info@runexlogi.com/);
   }
 });
