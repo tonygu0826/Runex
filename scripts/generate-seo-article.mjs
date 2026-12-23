@@ -10,6 +10,7 @@ import {
   seoGenerationSettings,
 } from "./seo-generation-policy.mjs";
 import { extractExistingArticleSignals, findTopicCollision, jaccard, normalizeWords, slugifyTitle } from "./seo-quality.mjs";
+import { buyerShortlist } from "./seo-buyer-mix.mjs";
 import { editorialBriefs } from "./seo-editorial-briefs.mjs";
 import { REPLENISH_AT } from "./seo-editorial-health.mjs";
 import { hasArticlePublishedOn } from "./check-seo-publication.mjs";
@@ -83,6 +84,7 @@ export async function generateSeoArticle({
   ${JSON.stringify(plan, null, 2)}
   ${requestedTopic ? `Requested topic: ${requestedTopic}` : ""}
 
+  When relevant, show what the reader should send a provider or compare before booking. Avoid sales pitches and unsupported service claims.
   Use only the approved plan's brief and operational evidence. Do not switch topics during writing or turn a narrow question into a generic overview.
 
   Editorial briefs:
@@ -256,7 +258,10 @@ export async function generateSeoArticle({
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     const phase = fieldRepair ? "repair" : plan ? "draft" : "plan";
     const eligibleBriefs = selectableBriefsForAttempt({ briefs: selectableBriefs, blockedBriefIds });
-    const attemptBriefs = requestedTopic ? eligibleBriefs : eligibleBriefs.slice(0, 6);
+    // Only prioritize the first automatic plan. A rejected plan may need
+    // another topic; the filtered, rotated pool remains available for recovery.
+    const attemptBriefs = requestedTopic ? eligibleBriefs :
+      attempt === 1 ? buyerShortlist(eligibleBriefs, publishedAt) : eligibleBriefs.slice(0, 6);
     if (!attemptBriefs.length) {
       lastError = new Error("Every unused editorial brief was rejected. Add genuinely new editorial input; do not recycle covered briefs.");
       break;

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { buyerBriefs } from "../scripts/seo-buyer-briefs.mjs";
 import { generateSeoArticle } from "../scripts/generate-seo-article.mjs";
 import { granularBriefs, legacyBriefs } from "../scripts/seo-editorial-briefs.mjs";
 import { extractExistingArticleSignals } from "../scripts/seo-quality.mjs";
@@ -15,6 +16,8 @@ function harness(responses, overrides = {}) {
     writes, calls, logs,
     run: () => generateSeoArticle({
       env: { DEEPSEEK_API_KEY: "mock-only", DEEPSEEK_RETRY_DELAY_MS: "1" },
+      // Exercise the original two plans regardless of the scheduled buyer slot.
+      briefs: [...legacyBriefs, ...granularBriefs.slice(0, 2)],
       readSource: async () => realSource,
       writeSource: async (_path, data) => writes.push(data),
       logger: { log: (message) => logs.push(message), warn: (message) => logs.push(message) },
@@ -45,6 +48,21 @@ test("plans first against the real archive, then validates and writes exactly on
   assert.equal(articles[0].briefId, unitPlan.briefId);
   assert.deepEqual(articles.slice(1), archive);
   assert.ok(result.wordCount >= 450 && result.article.qualityGatePassed);
+});
+
+test("a rejected buyer plan falls back without reusing the blocked question", async () => {
+  const imported = buyerBriefs.find(b => b.intent === "import");
+  const collision = { ...planFor(imported), title: archive[0].title };
+  const h = harness([collision, unitPlan, unitDraft()], {
+    env: { DEEPSEEK_API_KEY: "mock-only", PUBLICATION_DATE: "2026-12-25" },
+    briefs: [granularBriefs[0], imported],
+  });
+  const { article } = await h.run();
+  assert.ok(h.calls[0].messages[1].content.includes(imported.id));
+  assert.ok(!h.calls[0].messages[1].content.includes(unitPlan.briefId));
+  assert.ok(!h.calls[1].messages[1].content.includes(imported.id));
+  assert.equal(article.briefId, unitPlan.briefId);
+  assert.equal(article.publishedAt, "2026-12-25");
 });
 
 test("rejects a colliding plan, excludes its brief, and finds a new plan before drafting", async () => {

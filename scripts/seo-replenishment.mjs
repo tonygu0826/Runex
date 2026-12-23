@@ -1,6 +1,7 @@
 import { readFile, writeFile, appendFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { refillIntent } from "./seo-buyer-mix.mjs";
 import { manualEditorialBriefs } from "./seo-editorial-briefs.mjs";
 import { editorialFoundation } from "./seo-editorial-foundation.mjs";
 import { inspectEditorialPool, REPLENISH_AT } from "./seo-editorial-health.mjs";
@@ -77,7 +78,13 @@ export function acceptedSemanticReviews(response, candidates) {
     if (!candidates.some((item) => item.id === review.id) || ids.has(review.id) ||
         [review.accept, review.supported, review.distinct].some((value) => typeof value !== "boolean")) throw new Error("Invalid or incomplete semantic review.");
     ids.add(review.id);
-    const reason = text(review.reason, "review reason", 20, 800);
+    // A malformed explanation cannot authorize this brief. Keep the other
+    // independent decisions, but still reject an incomplete or mismatched batch.
+    const reason = typeof review.reason === "string" ? review.reason.trim() : "";
+    if (reason.length < 20 || reason.length > 800) {
+      rejected.push(`${review.id}: Invalid review reason: use 20-800 characters.`);
+      continue;
+    }
     if (review.accept && review.supported && review.distinct) {
       accepted.add(review.id);
       rationales.set(review.id, reason);
@@ -103,8 +110,17 @@ export function proposalFocus(foundation, existingBriefs, attempt) {
   return [...ranked.slice(start), ...ranked.slice(0, start)].slice(0, 2);
 }
 
-function proposalPrompt({ count, foundation, existingArticles, existingBriefs, feedback, focus }) {
-  return `PROPOSE_NEW_BRIEFS: Propose at most ${count} genuinely new reader questions for general warehouse, fulfillment, data-exchange or freight operating decisions.
+const buyerFocus = {
+  quote: "comparing Canadian 3PL quotes using real order profiles and included work",
+  ecommerce: "scoping e-commerce fulfillment or marketplace preparation from seller instructions",
+  import: "receiving goods from overseas suppliers such as those in China at a Canadian warehouse, after release; exclude international transport and clearance",
+  transport: "choosing between cross-docking, unloading, local distribution and delivery options",
+  operations: "checking a provider's operating process before committing inventory",
+};
+
+function proposalPrompt({ count, foundation, existingArticles, existingBriefs, feedback, focus, intent }) {
+  return `PROPOSE_NEW_BRIEFS: Propose at most ${count} genuinely new reader questions for buyers choosing a Canadian logistics provider.
+Prioritize ${buyerFocus[intent]}. Ask what the buyer needs to compare, supply or decide. Prefer another supported buyer decision over a repetitive variation. Do not name platforms or make claims about a particular provider.
 Use only this reviewed operating foundation. Derive narrowly scoped conditional recommendations, not new external facts. Cite the foundation IDs supporting each candidate. Do not merely rename an existing question, copy its answer structure or manufacture novelty through a different ID. Do not invent customers, results, prices, facilities, legal rules, certifications, named-platform requirements or numeric service limits. If the foundation does not support a genuinely useful new question, return an empty briefs array and explain why.
 Exploration focus for this attempt: ${JSON.stringify(focus)}. Look for an uncovered concrete decision supported by these principles; other approved principles may support it too. This is a discovery hint, never proof of novelty. If it overlaps existing coverage, abstain or choose a different decision.
 Approved foundation: ${JSON.stringify(foundation)}
@@ -121,6 +137,7 @@ Approved foundation: ${JSON.stringify(foundation)}
 Published coverage: ${formatExistingCoverage(existingArticles)}
 Other approved briefs: ${JSON.stringify(existingBriefs.map((item) => ({ id: item.id, question: item.readerQuestion || item.area, evidence: item.evidence })))}
 Proposals; also compare candidates with one another: ${JSON.stringify(candidates)}
+For each reason, use 1-2 concise sentences (aim for 80-350 characters, hard limit 20-800 characters). Explain the evidence and distinct decision, or identify the specific unsupported or overlapping point. Do not repeat the proposal.
 Return only {"reviews":[{"id":"exact proposed id","accept":true,"supported":true,"distinct":true,"reason":"explain both grounding and the distinct operational decision"}]}. Review every candidate exactly once. All three booleans must be true to approve.`;
 }
 
@@ -168,8 +185,9 @@ export async function replenishEditorialPool({ env = process.env, readSource = r
     try {
       const coverage = [...existingBriefs, ...newBriefs];
       const count = Math.min(3, desired - newBriefs.length);
+      const intent = refillIntent([...health.unused, ...newBriefs], proposalAttempt, REFILL_TARGET);
       const focus = proposalFocus(foundation, coverage, proposalAttempt++);
-      const response = await ask(proposalPrompt({ count, foundation, existingArticles, existingBriefs: coverage, feedback, focus }));
+      const response = await ask(proposalPrompt({ count, foundation, existingArticles, existingBriefs: coverage, feedback, focus, intent }));
       if (!Array.isArray(response.briefs) || response.briefs.length > count) throw new Error("Proposal must contain a bounded briefs array.");
       const candidates = [];
       const errors = [];

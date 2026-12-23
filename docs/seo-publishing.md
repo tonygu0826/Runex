@@ -27,6 +27,26 @@ not a guarantee of perfect semantic novelty. Editorial review still matters.
 The new optional `searchIntent` field preserves the chosen reader question for
 future checks; existing articles and URLs are unchanged.
 
+## Choosing buyer questions
+
+For each 20 publication dates, the first automatic plan targets six 3PL
+quote comparisons, five e-commerce or FBA questions, four Canadian receiving
+decisions for imported goods, three transportation or cross-docking questions
+and two operating procedures. Imported goods means the Canadian warehouse
+handoff; this does not advertise international carriage or customs services.
+
+A date keeps its slot on the backup run. The shortlist draws from rotated,
+unused briefs, using explicit buyer tags where present and question wording
+otherwise. If a category is empty, other buyer questions and then the remaining
+pool are available. Retries and manual topic requests retain the original
+quality gates. The mix is a target, not a guarantee or a reason to miss a day.
+
+Refill prompts prefer underrepresented decisions within the 60-brief target.
+Each proposed question still needs its own independent review. A missing or
+out-of-range rationale rejects the affected question; malformed identities,
+missing decisions and duplicate IDs invalidate the batch. The request budget
+and refill thresholds have not changed.
+
 ## Bounds and recovery
 
 - Planning, writing and field repair **share** `SEO_GENERATION_MAX_ATTEMPTS`: 6 API requests by
@@ -38,8 +58,8 @@ future checks; existing articles and URLs are unchanged.
   A queue maintenance run may prepare up to two articles, each with its own
   unchanged request/quality budget, within a 45-minute workflow. The remaining
   time is reserved for build and a shared five-minute deployment check.
-- Backoff remains bounded by the remaining time. Primary and backup runs start
-  from different six-brief windows when enough unused briefs remain.
+- Backoff remains bounded by the remaining time. Primary and backup runs rotate
+  the pool before selecting up to six eligible briefs for the date.
 - `ARTICLE_TOPIC` still requires an unused, grounded brief. It considers the
   whole unused pool, but does not override duplicate or quality gates.
 - Exhaustion, timeout or invalid content cannot write that article. If a

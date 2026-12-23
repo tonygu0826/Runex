@@ -36,7 +36,7 @@ export default function SolutionsPage() {
       <section className="page-hero">
         <p className="eyebrow"><span /> Connected logistics services</p>
         <h1>3PL solutions from receiving to delivery.</h1>
-        <p>Three focused solutions connect warehousing, marketplace preparation and freight movement without cluttering the way customers navigate the site.</p>
+        <p>Choose storage and fulfillment for recurring orders, FBA preparation for marketplace shipments or cross-docking for freight ready to move on arrival.</p>
       </section>
 
       <section className="detail-section" aria-labelledby="solutions-heading">
@@ -45,7 +45,7 @@ export default function SolutionsPage() {
             <p className="eyebrow dark"><span /> What we handle</p>
             <h2 id="solutions-heading">Choose the workflow that matches your freight.</h2>
           </div>
-          <p>Each solution has its own detailed page, direct answers and operating considerations. Start with the service you need today and connect more steps as volume changes.</p>
+          <p>Looking for one 3PL contract? Ask for an itemized quote covering receiving, order preparation and delivery. Confirm who books the carrier, what gets billed separately and who handles exceptions.</p>
         </div>
         <div className="detail-grid">
           {services.map((service) => (
