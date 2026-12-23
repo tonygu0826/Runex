@@ -267,3 +267,27 @@ test("articles send readers to the relevant service without losing the email opt
     assert.match(article, /mailto:info@runexlogi.com/);
   }
 });
+
+test("search exceptions cover every published URL without allowing API paths", async () => {
+  const response = await render("/robots.txt");
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type") ?? "", /^text\/plain/i);
+  const rules = await response.text();
+  assert.match(rules, /User-agent: \*\s+Allow: \/\s+Content-Signal: [^\n]*ai-input=yes,ai-train=no/);
+  assert.ok(rules.includes("Sitemap: https://runexlogi.com/sitemap.xml"));
+  const group = rules.split(/\n\s*\n/).find(block => block.includes("User-agent: Baiduspider"));
+  assert.ok(group?.includes("User-agent: PetalBot"));
+  assert.ok(group.includes("Disallow: /"));
+  const allows = [...group.matchAll(/^Allow: (.+)$/gm)].map(match => match[1].trim());
+  const allowed = path => allows.some(rule =>
+    rule.endsWith("$") ? path === rule.slice(0, -1) : path.startsWith(rule));
+  const sitemap = await (await render("/sitemap.xml")).text();
+  const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);
+  assert.ok(paths.includes("/") && paths.some(path => path.startsWith("/insights/")));
+  for (const path of [...paths, "/insights?page=2", "/sitemap.xml", "/llms.txt"]) {
+    assert.ok(allowed(path), path);
+  }
+  for (const path of ["/api/contact", "/api/seo-status", "/private"]) {
+    assert.equal(allowed(path), false, path);
+  }
+});
