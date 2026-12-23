@@ -22,6 +22,86 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "supplier-carton-number-ranges",
+    "slug": "receiving-consolidated-shipment-factories-restart-carton-numbers",
+    "category": "3PL & Warehousing",
+    "title": "Receiving a Consolidated Shipment When Factories Restart Carton Numbers",
+    "description": "Pair each factory identifier with its carton number range so repeated numbers stay distinguishable, and check per-factory counts separately from the combined total.",
+    "excerpt": "Give the Canadian warehouse a factory-by-factory carton key, separate expected counts for each factory and a combined count, and flag a gap in one sequence even when the total looks right.",
+    "keywords": [
+      "consolidated shipment receiving",
+      "repeated carton numbers",
+      "factory carton number range",
+      "per-factory carton count",
+      "multi-factory delivery from China",
+      "carton sequence gap"
+    ],
+    "publishedAt": "2026-12-25",
+    "modifiedAt": "2026-12-25",
+    "readTime": "5 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "Pair each factory identifier with its carton number range so that repeated numbers from different factories remain distinguishable.",
+      "Give the Canadian warehouse a separate expected carton count for each factory and a combined count for the consolidated shipment.",
+      "Flag a gap in one factory's sequence even when an extra carton from another factory makes the overall count look correct."
+    ],
+    "sources": [],
+    "keyAnswer": "Ask the supplier for a key that pairs each factory identifier with the carton number range it used, so the same number from two factories is never read as one sequence. Give the Canadian warehouse a separate expected carton count for each factory alongside the combined shipment count, and treat a gap in one factory's sequence as an exception even when an extra carton from another factory makes the overall count look correct.",
+    "sections": [
+      {
+        "heading": "Why repeated carton numbers appear in a consolidated load",
+        "paragraphs": [
+          "When several factories in China contribute to one consolidated shipment, each factory may number its cartons independently, often starting at one. The result is that carton 1, carton 2 and so on can appear multiple times in the same load, each belonging to a different factory. If the receiving warehouse treats the carton numbers as one continuous sequence, it can misread the shipment: a carton numbered 5 from factory A and a carton numbered 5 from factory B are not the same carton, and a missing number in one factory's run may be masked by an extra carton from another factory.",
+          "The risk is not only about counting. Repeated numbers can also confuse identification during unloading, putaway or discrepancy checks, because a carton number alone no longer points to a unique physical box. The practical fix is to make the factory identity part of the carton reference before the shipment leaves the origin."
+        ]
+      },
+      {
+        "heading": "Building the factory identifier and carton range key before dispatch",
+        "paragraphs": [
+          "Before the consolidated shipment is dispatched, ask the supplier for a key that pairs each factory identifier with the carton number range that factory used. For example, a hypothetical key might show factory A using cartons 1 to 40 and factory B using cartons 1 to 25. This key should travel with the shipping documents and be available to the receiving warehouse before the freight arrives.",
+          "The key does not need to be complicated, but it should be explicit. Each factory identifier should be distinguishable, and the range should state the first and last carton number for that factory. If a factory uses a prefix or suffix on its carton labels, record that as part of the identifier. The goal is that anyone reading the key can tell which factory a given carton number belongs to without guessing."
+        ],
+        "bullets": [
+          "Factory identifier: a unique code or name for each factory in the consolidation.",
+          "Carton number range: the first and last carton number used by that factory, inclusive.",
+          "Any prefix, suffix or label format that distinguishes one factory's cartons from another's."
+        ]
+      },
+      {
+        "heading": "Giving the warehouse per-factory counts alongside the combined total",
+        "paragraphs": [
+          "A combined carton count for the whole consolidated shipment is useful for planning dock space and labour, but it is not enough for verification. Give the Canadian warehouse a separate expected carton count for each factory, and show the combined count as the sum of those per-factory counts. For instance, if factory A expects 40 cartons and factory B expects 25, the combined expected count is 65, but the warehouse should check 40 against factory A's range and 25 against factory B's range.",
+          "This per-factory breakdown lets the receiving team compare what arrives against what each factory declared. It also makes it easier to spot a discrepancy early: if the total count matches but one factory's count is short while another's is over, the per-factory view exposes the imbalance that the combined total hides."
+        ]
+      },
+      {
+        "heading": "Checking each factory sequence separately during unloading",
+        "paragraphs": [
+          "During unloading, the warehouse should check each factory's carton sequence separately rather than treating all cartons as one run. Using the factory identifier and carton range key, staff can confirm that cartons for factory A fall within its stated range and that no number in that range is missing or duplicated. The same check applies to each factory in the consolidation.",
+          "A gap in one factory's sequence should be flagged as an exception even if the overall carton count looks correct. For example, a hypothetical shipment might show factory A missing carton 12 but factory B presenting an extra carton beyond its stated range, making the combined total match the expected 65. The per-factory check would still record the gap for factory A and the surplus for factory B, because the combined total alone would have concealed both issues."
+        ]
+      },
+      {
+        "heading": "Recording a gap or surplus and who resolves it",
+        "paragraphs": [
+          "When a gap or surplus is found, record it against the specific factory identifier and carton number range. The record should state what was expected, what was observed, and which factory the discrepancy belongs to. This record should be shared with the party responsible for resolving it, which may be the supplier, the consolidator or the freight forwarder, depending on who arranged the consolidation and who holds the packing details.",
+          "The receiving warehouse should not attempt to resolve a sequence gap by assuming the missing carton is inside another factory's cartons or by adjusting the combined count to match. The exception should remain visible until the responsible party confirms what happened. If the shipment is to be received into stock, the warehouse should follow its agreed receiving instructions for handling exceptions, which may include holding the affected cartons or recording a shortage against the relevant factory's declaration."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "What if the supplier cannot provide a factory-by-factory carton range key?",
+        "answer": "Without a key, the warehouse cannot reliably distinguish repeated carton numbers from different factories. Ask the supplier to provide at least a factory identifier and the carton number range used by each factory before dispatch. If that is not available, the receiving team should treat the carton numbers as ambiguous and record that limitation rather than assuming a single sequence."
+      },
+      {
+        "question": "Should the warehouse open cartons to check the factory identifier if the label is unclear?",
+        "answer": "Opening cartons is a separate handling decision that should follow the agreed receiving instructions. The factory identifier and carton range key are intended to be checked from the carton labels and shipping documents. If a label is unclear, record the observation and refer to the responsible party rather than opening cartons without instruction."
+      }
+    ],
+    "searchIntent": "How should a Canadian warehouse receive a consolidated shipment when several factories in China start their carton numbers at one?"
+  },
+  {
     "briefId": "split-order-notification-contents",
     "slug": "split-order-notification-should-tell-customer",
     "category": "Fulfillment",
