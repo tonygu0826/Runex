@@ -1,9 +1,10 @@
 export function GET() {
   const body = [
     "User-agent: *",
-    "Allow: /",
     "Disallow: /api/",
     "Disallow: /private",
+    // Keep specific exclusions first for crawlers that stop at the first match.
+    "Allow: /",
     "Content-Signal: search=yes,ai-input=yes,ai-train=yes",
     "",
     "Sitemap: https://runexlogi.com/sitemap.xml",

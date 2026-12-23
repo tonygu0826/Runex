@@ -280,6 +280,9 @@ test("all crawlers may search, use and train on published pages but not APIs", a
   assert.deepEqual(values("Sitemap"), ["https://runexlogi.com/sitemap.xml"]);
   assert.deepEqual(values("Allow"), ["/"]);
   const excluded = values("Disallow");
+  for (const prefix of excluded) {
+    assert.ok(rules.indexOf("Disallow: " + prefix) < rules.indexOf("Allow: /"), prefix);
+  }
   const allowed = path => !excluded.some(prefix => path.startsWith(prefix));
   const sitemap = await (await render("/sitemap.xml")).text();
   const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname);
