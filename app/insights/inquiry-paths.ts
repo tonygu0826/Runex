@@ -1,6 +1,36 @@
 // Focused paths for existing operational guides. No changes to article evidence,
 // publication quality gates, canonical URLs or the automatic editorial pool.
 export const inquiryPaths: Record<string, { title: string; text: string; serviceSlug: string; query: string }> = {
+  "preparing-marketplace-bound-inventory-without-assumptions": {
+    title: "What does a Canadian FBA prep centre need to quote a shipment?",
+    text: "Send the current shipment plan, units per SKU and a photo of the packaging as it arrives. Separate the units ready for dispatch from those that need inspection, labels or repacking so you can compare prep charges on the same basis.",
+    serviceSlug: "fba-ecommerce-prep-canada", query: "fba",
+  },
+  "telling-unreadable-barcode-apart-mis-mapped-code": {
+    title: "Does the barcode need replacing before FBA dispatch?",
+    text: "For an Amazon shipment, compare the scan result with the seller-approved SKU and label file first. If the code reads correctly but points to the wrong item, resolve the mapping before requesting a relabeling quote. Include a sample photo and the affected unit count.",
+    serviceSlug: "fba-ecommerce-prep-canada", query: "fba",
+  },
+  "repeatable-kitting-workflow-fluctuating-order-volumes": {
+    title: "How should I price a kit for marketplace orders?",
+    text: "Send the component list, the number of finished sets and a photo of one approved kit. For FBA prep, specify which label belongs on the finished set and how to handle leftover components. Ask for separate prices for assembly, materials and labeling.",
+    serviceSlug: "fba-ecommerce-prep-canada", query: "fba",
+  },
+  "specifying-permission-open-supplier-sealed-outer-packaging": {
+    title: "Can a sealed case go straight to marketplace prep?",
+    text: "If the seller wants individual units prepared for FBA, confirm permission to open the case before scheduling work. Share the units per case, the required label and the instructions for resealing or holding a partial case.",
+    serviceSlug: "fba-ecommerce-prep-canada", query: "fba",
+  },
+  "recording-container-seal-discrepancy-against-arrival-document": {
+    title: "What changes if a seal discrepancy delays a cross-dock transfer?",
+    text: "Keep the inbound load on hold until the authorized party confirms the next step. Give the receiving dock the shipment reference and the outbound pickup window. Ask when the pickup must be rescheduled and what waiting or staging charges could apply.",
+    serviceSlug: "transportation-cross-docking-canada", query: "crossdock",
+  },
+  "exception-reports-for-inventory-operations": {
+    title: "What should a 3PL show in an inventory exception report?",
+    text: "Ask for a sample showing the affected SKU, location, quantity on hold, decision owner and next review time. To compare warehouse quotes, confirm which reports are included and whether recounts or extra checks are billed separately.",
+    serviceSlug: "warehousing-fulfillment-canada", query: "warehousing",
+  },
   "practical-3pl-quote-brief-preparation": {
     title: "Only have three months of sales data?",
     text: "Send weekly order volume, units per order, product dimensions and peak pallet counts for those months. Label any launch or promotion separately. Ask for a quote at both normal and peak volume so an unusual week does not set the budget.",
@@ -63,7 +93,11 @@ export const featuredServiceInsights: Record<string, string[]> = {
     "carton-pallet-standards-outbound-operations",
     "cross-docking-coordination-short-transfer-window",
   ],
-  "fba-ecommerce-prep-canada": ["carton-pallet-standards-outbound-operations"],
+  "fba-ecommerce-prep-canada": [
+    "preparing-marketplace-bound-inventory-without-assumptions",
+    "telling-unreadable-barcode-apart-mis-mapped-code",
+    "carton-pallet-standards-outbound-operations",
+  ],
   "warehousing-fulfillment-canada": [
     "practical-3pl-quote-brief-preparation",
     "carton-pallet-standards-outbound-operations",

@@ -105,7 +105,7 @@ export default async function ArticlePage({ params }: PageProps) {
               <section className="article-inquiry" aria-label="Plan this work with Runex">
                 <h2>{inquiryPath.title}</h2>
                 <p>{inquiryPath.text}</p>
-                <p><Link href={`/solutions/${inquiryPath.serviceSlug}`}>Review the service scope</Link> or <Link href={`/contact?service=${inquiryPath.query}`}>send your requirements</Link>.</p>
+                <p><Link href={`/solutions/${inquiryPath.serviceSlug}`}>Review {relatedService?.shortTitle ?? "the service scope"}</Link> or <Link href={`/contact?service=${inquiryPath.query}`}>send your requirements</Link>.</p>
               </section>
             )}
             {article.sections.map((section, index) => (

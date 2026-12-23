@@ -250,6 +250,10 @@ test("only the revised evidence-reviewed priority guide becomes indexable", asyn
 test("articles send readers to the relevant service without losing the email option", async () => {
   for (const [slug, service, detail] of [
     ["practical-3pl-quote-brief-preparation", "warehousing", "weekly order volume"],
+    ["preparing-marketplace-bound-inventory-without-assumptions", "fba", "units per SKU"],
+    ["telling-unreadable-barcode-apart-mis-mapped-code", "fba", "resolve the mapping"],
+    ["recording-container-seal-discrepancy-against-arrival-document", "crossdock", "waiting or staging charges"],
+    ["exception-reports-for-inventory-operations", "warehousing", "quantity on hold"],
     ["packing-photo-instructions-match-images-parcels", "fulfillment", "fulfillment quote"],
     ["coordinating-cross-docking-short-transfer-window", "crossdock", "affected cartons"],
     ["assembling-shipment-evidence-freight-discrepancy-review", "transportation", "freight forwarder"],
