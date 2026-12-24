@@ -4,8 +4,8 @@ import { Arrow, SiteFooter, SiteHeader } from "../components/site-chrome";
 import { services } from "./services";
 
 export const metadata: Metadata = {
-  title: "Warehousing, FBA Prep & Transportation | Runex Logistics",
-  description: "Explore three connected Runex solutions for warehousing and fulfillment, FBA and e-commerce preparation, and transportation and cross-docking across Canada.",
+  title: "Canadian 3PL Services | Storage, FBA Prep & Cross-Docking",
+  description: "Compare Canadian warehousing, e-commerce fulfillment, FBA prep and cross-docking. See what to include in a Runex quote for each destination.",
   alternates: { canonical: "/solutions" },
 };
 
@@ -35,7 +35,7 @@ export default function SolutionsPage() {
 
       <section className="page-hero">
         <p className="eyebrow"><span /> Connected logistics services</p>
-        <h1>3PL solutions from receiving to delivery.</h1>
+        <h1>3PL solutions in Canada.</h1>
         <p>Choose storage and fulfillment for recurring orders, FBA preparation for marketplace shipments or cross-docking for freight ready to move on arrival.</p>
       </section>
 
@@ -45,7 +45,7 @@ export default function SolutionsPage() {
             <p className="eyebrow dark"><span /> What we handle</p>
             <h2 id="solutions-heading">Choose the workflow that matches your freight.</h2>
           </div>
-          <p>Looking for one 3PL contract? Ask for an itemized quote covering receiving, order preparation and delivery. Confirm who books the carrier, what gets billed separately and who handles exceptions.</p>
+          <p>Need several services under one 3PL contract? Tell Runex about your receiving, order preparation and delivery requirements. Ask for separate charges and confirm who books each carrier.</p>
         </div>
         <div className="detail-grid">
           {services.map((service) => (
@@ -63,19 +63,19 @@ export default function SolutionsPage() {
       <section className="workflow-band" aria-labelledby="workflow-heading">
         <div>
           <p className="eyebrow"><span /> How it works</p>
-          <h2 id="workflow-heading">A clear plan before the first shipment arrives.</h2>
+          <h2 id="workflow-heading">How to compare a 3PL quote by destination.</h2>
         </div>
         <ol>
-          <li><b>01</b><span><strong>Define</strong>Share your freight profile, volume and handling requirements.</span></li>
-          <li><b>02</b><span><strong>Map</strong>Build the receiving, storage, preparation and delivery workflow.</span></li>
-          <li><b>03</b><span><strong>Execute</strong>Move each shipment through a documented operating plan.</span></li>
-          <li><b>04</b><span><strong>Adjust</strong>Refine capacity and handling as your operation changes.</span></li>
+          <li><b>01</b><span><strong>Map the route</strong>List the origin, city, province and postal code for each delivery.</span></li>
+          <li><b>02</b><span><strong>Split the load</strong>Show how many pallets, cartons or orders go to each destination.</span></li>
+          <li><b>03</b><span><strong>Separate charges</strong>Compare receiving, storage and handling separately from delivery.</span></li>
+          <li><b>04</b><span><strong>Confirm the dock</strong>Confirm capacity, receiving address and appointment before dispatch.</span></li>
         </ol>
       </section>
 
       <section className="page-cta">
-        <div><small>READY TO PLAN THE WORKFLOW?</small><h2>Tell us what you receive, store, prepare and deliver.</h2></div>
-        <Link className="button button-primary" href="/contact">Contact Runex <Arrow /></Link>
+        <div><small>READY TO PLAN THE WORKFLOW?</small><h2>Where is your freight going in Canada?</h2></div>
+        <Link className="button button-primary" href="/contact">Request a 3PL quote <Arrow /></Link>
       </section>
       <SiteFooter />
     </main>
