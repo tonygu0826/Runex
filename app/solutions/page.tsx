@@ -45,7 +45,7 @@ export default function SolutionsPage() {
             <p className="eyebrow dark"><span /> What we handle</p>
             <h2 id="solutions-heading">Choose the workflow that matches your freight.</h2>
           </div>
-          <p>Need several services under one 3PL contract? Share your receiving, order preparation and delivery requirements. Ask for separate charges and confirm who books each carrier.</p>
+          <p>Need several services under one 3PL contract? Tell Runex about your receiving, order preparation and delivery requirements. Ask for separate charges and confirm who books each carrier.</p>
         </div>
         <div className="detail-grid">
           {services.map((service) => (
