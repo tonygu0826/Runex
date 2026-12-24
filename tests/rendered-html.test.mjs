@@ -279,6 +279,10 @@ test("articles send readers to the relevant service without losing the email opt
     assert.equal(response.status, 200, slug);
     const article = (await response.text()).match(/<article>([\s\S]*?)<\/article>/)?.[1] || "";
     assert.ok(article.includes(detail), slug);
+    if (slug === "preparing-marketplace-bound-inventory-without-assumptions") {
+      // The warehouse brief must stand on its own even when related links rotate.
+      assert.match(article, /<p>[^<]*\bwarehouse\b[^<]*\binstructions\b[^<]*\bunits per SKU\b[^<]*<\/p>/i);
+    }
     const links = [...article.matchAll(/href="\/contact\?service=([^"]+)"/g)].map(match => match[1]);
     assert.deepEqual(links, [service, service], slug);
     assert.match(article, /mailto:info@runexlogi.com/);
