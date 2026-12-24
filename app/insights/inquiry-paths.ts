@@ -3,7 +3,7 @@
 export const inquiryPaths: Record<string, { title: string; text: string; serviceSlug: string; query: string }> = {
   "preparing-marketplace-bound-inventory-without-assumptions": {
     title: "What does a Canadian FBA prep centre need to quote a shipment?",
-    text: "Send the current shipment plan, units per SKU and a photo of the packaging as it arrives. Separate the units ready for dispatch from those that need inspection, labels or repacking so you can compare prep charges on the same basis.",
+    text: "Send the warehouse your current shipment plan, written prep instructions, units per SKU and a photo of the incoming packaging. Separate the units ready for dispatch from those that need inspection, labels or repacking so you can compare prep charges on the same basis.",
     serviceSlug: "fba-ecommerce-prep-canada", query: "fba",
   },
   "telling-unreadable-barcode-apart-mis-mapped-code": {
