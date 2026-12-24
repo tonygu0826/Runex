@@ -63,9 +63,9 @@ test("redirects public HTTP requests to HTTPS", async () => {
 });
 
 for (const [pathname, heading, canonical] of [
-  ["/solutions", "3PL solutions from receiving to delivery.", "https://runexlogi.com/solutions"],
+  ["/solutions", "3PL solutions in Canada.", "https://runexlogi.com/solutions"],
   ["/about", "Logistics built around operational clarity.", "https://runexlogi.com/about"],
-  ["/contact", "Tell us what needs to move.", "https://runexlogi.com/contact"],
+  ["/contact", "Request a Canadian 3PL quote.", "https://runexlogi.com/contact"],
 ]) {
   test(`renders the standalone ${pathname} page`, async () => {
     const response = await render(pathname);
@@ -79,7 +79,7 @@ for (const [pathname, heading, canonical] of [
 
 for (const [slug, heading] of [
   ["warehousing-fulfillment-canada", "Warehousing and fulfillment in Canada"],
-  ["fba-ecommerce-prep-canada", "FBA and e-commerce preparation in Canada"],
+  ["fba-ecommerce-prep-canada", "Amazon FBA prep in Canada"],
   ["transportation-cross-docking-canada", "Transportation and cross-docking in Canada"],
 ]) {
   test(`renders the focused service page for ${slug}`, async () => {
@@ -228,6 +228,23 @@ test("service quote paths preselect the relevant requested work", async () => {
     const html = await (await render(`/solutions/${slug}`)).text();
     assert.match(html, new RegExp(`href="/contact\\?service=${query}"`));
     assert.match(html, /What to include/);
+    assert.match(html, /Example quote request:/);
+  }
+});
+
+test("published pallet guides link directly to one another without duplicate or self links", async () => {
+  const guides = [
+    "carton-pallet-standards-outbound-operations",
+    "confirming-pallet-footprint-details-transport-booking",
+    "recording-mixed-inbound-pallet-carton-separation",
+  ];
+  for (const slug of guides) {
+    const html = await (await render("/insights/" + slug)).text();
+    const related = html.match(/class="article-related-links">([\s\S]*?)<\/div>/)?.[1] ?? "";
+    const targets = [...related.matchAll(/href="\/insights\/([^"]+)"/g)].map(match => match[1]);
+    assert.equal(new Set(targets).size, 3, slug);
+    assert.equal(targets.length, 3, slug);
+    for (const guide of guides) assert.equal(targets.includes(guide), guide !== slug, slug);
   }
 });
 

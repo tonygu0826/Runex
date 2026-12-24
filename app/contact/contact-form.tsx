@@ -7,7 +7,16 @@ import { trackOpenAIAdsLeadCreated } from "../openai-ads";
 
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
+const quoteHints: Record<string, string> = {
+  [serviceQueryValues.warehousing]: "Include inbound pallets per month, peak storage, SKU count and how long stock stays.",
+  [serviceQueryValues.fulfillment]: "Include orders per month, items per order, packaging, returns and destination postal codes.",
+  [serviceQueryValues.fba]: "List units by SKU, FNSKU labels, poly bags, carton counts and the destinations in your shipment plan.",
+  [serviceQueryValues.crossdock]: "Include load type, pallet or carton counts by destination, staging time and pickup windows.",
+  [serviceQueryValues.transportation]: "Include pickup and delivery postal codes, dimensions, weight, dock access and appointment windows.",
+};
+
 export function ContactForm() {
+  const [selectedService, setSelectedService] = useState("");
   const [status, setStatus] = useState<FormStatus>("idle");
   const [message, setMessage] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
@@ -17,7 +26,10 @@ export function ContactForm() {
   useEffect(() => {
     const service = serviceQueryValues[new URLSearchParams(window.location.search).get("service") || ""];
     const select = formRef.current?.elements.namedItem("service");
-    if (service && select instanceof HTMLSelectElement) select.value = service;
+    if (service && select instanceof HTMLSelectElement) {
+      select.value = service;
+      setSelectedService(select.value);
+    }
   }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -46,6 +58,7 @@ export function ContactForm() {
       if (!response.ok || !result.ok) throw new Error(result.message || "We could not save your request. Please try again or email info@runexlogi.com.");
 
       form.reset();
+      setSelectedService("");
       lastSubmission.current = null;
       if (shouldMeasureInquiry(result)) trackOpenAIAdsLeadCreated();
       setStatus("success");
@@ -85,14 +98,15 @@ export function ContactForm() {
         </label>
         <label className="contact-form-wide">
           <span>Service needed *</span>
-          <select name="service" defaultValue="" required>
+          <select name="service" defaultValue="" required onChange={(event) => setSelectedService(event.target.value)}>
             <option value="" disabled>Select a service</option>
             {contactServices.map((service) => <option key={service} value={service}>{service}</option>)}
           </select>
         </label>
         <label className="contact-form-wide">
           <span>Tell us about the freight and requirements *</span>
-          <textarea name="details" placeholder="Include origin and destination, pallet/carton or unit count, dimensions, required work and target dates. Estimates are welcome." rows={7} minLength={20} maxLength={3000} required />
+          <small id="quote-hint" aria-live="polite">{quoteHints[selectedService] ?? "Include shipment volume, dimensions, weight and the work you need."}</small>
+          <textarea name="details" aria-describedby="quote-hint" placeholder="Origin, destination, target dates and shipment details" rows={7} minLength={20} maxLength={3000} required />
         </label>
         <label className="contact-honeypot" aria-hidden="true">
           <span>Website</span>

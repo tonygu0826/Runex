@@ -138,6 +138,7 @@ export default async function ServicePage({ params }: PageProps) {
             <h2 id="quote-preparation-title">What to send for a quote</h2>
             <p>Estimates are fine for a first conversation. Flag any details that still need confirmation before you book.</p>
             <ul>{service.planningInputs.map((item) => <li key={item}>{item}</li>)}</ul>
+            <p><strong>Example quote request:</strong> “{service.quoteExample}”</p>
             <Link className="button button-primary" href={quoteHref}>{service.quoteLabel} <Arrow /></Link>
           </section>
 

@@ -16,6 +16,7 @@ export type LogisticsService = {
   items: string[];
   idealFor: string[];
   planningInputs: string[];
+  quoteExample: string;
   quoteQuery: string;
   quoteLabel: string;
   sections: ServiceSection[];
@@ -26,6 +27,7 @@ export const services: LogisticsService[] = [
   {
     slug: "warehousing-fulfillment-canada",
     number: "01",
+    quoteExample: "We receive 12 pallets a month, hold up to 25 and ship 400 orders to Calgary and Edmonton. Each order averages two items. Please separate receiving, monthly storage, first and additional picks, packaging and delivery by postal code.",
     quoteQuery: "warehousing",
     quoteLabel: "Request a warehouse quote",
     title: "Warehousing and fulfillment in Canada",
@@ -71,13 +73,14 @@ export const services: LogisticsService[] = [
   {
     slug: "fba-ecommerce-prep-canada",
     number: "02",
+    quoteExample: "Our Vancouver supplier is sending 24 cartons with 600 units across three SKUs. All 600 need FNSKU labels and 200 also need poly bags. Please quote receiving, labour and materials separately, then price dispatch by the destinations in our Amazon shipment plan.",
     quoteQuery: "fba",
     quoteLabel: "Request an FBA prep quote",
-    title: "FBA and e-commerce preparation in Canada",
+    title: "Amazon FBA prep in Canada",
     shortTitle: "FBA & e-commerce prep",
-    metaTitle: "Amazon FBA Prep & E-commerce in Canada | Runex Logistics",
-    description: "Request an Amazon FBA prep quote in Canada. Compare inspection, labeling, kitting, repacking and dispatch needs against your current shipment plan.",
-    summary: "Prepare marketplace inventory in Canada for Amazon FBA and e-commerce orders. Confirm inspection, labeling, repacking and dispatch needs by SKU.",
+    metaTitle: "Amazon FBA Prep in Canada | Labeling & Packing | Runex",
+    description: "Get an Amazon FBA prep quote in Canada for FNSKU labeling, poly bagging, kitting and carton preparation. Share unit counts and your shipment plan.",
+    summary: "Prepare marketplace inventory in Canada with inspection, FNSKU labeling, poly bagging and carton preparation. Get a quote by SKU for Amazon FBA or other e-commerce orders.",
     keyAnswer: "FBA and e-commerce preparation turns inbound inventory into shipment-ready units, cartons or pallets. Runex can connect receiving, quantity verification, inspection, labeling, repacking, quality control, staging and dispatch while using the seller's current marketplace shipment plan as the final reference.",
     items: ["Inbound verification", "Inspection and labeling", "Kitting and repacking", "Carton and pallet prep", "Dispatch staging"],
     idealFor: ["Marketplace sellers importing into Canada", "Brands needing labeling or repacking", "Inventory with product-specific preparation", "Sellers planning replenishment shipments"],
@@ -120,14 +123,15 @@ export const services: LogisticsService[] = [
   {
     slug: "transportation-cross-docking-canada",
     number: "03",
+    quoteExample: "We have 14 pallets arriving on one trailer. Eight go to Toronto and six to Mississauga. The second pickup is the next morning. Please separate unloading, sorting, overnight staging for six pallets and delivery to each address.",
     quoteQuery: "crossdock",
     quoteLabel: "Request a cross-docking quote",
     title: "Transportation and cross-docking in Canada",
     shortTitle: "Transportation & cross-docking",
     metaTitle: "Cross-Docking & Container Unloading in Canada | Runex",
     description: "Plan container unloading, cross-docking and local distribution in Canada. Request a quote by load type, destination count and pickup window.",
-    summary: "Move freight through unloading, sorting, staging and transportation with one team coordinating each handoff.",
-    keyAnswer: "Transportation and cross-docking connects inbound unloading with sorting, consolidation, brief staging and the next freight movement. It works best when quantities, destinations, pickup timing and exception rules are confirmed before arrival, giving every warehouse and carrier handoff a clear owner.",
+    summary: "Unload floor-loaded containers or transfer pallets between trucks in Canada. Plan sorting, staging and local delivery by destination and pickup window.",
+    keyAnswer: "Cross-docking connects inbound unloading with sorting, consolidation, brief staging and onward transportation. It works best when quantities, destinations, pickup timing and exception rules are confirmed before arrival, giving every warehouse and carrier handoff a clear owner.",
     items: ["Inbound unloading", "Sorting and consolidation", "Short-term staging", "Pickup and transfer coordination", "Delivery scheduling"],
     idealFor: ["Import freight with confirmed destinations", "Warehouse-to-warehouse transfers", "Time-sensitive distribution", "Hybrid loads combining transfer and storage"],
     planningInputs: ["Origin, destination and receiving appointment constraints", "Pallet/carton counts, dimensions, weight and whether freight is floor-loaded", "Unloading, sorting, repalletizing or short-term storage needs", "Inbound/outbound time windows, documents and exception contact"],

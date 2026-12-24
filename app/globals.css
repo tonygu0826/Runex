@@ -443,7 +443,7 @@ footer .footer-legal a:hover, footer .footer-legal a:focus-visible { color: var(
   .header-cta { min-height: 44px; padding: 0 15px; font-size: 14px; }
   .header-cta svg { display: none; }
   .hero-content { min-height: 650px; padding: 118px 22px 110px; }
-  .hero h1 { font-size: clamp(48px, 15vw, 66px); }
+  .hero h1 { font-size: clamp(36px, 12vw, 66px); }
   .hero-copy { font-size: 17px; }
   .hero-actions { align-items: stretch; flex-direction: column; }
   .hero-image { min-height: 440px; background-position: 62% center; }
@@ -480,7 +480,7 @@ footer .footer-legal a:hover, footer .footer-legal a:focus-visible { color: var(
   .contact { padding: 78px 22px; }
   .contact-link { align-items: flex-start; padding: 26px 22px; }
   .page-hero { min-height: 560px; padding: 135px 22px 70px; }
-  .page-hero h1 { font-size: clamp(52px, 16vw, 74px); }
+  .page-hero h1 { font-size: clamp(36px, 12vw, 74px); overflow-wrap: anywhere; }
   .page-hero > p:last-child { font-size: 17px; }
   .detail-section { padding: 78px 20px 90px; }
   .detail-card { min-height: 0; padding: 34px 24px; }
@@ -524,8 +524,14 @@ footer .footer-legal a:hover, footer .footer-legal a:focus-visible { color: var(
   gap: 22px;
 }
 .contact-form label {
+  min-width: 0;
   display: grid;
   gap: 9px;
+}
+.contact-form #quote-hint {
+  color: #425565;
+  font-size: 15px;
+  line-height: 1.5;
 }
 .contact-form label > span {
   color: var(--navy);
@@ -537,6 +543,7 @@ footer .footer-legal a:hover, footer .footer-legal a:focus-visible { color: var(
 .contact-form input,
 .contact-form select,
 .contact-form textarea {
+  min-width: 0;
   width: 100%;
   color: var(--ink);
   background: #f7f9fa;
@@ -615,7 +622,7 @@ footer .footer-legal a:hover, footer .footer-legal a:focus-visible { color: var(
     padding: 28px 20px;
   }
   .contact-form-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .contact-form-wide {
     grid-column: auto;

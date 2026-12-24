@@ -8,6 +8,12 @@ import { inquiryPaths } from "../inquiry-paths";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
+const palletGuides = [
+  "carton-pallet-standards-outbound-operations",
+  "confirming-pallet-footprint-details-transport-booking",
+  "recording-mixed-inbound-pallet-carton-separation",
+];
+
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
@@ -51,9 +57,13 @@ export default async function ArticlePage({ params }: PageProps) {
     article.category === "Distribution" ? "transportation" :
     article.category === "Supply Chain" ? undefined : relatedService?.quoteQuery
   );
-  const relatedArticles = getPublishedArticles()
-    .filter((item) => item.slug !== article.slug && item.category === article.category)
-    .slice(0, 3);
+  const candidates = getPublishedArticles()
+    .filter((item) => item.slug !== article.slug && item.qualityGatePassed && item.category === article.category);
+  if (palletGuides.includes(article.slug)) {
+    // Keep the complementary pallet guides first, then the newest articles.
+    candidates.sort((a, b) => Number(palletGuides.includes(b.slug)) - Number(palletGuides.includes(a.slug)));
+  }
+  const relatedArticles = candidates.slice(0, 3);
   const jsonLd = [
     {
       "@context": "https://schema.org",

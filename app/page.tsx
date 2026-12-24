@@ -1,5 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Arrow, SiteFooter, SiteHeader } from "./components/site-chrome";
+
+const title = "Canadian 3PL Warehousing, Fulfillment & FBA Prep | Runex";
+const description = "Get a Canadian 3PL quote for pallet storage, order fulfillment, Amazon FBA prep or cross-docking. Share shipment volumes and destination postal codes.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", title, description, url: "https://runexlogi.com/", siteName: "Runex Logistics Inc." },
+};
 
 const serviceCards = [
   {
@@ -7,6 +18,7 @@ const serviceCards = [
     title: "Warehousing & 3PL",
     text: "Flexible storage, inventory control, pick and pack, cross-docking and distribution built around your operation.",
     label: "Storage to delivery",
+    linkLabel: "Warehousing and fulfillment",
     href: "/solutions/warehousing-fulfillment-canada",
   },
   {
@@ -14,6 +26,7 @@ const serviceCards = [
     title: "FBA & E-commerce",
     text: "FBA preparation, labeling, inspection, returns and fulfillment that keep marketplace orders moving.",
     label: "Marketplace ready",
+    linkLabel: "Amazon FBA prep in Canada",
     href: "/solutions/fba-ecommerce-prep-canada",
   },
   {
@@ -21,6 +34,7 @@ const serviceCards = [
     title: "Transportation",
     text: "Reliable pickup, transfer and final-mile coordination with one team keeping every handoff visible.",
     label: "Canada-wide reach",
+    linkLabel: "Cross-docking and delivery",
     href: "/solutions/transportation-cross-docking-canada",
   },
 ];
@@ -53,10 +67,10 @@ export default function Home() {
 
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-content">
-          <p className="eyebrow"><span /> Integrated logistics across Canada</p>
-          <h1 id="hero-title">Logistics that keeps business moving.</h1>
+          <p className="eyebrow"><span /> Storage, distribution and FBA prep</p>
+          <h1 id="hero-title">Canadian 3PL warehousing and fulfillment.</h1>
           <p className="hero-copy">
-            Warehousing, 3PL fulfillment, FBA prep and transportation managed by one responsive logistics team.
+            Store pallets, fulfill online orders or prepare stock for Amazon FBA. Runex also coordinates cross-docking and transportation across Canada.
           </p>
           <div className="hero-actions">
             <Link className="button button-primary" href="/contact">Get a Quote <Arrow /></Link>
@@ -95,7 +109,7 @@ export default function Home() {
               <div className="service-meta"><span>{service.number}</span><small>{service.label}</small></div>
               <h3>{service.title}</h3>
               <p>{service.text}</p>
-              <Link href={service.href}>Explore this service <Arrow /></Link>
+              <Link href={service.href}>{service.linkLabel} <Arrow /></Link>
             </article>
           ))}
         </div>
@@ -159,8 +173,8 @@ export default function Home() {
       <section className="contact" id="contact" aria-labelledby="contact-title">
         <div>
           <p className="eyebrow"><span /> Start a conversation</p>
-          <h2 id="contact-title">Tell us what needs to move.</h2>
-          <p>Share your storage, fulfillment or transportation requirements. We will help you map the next step.</p>
+          <h2 id="contact-title">Request a Canadian 3PL quote.</h2>
+          <p>Send your origin, destination postal codes, shipment volume and target dates. Estimates are welcome.</p>
         </div>
         <a className="contact-link" href="mailto:info@runexlogi.com?subject=Runex%20Logistics%20Quote%20Request">
           <span><small>EMAIL OUR TEAM</small><strong>info@runexlogi.com</strong></span>
