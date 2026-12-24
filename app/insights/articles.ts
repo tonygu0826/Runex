@@ -22,6 +22,78 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "incomplete-bundle-return",
+    "slug": "restocking-part-returned-bundle-double-counting",
+    "category": "3PL & Warehousing",
+    "title": "Restocking Part of a Returned Bundle Without Double-Counting",
+    "description": "When only some pieces of a bundled set come back, compare them with the bundle specification before deciding what can be posted as stock.",
+    "excerpt": "Compare returned pieces with the original bundle specification, then post either the accepted pieces or a rebuilt set, not both.",
+    "keywords": [
+      "incomplete bundle return",
+      "bundle specification comparison",
+      "missing components check",
+      "individual resale approval",
+      "rebuild complete set",
+      "avoid double availability"
+    ],
+    "publishedAt": "2026-12-26",
+    "modifiedAt": "2026-12-26",
+    "readTime": "4 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "Compare the pieces present with the original bundle specification and identify the missing components.",
+      "Separate items approved for individual resale from parts usable only to rebuild a complete set.",
+      "Post the accepted pieces or the rebuilt set, avoiding simultaneous availability for both."
+    ],
+    "sources": [],
+    "keyAnswer": "Start by comparing the pieces actually returned with the original bundle specification and naming the missing components. Then separate pieces approved for individual resale from parts that are only usable to rebuild a complete set, and post either the accepted pieces or the rebuilt set so the same units are not available twice.",
+    "sections": [
+      {
+        "heading": "Comparing the returned pieces with the original bundle specification",
+        "paragraphs": [
+          "When a customer returns only part of a bundled set, the first step is to compare the pieces actually received with the original bundle specification. That specification should list every component, its quantity, and any identifying details such as part numbers or pack-level descriptions. Without this comparison, a warehouse team may treat a loose component as a complete product or overlook a missing piece that changes what can be restocked.",
+          "The comparison should be recorded against the return reference so the evidence of what arrived is traceable. If the bundle specification is not available or does not match the returned pieces, the return should be held for clarification rather than posted as stock. A practical question for a provider is how they obtain and store bundle specifications, and whether they can show the comparison record for each incomplete return."
+        ]
+      },
+      {
+        "heading": "Naming the missing components before any stock decision",
+        "paragraphs": [
+          "Before deciding what to do with the returned pieces, name the missing components explicitly. This step turns a vague observation that something is missing into a specific list that can be checked against the bundle specification. The list should identify each missing component and its expected quantity, and it should be linked to the return record.",
+          "Naming the missing components also helps separate pieces that can stand alone from those that only make sense as part of a set. For example, a hypothetical bundle might include a main unit and two accessories; if one accessory is missing, the main unit may still be usable, but the set is incomplete. The missing-components list should be shared with the party responsible for the disposition decision so that the next step is based on the same facts."
+        ]
+      },
+      {
+        "heading": "Separating pieces approved for individual resale from rebuild-only parts",
+        "paragraphs": [
+          "Not every returned piece should go back to stock as an individual item. Some pieces may be approved for individual resale, while others are only usable to rebuild a complete set. This separation should be based on the bundle specification and any client-provided disposition rules, not on appearance or assumption.",
+          "Pieces approved for individual resale can be posted as their own stock items once the approval is recorded. Parts that are only usable to rebuild a complete set should be held in a separate status until enough pieces are available to form a complete set. A useful question for a provider is how they record the approval for individual resale and how they prevent rebuild-only parts from being picked as standalone items."
+        ]
+      },
+      {
+        "heading": "Posting the accepted pieces or the rebuilt set without double availability",
+        "paragraphs": [
+          "The final step is to post either the accepted pieces or the rebuilt set, but not both. If the pieces are posted as individual stock, they should not also be counted as part of a complete set. If a complete set is rebuilt from returned pieces, the individual pieces should be removed from available stock before the set is posted.",
+          "This avoids double availability, where the same physical units appear twice in the system and can be promised to two different orders. The posting decision should be recorded against the return reference, with a clear note of which pieces were posted and which were used to rebuild a set. A practical check is to confirm that the total quantity of accepted pieces plus the quantity used in rebuilt sets does not exceed the quantity actually returned."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "What should a business send to a provider when returning part of a bundle?",
+        "answer": "Send the original bundle specification, the return reference, and a list of the pieces actually returned. If the bundle specification is not available, say so before the return is processed so the provider can hold the pieces for clarification."
+      },
+      {
+        "question": "Can a returned piece be sold individually if it was part of a bundle?",
+        "answer": "Only if it is approved for individual resale. The approval should be recorded against the return, and the piece should be posted as its own stock item rather than left as part of an incomplete set."
+      },
+      {
+        "question": "How can a warehouse avoid counting the same units twice?",
+        "answer": "Post either the accepted pieces or the rebuilt set, not both. Before posting, confirm that the total quantity posted does not exceed the quantity actually returned, and record which pieces were used for each outcome."
+      }
+    ],
+    "searchIntent": "What can be put back into stock when a customer returns only part of a bundled set?"
+  },
+  {
     "briefId": "supplier-carton-number-ranges",
     "slug": "receiving-consolidated-shipment-factories-restart-carton-numbers",
     "category": "3PL & Warehousing",
