@@ -22,6 +22,97 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "first-pick-price-comparison",
+    "slug": "comparing-first-pick-quote-flat-per-unit-fee",
+    "category": "Fulfillment",
+    "title": "Comparing a First-Pick Quote With a Flat Per-Unit Fee",
+    "description": "Group the same orders by chargeable picks, apply the first-pick price once per eligible order, then compare the total with the flat fee.",
+    "excerpt": "A like-for-like comparison starts with the same order set, the same chargeable pick count and a check on whether repeated units of one SKU count as separate picks.",
+    "keywords": [
+      "first-pick charge comparison",
+      "flat per-unit fulfillment fee",
+      "chargeable picks per order",
+      "additional-pick rate",
+      "SKU pick counting rule"
+    ],
+    "publishedAt": "2026-12-27",
+    "modifiedAt": "2026-12-27",
+    "readTime": "5 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "Group orders by the number of chargeable picks and apply the first-pick price once per eligible order.",
+      "Price the remaining picks at the additional rate and compare the sum with the flat fee on the same units.",
+      "Check whether repeated units of one SKU count as separate picks before using an order export."
+    ],
+    "sources": [],
+    "keyAnswer": "Group the orders by how many chargeable picks each one needs, then apply the first-pick price once per eligible order and price the remaining picks at the additional rate. Compare that sum with the flat fee calculated on the same units, and confirm whether repeated units of one SKU count as separate picks before relying on an order export.",
+    "sections": [
+      {
+        "heading": "Defining the same order set for both quotes",
+        "paragraphs": [
+          "A comparison between a first-pick quote and a flat per-unit fee only means something if both prices are applied to the same orders. Start by fixing the order set: the same date range, the same sales channels, the same inclusion rules for cancelled or held orders, and the same treatment of orders that were split or combined. If one quote is based on a full month and the other on a sample week, or if one includes orders that were later cancelled, the totals will differ for reasons that have nothing to do with the pricing structure.",
+          "Write down the order set as a list of order references with their line quantities. This list becomes the shared input for both calculations. If the provider supplies an order export, check that the export covers exactly that set and that the order references match. A small mismatch in scope can easily outweigh the difference between the two pricing methods, so resolve scope questions before doing any arithmetic."
+        ],
+        "bullets": [
+          "Confirm the date range and which order statuses are included.",
+          "Check how split orders and combined orders are represented in the export.",
+          "Match order references between the export and the agreed order set."
+        ]
+      },
+      {
+        "heading": "Applying the first-pick price once per eligible order",
+        "paragraphs": [
+          "Under a first-pick pricing structure, the first-pick price is charged once for each eligible order, and any further picks on that order are charged at the additional-pick rate. The first step is therefore to decide which orders are eligible for the first-pick price. Eligibility may depend on the order type, the channel, or whether the order contains at least one chargeable pick. Ask the provider to state the eligibility rule in writing and to confirm how it treats orders with zero chargeable picks, such as orders that are cancelled before picking or that contain only non-pick items.",
+          "Once eligibility is clear, count the eligible orders and multiply by the first-pick price. This gives the first-pick component of the total. Keep this number separate from the additional-pick component so that each part of the calculation can be checked independently. If the provider's quote includes a minimum charge or a per-order fee that applies regardless of picks, record that separately as well rather than folding it into the first-pick price."
+        ]
+      },
+      {
+        "heading": "Pricing additional picks and the flat-fee alternative on the same units",
+        "paragraphs": [
+          "For each eligible order, subtract one from the number of chargeable picks to get the additional picks. Multiply the total additional picks across the order set by the additional-pick rate. Add the first-pick component to get the first-pick quote total. For the flat per-unit fee, multiply the same total chargeable picks by the flat fee. Because both totals now use the same pick count, any difference comes from the pricing structure rather than from the order set.",
+          "The comparison is most useful when you show the result at several order profiles. An order with one pick is charged the first-pick price under the first-pick structure and one flat fee under the flat structure. An order with five picks is charged the first-pick price plus four additional picks under the first structure and five flat fees under the second. Grouping the order set by chargeable picks per order makes these differences visible and shows which order types benefit from each structure. A single blended average can hide the fact that the two structures diverge sharply for multi-pick orders."
+        ],
+        "bullets": [
+          "Group orders by chargeable picks per order (for example, one pick, two to four picks, five or more).",
+          "Calculate both totals for each group and for the order set as a whole.",
+          "Note any minimum charge or per-order fee that applies under either structure."
+        ]
+      },
+      {
+        "heading": "Confirming how repeated units of one SKU are counted",
+        "paragraphs": [
+          "Before relying on an order export, confirm the SKU pick counting rule. If an order contains three units of the same SKU, does that count as one pick or three? The answer changes the chargeable pick count and therefore both totals. Some providers count each unit as a separate pick, while others count each pick visit to a location as one pick regardless of the number of units taken. The rule may also differ between the first-pick price and the additional-pick rate, or between the first-pick structure and the flat fee.",
+          "Ask the provider to state the rule for repeated units of one SKU, for multiple SKUs picked from the same location, and for orders that require a pick from more than one location. Then check a sample of orders against the export to see whether the export's pick count follows that rule. If the export does not show pick counts directly, ask how the count is derived. A mismatch between the stated rule and the export's numbers is a reason to pause the comparison until it is resolved."
+        ]
+      },
+      {
+        "heading": "Recording the comparison assumptions alongside the result",
+        "paragraphs": [
+          "A price comparison is only as reliable as the assumptions behind it. Record the order set, the eligibility rule for the first-pick price, the additional-pick rate, the flat fee, the SKU pick counting rule, and any minimum charges or exclusions. Note the source of each figure and the date it was quoted. If the provider's quote changes or the order set is updated, the assumptions show which parts of the comparison need to be recalculated.",
+          "Keep the comparison as a working document rather than a single number. When the order mix changes, or when a provider clarifies a counting rule, you can update the affected assumption and see how the totals move. This also gives you a clear basis for asking the provider to confirm or correct any figure before you rely on the result for a booking decision."
+        ],
+        "bullets": [
+          "Order set: date range, channels, statuses included.",
+          "First-pick eligibility rule and price.",
+          "Additional-pick rate and flat per-unit fee.",
+          "SKU pick counting rule for repeated units.",
+          "Any minimum charges, exclusions or per-order fees."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "What if the provider's order export does not include a chargeable pick count?",
+        "answer": "Ask the provider how the pick count is derived and whether it can be added to the export. Until the counting rule is confirmed and the export reflects it, treat the comparison as provisional and note the gap in your assumptions."
+      },
+      {
+        "question": "Should I compare the two quotes on a single average order?",
+        "answer": "A single average can hide the difference between structures. Grouping orders by chargeable picks per order shows where each structure is higher or lower and makes the comparison more useful for deciding which fits your order mix."
+      }
+    ],
+    "searchIntent": "How do I compare a first-pick quote with a flat per-unit fee for the same orders?"
+  },
+  {
     "briefId": "incomplete-bundle-return",
     "slug": "restocking-part-returned-bundle-double-counting",
     "category": "3PL & Warehousing",
