@@ -1,16 +1,23 @@
+import { serviceFocus } from "../app/insights/service-focus.mjs";
+
 // One slot per publication date, not per workflow invocation. A backup run or
 // reserve batch should not move today's target to a different business topic.
-const cycle = [
-  "quote", "ecommerce", "import", "transport", "quote",
-  "ecommerce", "operations", "import", "quote", "ecommerce",
-  "transport", "quote", "import", "ecommerce", "quote",
-  "operations", "transport", "import", "ecommerce", "quote",
+const slots = [
+  ["quote", "3pl"], ["ecommerce", "fba"], ["import", "warehousing"], ["transport", "crossdock"], ["quote", "warehousing"],
+  ["ecommerce", "fulfillment"], ["operations", "warehousing"], ["import", "crossdock"], ["quote", "fulfillment"], ["ecommerce", "fba"],
+  ["transport", "transportation"], ["quote", "crossdock"], ["import", "warehousing"], ["ecommerce", "fulfillment"], ["quote", "3pl"],
+  ["operations", "fulfillment"], ["transport", "crossdock"], ["import", "warehousing"], ["ecommerce", "fba"], ["quote", "warehousing"],
 ];
+const cycle = slots.map(([intent]) => intent);
 
-export function targetIntent(publicationDate) {
+function targetSlot(publicationDate) {
   const day = Date.parse(publicationDate + "T00:00:00Z") / 86_400_000;
   if (!Number.isInteger(day)) throw new Error("Expected a publication date.");
-  return cycle[((day % cycle.length) + cycle.length) % cycle.length];
+  return slots[((day % slots.length) + slots.length) % slots.length];
+}
+
+export function targetIntent(publicationDate) {
+  return targetSlot(publicationDate)[0];
 }
 
 // Only the curated batch carries explicit tags. Classify earlier and reviewed
@@ -26,13 +33,19 @@ export function briefIntent(brief) {
 }
 
 export function buyerShortlist(eligible, publicationDate) {
-  const target = targetIntent(publicationDate);
-  const matching = eligible.filter(brief => briefIntent(brief) === target);
-  // After the dedicated pool runs out, prefer other buyer decisions to general
-  // operations. Never reject the last remaining usable question for its mix.
-  if (matching.length) return matching.slice(0, 6);
-  const commercial = eligible.filter(brief => briefIntent(brief) !== "operations");
-  return (commercial.length ? commercial : eligible).slice(0, 6);
+  const [intent, service] = targetSlot(publicationDate);
+  const focused = eligible.filter(brief => serviceFocus(brief));
+  const matching = focused.filter(brief => briefIntent(brief) === intent);
+  const commercial = focused.filter(brief => briefIntent(brief) !== "operations");
+  const candidates = [matching, commercial, focused].find(group => group.length);
+  if (!candidates) return [];
+  // Resolve a missing service independently of the rotated brief order.
+  // A backup may see different questions but still targets the same work.
+  const available = new Set(candidates.map(brief => serviceFocus(brief).key));
+  const chosen = available.has(service) ? service : [...available].sort()[0];
+  const paired = candidates.filter(brief => serviceFocus(brief).key === chosen);
+  const buyerDecisions = paired.filter(brief => brief.intent || brief.review?.buyerFit);
+  return (buyerDecisions.length ? buyerDecisions : paired).slice(0, 6);
 }
 
 // Guide replenishment toward missing topics in the target reserve.

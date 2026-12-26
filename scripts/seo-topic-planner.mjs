@@ -1,3 +1,4 @@
+import { searchInstructions, searchTarget } from "./seo-search-focus.mjs";
 import { formatExistingCoverage } from "./seo-generation-policy.mjs";
 import { findTopicCollision, jaccard, normalizeWords, slugifyTitle } from "./seo-quality.mjs";
 
@@ -104,8 +105,9 @@ export function buildTopicPlanningPrompt({ briefs, existingArticles, requestedTo
   return `PLAN_ONLY: Return a short topic plan, not a full article. Choose one supplied, unused editorial brief.
 ${requestedTopic ? `The plan must address this requested topic: ${requestedTopic}. If no supplied brief supports it, return {"unavailable": true, "reason": "explanation"}; do not force a mismatch.` : "Choose a practical reader question absent from the archive."}
 Do not invent evidence, rename a covered topic or return sections/paragraphs. Keep the outline specific to the supplied question, not a generic receiving, inventory-status or decision-ownership overview.
+${searchInstructions}
 Unused briefs (operational evidence is guidance, not a claim about Runex's capabilities):
-${JSON.stringify(briefs, null, 2)}
+${JSON.stringify(briefs.map(brief => ({ ...brief, searchTarget: searchTarget(brief) })), null, 2)}
 Existing coverage; changing wording does not create a new search intent:
 ${formatExistingCoverage(existingArticles)}
 Return {"briefId":"supplied id","searchIntent":"copy its readerQuestion exactly, or state one narrow question if none is supplied","title":"complete phrase, 20-75 characters","description":"complete sentence, 70-160 characters","excerpt":"complete summary, 40-200 characters","keywords":["3-6 specific phrases"],"keyAnswer":"2-3 self-contained sentences answering the question, at least 60 characters","operationalBasis":["at least two distinct exact evidence statements from the chosen brief"],"outline":["3-6 specific section headings"]}.

@@ -10,6 +10,7 @@ import {
   seoGenerationSettings,
 } from "./seo-generation-policy.mjs";
 import { extractExistingArticleSignals, findTopicCollision, jaccard, normalizeWords, slugifyTitle } from "./seo-quality.mjs";
+import { checkSearchFocus, searchTarget, searchInstructions } from "./seo-search-focus.mjs";
 import { buyerShortlist } from "./seo-buyer-mix.mjs";
 import { editorialBriefs } from "./seo-editorial-briefs.mjs";
 import { REPLENISH_AT } from "./seo-editorial-health.mjs";
@@ -59,11 +60,12 @@ export async function generateSeoArticle({
   hasArticlePublishedOn(source, publishedAt);
 
   const requestedTopic = env.ARTICLE_TOPIC?.trim();
-  const selectableBriefs = rotateBriefs(unusedEditorialBriefs(briefs, existingArticles), env.GITHUB_RUN_NUMBER);
+  const unused = unusedEditorialBriefs(briefs, existingArticles);
+  const selectableBriefs = rotateBriefs(unused.filter(brief => searchTarget(brief)), env.GITHUB_RUN_NUMBER);
   if (!selectableBriefs.length) {
-    throw new Error("No unused editorial briefs remain. Add distinct reader questions and grounded operational evidence; no article was written.");
+    throw new Error("No unused editorial briefs remain with a matching service. Add distinct reader questions and grounded operational evidence; no article was written.");
   }
-  logger.log(`Editorial coverage: ${briefs.length - selectableBriefs.length} consumed brief(s), ${selectableBriefs.length} unused.`);
+  logger.log(`Editorial coverage: ${briefs.length - unused.length} consumed brief(s), ${unused.length - selectableBriefs.length} held, ${selectableBriefs.length} unused.`);
   if (selectableBriefs.length <= REPLENISH_AT) logger.warn(`::warning::Editorial pool is low: ${selectableBriefs.length} unused brief(s); review and add new reader questions soon.`);
 
   let approvedSources = [];
@@ -84,7 +86,8 @@ export async function generateSeoArticle({
   ${JSON.stringify(plan, null, 2)}
   ${requestedTopic ? `Requested topic: ${requestedTopic}` : ""}
 
-  When relevant, show what the reader should send a provider or compare before booking. Avoid sales pitches and unsupported service claims.
+  ${searchInstructions}
+  Preserve the buyer decision in the approved plan. Avoid sales pitches and unsupported service claims.
   Use only the approved plan's brief and operational evidence. Do not switch topics during writing or turn a narrow question into a generic overview.
 
   Editorial briefs:
@@ -258,10 +261,8 @@ export async function generateSeoArticle({
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     const phase = fieldRepair ? "repair" : plan ? "draft" : "plan";
     const eligibleBriefs = selectableBriefsForAttempt({ briefs: selectableBriefs, blockedBriefIds });
-    // Only prioritize the first automatic plan. A rejected plan may need
-    // another topic; the filtered, rotated pool remains available for recovery.
-    const attemptBriefs = requestedTopic ? eligibleBriefs :
-      attempt === 1 ? buyerShortlist(eligibleBriefs, publishedAt) : eligibleBriefs.slice(0, 6);
+    // Keep the service match on retries. A collision removes the brief first.
+    const attemptBriefs = requestedTopic ? eligibleBriefs : buyerShortlist(eligibleBriefs, publishedAt);
     if (!attemptBriefs.length) {
       lastError = new Error("Every unused editorial brief was rejected. Add genuinely new editorial input; do not recycle covered briefs.");
       break;
@@ -303,7 +304,11 @@ export async function generateSeoArticle({
       generated = fieldRepair ? applyFieldRepairs(fieldRepair.article, fieldRepair.problems, response) : response;
       if (!plan) {
         if (generated?.unavailable) throw new Error(`No supported topic plan: ${String(generated.reason || "requested topic is outside the supplied briefs")}`);
-        plan = validateTopicPlan(generated, attemptBriefs, existingArticles, approvedSources);
+        const candidate = validateTopicPlan(generated, attemptBriefs, existingArticles, approvedSources);
+        const chosen = attemptBriefs.find(brief => brief.id === candidate.briefId);
+        const longTail = checkSearchFocus(chosen, candidate);
+        plan = { ...candidate, searchTarget: { ...searchTarget(chosen), longTail } };
+        logger.log(`Buyer search focus: ${plan.searchTarget.shortTail} / ${plan.searchTarget.longTailQuestion}`);
         logger.log(`Topic approved before drafting: ${plan.briefId} — ${plan.title}`);
         previousRawContent = "";
         lastError = undefined;
@@ -312,8 +317,12 @@ export async function generateSeoArticle({
       assertDraftFollowsPlan(generated, plan);
       const problems = articleFieldProblems(generated, approvedSources);
       if (problems.length) throw new ArticleFieldRepairError(problems);
-      validated = validateGeneratedArticle(generated, briefs.filter((brief) => brief.id === plan.briefId));
-      validated.article.searchIntent = plan.searchIntent;
+      const chosen = briefs.find(brief => brief.id === plan.briefId);
+      const result = validateGeneratedArticle(generated, [chosen]);
+      const longTail = checkSearchFocus(chosen, result.article);
+      logger.log(`Validated service and buyer phrase: ${plan.searchTarget.shortTail} / ${longTail}`);
+      result.article.searchIntent = plan.searchIntent;
+      validated = result;
       break;
     } catch (error) {
       lastError = error instanceof Error ? error : new Error(String(error));

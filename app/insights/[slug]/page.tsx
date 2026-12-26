@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { Arrow, SiteFooter, SiteHeader } from "../../components/site-chrome";
 import { getService } from "../../solutions/services";
 import { getArticle, getPublishedArticles } from "../publications";
-import { inquiryPaths } from "../inquiry-paths";
+import { articleInquiryPath } from "../inquiry-paths";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -42,7 +42,7 @@ export default async function ArticlePage({ params }: PageProps) {
   if (!article) notFound();
   if (slug !== article.slug) redirect(`/insights/${article.slug}`);
 
-  const inquiryPath = inquiryPaths[article.slug];
+  const inquiryPath = articleInquiryPath(article);
   const articleUrl = `https://runexlogi.com/insights/${article.slug}`;
   const serviceByCategory: Record<string, string> = {
     "3PL & Warehousing": "warehousing-fulfillment-canada",
@@ -52,11 +52,13 @@ export default async function ArticlePage({ params }: PageProps) {
     "Supply Chain": "transportation-cross-docking-canada",
   };
   const relatedService = getService(inquiryPath?.serviceSlug ?? serviceByCategory[article.category]);
+  const serviceHref = relatedService ? `/solutions/${relatedService.slug}` : "/solutions";
   const quoteQuery = inquiryPath?.query ?? (
     article.category === "Fulfillment" ? "fulfillment" :
     article.category === "Distribution" ? "transportation" :
     article.category === "Supply Chain" ? undefined : relatedService?.quoteQuery
   );
+  const quoteHref = quoteQuery ? `/contact?service=${quoteQuery}` : "/contact";
   const candidates = getPublishedArticles()
     .filter((item) => item.slug !== article.slug && item.qualityGatePassed && item.category === article.category);
   if (palletGuides.includes(article.slug)) {
@@ -116,9 +118,9 @@ export default async function ArticlePage({ params }: PageProps) {
                 <h2>{inquiryPath.title}</h2>
                 <p>{inquiryPath.text}</p>
                 <p>
-                  <Link href={`/solutions/${inquiryPath.serviceSlug}`}>Review {relatedService?.shortTitle ?? "the service scope"}</Link>
+                  <Link href={serviceHref}>Review {inquiryPath.linkLabel ?? relatedService?.shortTitle ?? "the service scope"}</Link>
                   {inquiryPath.quoteLabel ? ". " : " or "}
-                  <Link href={`/contact?service=${inquiryPath.query}`}>{inquiryPath.quoteLabel ?? "send your requirements"}</Link>.
+                  <Link href={quoteHref}>{inquiryPath.quoteLabel ?? "send your requirements"}</Link>.
                 </p>
               </section>
             )}
@@ -136,10 +138,10 @@ export default async function ArticlePage({ params }: PageProps) {
             <section className="article-next-steps" aria-labelledby="next-steps-title">
               <small>USEFUL NEXT STEPS</small>
               <h2 id="next-steps-title">Connect this guidance to your operation</h2>
-              {relatedService && (
-                <Link className="article-service-link" href={`/solutions/${relatedService.slug}`}>
+              {(relatedService || inquiryPath) && (
+                <Link className="article-service-link" href={serviceHref}>
                   <span>RELATED SERVICE</span>
-                  <strong>{relatedService.title}</strong>
+                  <strong>{relatedService?.title ?? "3PL services in Canada"}</strong>
                   <Arrow />
                 </Link>
               )}
@@ -161,7 +163,7 @@ export default async function ArticlePage({ params }: PageProps) {
                 <h2>Request a logistics quote</h2>
                 <p>Share your quantities, destinations and timing in the form or <a href="mailto:info@runexlogi.com?subject=Runex%20Logistics%20Inquiry"><u>email our team</u></a>.</p>
               </div>
-              <Link className="button button-primary" href={quoteQuery ? `/contact?service=${quoteQuery}` : "/contact"}>
+              <Link className="button button-primary" href={quoteHref}>
                 {inquiryPath?.quoteLabel ?? "Get a Quote"} <Arrow />
               </Link>
             </section>

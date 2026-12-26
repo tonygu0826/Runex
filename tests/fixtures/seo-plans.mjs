@@ -17,7 +17,7 @@ export function planFor(brief) {
 export const unitPlan = {
   ...planFor(granularBriefs[0]),
   title: "Mapping Each, Inner-Pack and Case Quantities",
-  keywords: ["unit of measure conversion", "case pack quantities", "base unit mapping"],
+  keywords: ["unit of measure conversion", "case pack quantities", "base unit mapping", "mapping inner pack and case quantities"],
   outline: ["Name the selling and picking units", "Check the arithmetic with a sample line", "Resolve unclear pack definitions before import"],
 };
 

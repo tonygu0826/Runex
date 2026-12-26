@@ -35,17 +35,37 @@ decisions for imported goods, three transportation or cross-docking questions
 and two operating procedures. Imported goods means the Canadian warehouse
 handoff; this does not advertise international carriage or customs services.
 
-A date keeps its slot on the backup run. The shortlist draws from rotated,
-unused briefs, using explicit buyer tags where present and question wording
-otherwise. If a category is empty, other buyer questions and then the remaining
-pool are available. Retries and manual topic requests retain the original
-quality gates. The mix is a target, not a guarantee or a reason to miss a day.
+Each slot also selects one Canadian service. The service page answers broad
+searches about that work. The article answers one narrower buyer question.
+For example, a fulfillment guide can compare first-pick and per-unit prices
+using the same orders. Its link leads to the fulfillment section of the
+business and its quote form selects pick and pack.
+
+The shortlist uses the service and buyer intent together, prioritizing curated
+buyer questions and independently reviewed additions. If a combination runs
+out, it tries the same intent, then other commercial questions, then the
+remaining service-specific pool. A backup run rotates questions within a
+service. A rejected brief is excluded on a topic collision. Manual requests
+can use all eligible questions. Both paths run the same validation.
+
+The planner, writer and repair steps share the service, the buyer decision
+and its supporting evidence. The planner and final check both require a
+relevant title, a direct answer naming the work and a specific phrase of at
+least four words. Paragraphs must cover the work and the distinguishing terms
+of the question and include a practical action. These are lexical checks.
+They cannot establish search demand, ranking, AI citations or semantic quality.
+Use natural variants in the copy. The generated keyword field is editorial.
+
+The article renderer uses the same reviewed question and brief ID to choose
+the service page and quote option. Explicitly curated links take priority.
+The existing release gate still applies. A general 3PL comparison links to
+the service overview and leaves the quote selector open.
 
 Refill prompts prefer underrepresented decisions within the 60-brief target.
-Each proposed question still needs its own independent review. A missing or
-out-of-range rationale rejects the affected question; malformed identities,
-missing decisions and duplicate IDs invalidate the batch. The request budget
-and refill thresholds have not changed.
+The independent review must also confirm that the proposed service, buyer
+question, title and answer fit together. Old automatic briefs without a
+service match stay in the archive for duplicate checks and are held out of
+the available reserve. The request budget and refill thresholds are unchanged.
 
 ## Bounds and recovery
 
@@ -61,7 +81,7 @@ and refill thresholds have not changed.
 - Backoff remains bounded by the remaining time. Primary and backup runs rotate
   the pool before selecting up to six eligible briefs for the date.
 - `ARTICLE_TOPIC` still requires an unused, grounded brief. It considers the
-  whole unused pool, but does not override duplicate or quality gates.
+  whole unused service-matched pool, but does not override duplicate or quality gates.
 - Exhaustion, timeout or invalid content cannot write that article. If a
   second queued draft fails, the first validated draft can still be built and
   committed; final reserve verification then fails until the missing day is
