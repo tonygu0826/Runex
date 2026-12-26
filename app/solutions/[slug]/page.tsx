@@ -166,13 +166,19 @@ export default async function ServicePage({ params }: PageProps) {
           <section className="article-faq service-faq" id="faq" aria-labelledby="faq-title">
             <small>FREQUENTLY ASKED QUESTIONS</small>
             <h2 id="faq-title">Common questions about {service.shortTitle.toLowerCase()}</h2>
-            {service.faq.map((item) => (
-              <details key={item.question}>
-                <summary>{item.question}</summary>
-                <p>{item.answer}</p>
-                {item.quoteLabel && <Link className="section-quote" href={quoteHref}>{item.quoteLabel} <Arrow /></Link>}
-              </details>
-            ))}
+            {service.faq.map((item) => {
+              const guide = item.guideSlug && publishedArticles.find(
+                (article) => article.slug === item.guideSlug && article.qualityGatePassed,
+              );
+              return (
+                <details key={item.question}>
+                  <summary>{item.question}</summary>
+                  <p>{item.answer}</p>
+                  {guide && <p>Related guide · <Link href={`/insights/${guide.slug}`}>{guide.title}</Link></p>}
+                  {item.quoteLabel && <Link className="section-quote" href={quoteHref}>{item.quoteLabel} <Arrow /></Link>}
+                </details>
+              );
+            })}
           </section>
 
           {relatedInsights.length > 0 && (
