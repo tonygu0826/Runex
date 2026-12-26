@@ -22,6 +22,64 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "order-accuracy-denominator",
+    "slug": "perfect-order-versus-correct-line-accuracy",
+    "category": "Fulfillment",
+    "title": "Comparing Perfect-Order and Correct-Line Accuracy Across Two Warehouses",
+    "description": "Ask both warehouses to score the same sample of orders using complete orders as one denominator and individual lines as another, then compare the results.",
+    "excerpt": "Score the same sample two ways, group incorrect lines by order, and agree how pre-dispatch corrections are treated before comparing providers.",
+    "keywords": [
+      "perfect-order versus correct-line accuracy",
+      "order accuracy denominator comparison",
+      "incorrect lines grouped by order",
+      "pre-dispatch correction treatment",
+      "order fulfillment in Canada"
+    ],
+    "publishedAt": "2026-12-28",
+    "modifiedAt": "2026-12-28",
+    "readTime": "4 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "Ask both warehouses to score the same sample using complete orders as one denominator and individual lines as another.",
+      "Group incorrect lines by order to show how several errors in one shipment change the two accuracy measures.",
+      "Agree on the treatment of corrections made before dispatch before using either measure in a provider review."
+    ],
+    "sources": [],
+    "keyAnswer": "To compare order fulfillment in Canada across two providers, ask both warehouses to score the same sample using complete orders as one denominator and individual lines as another. Group incorrect lines by order to show how several errors in one shipment change the two measures, and agree on the treatment of corrections made before dispatch before using either measure in a provider review.",
+    "sections": [
+      {
+        "heading": "Why the Same Sample Must Be Scored Two Ways",
+        "paragraphs": [
+          "Order fulfillment in Canada often involves comparing providers that report accuracy differently. One warehouse may count perfect orders, where an order is correct only if every line, quantity and detail is right. Another may count correct lines, where each line is scored separately. The two numbers are not directly comparable: a single error in a ten-line order fails the whole order under perfect-order scoring but reduces correct-line accuracy by only one line. A provider reporting the higher number may simply be using the more forgiving denominator.",
+          "To answer how to compare order accuracy when one warehouse counts perfect orders and another counts correct lines, ask both warehouses to score the same sample of orders using both denominators. Provide the same order data, the same definition of an error and the same time window. Each provider then calculates perfect-order accuracy as complete orders divided by total orders, and correct-line accuracy as correct lines divided by total lines. Because the sample and definitions match, any difference between the two measures reflects how errors are distributed across orders rather than a difference in reporting style."
+        ]
+      },
+      {
+        "heading": "Grouping Incorrect Lines by Order to See the Gap Between Measures",
+        "paragraphs": [
+          "A single summary percentage hides how errors cluster. Ask each warehouse to group incorrect lines by order and report how many orders had one error, two errors or more. This shows whether a provider makes many small mistakes spread across orders or fewer mistakes concentrated in a few shipments. A warehouse with several errors in one order will look worse on perfect-order accuracy than on correct-line accuracy, while a warehouse with one error per order will show a smaller gap between the two measures.",
+          "The grouped view also helps a buyer judge operational impact. An order with five incorrect lines may require a full rework or a customer contact, while five orders with one incorrect line each may be easier to correct before dispatch. Neither pattern is automatically better; the point is to see the pattern before deciding which measure matters more for your order profile. If your orders typically contain many lines, perfect-order accuracy may be the more sensitive indicator. If most orders are single-line, the two measures will be closer together."
+        ]
+      },
+      {
+        "heading": "Agreeing How Pre-Dispatch Corrections Are Counted",
+        "paragraphs": [
+          "Warehouses often catch and fix errors before an order leaves. Whether those corrections count as errors changes the reported accuracy. One provider may count a corrected pick as a defect because the first attempt was wrong; another may exclude it because the customer received the correct order. Both approaches can be defensible, but they must be agreed before the comparison begins.",
+          "Ask each provider to state its rule for pre-dispatch corrections and to apply that rule consistently across the sample. If the rules differ, ask both to recalculate using a single agreed rule so the comparison is like-for-like. Record the rule in the review notes. A provider that corrects many errors before dispatch may show lower raw accuracy but fewer customer-facing failures; a provider that reports only dispatched errors may show higher accuracy but less visibility into internal quality. The buyer should decide which view matches the purpose of the review and confirm that both warehouses use it."
+        ]
+      },
+      {
+        "heading": "What to Send Each Provider Before the Comparison Begins",
+        "paragraphs": [
+          "Before either warehouse scores the sample, send a short written brief that defines the sample, the denominators and the correction rule. Include the order identifiers, the line-level detail, the date range and the definition of an incorrect line. State that each provider must report both perfect-order accuracy and correct-line accuracy from the same sample, and that incorrect lines must be grouped by order. Ask for the raw counts behind each percentage so the buyer can verify the calculation.",
+          "Also ask each provider to confirm how it treats cancelled lines, substitutions and partial shipments within the sample, since these can change both denominators. If a provider cannot report at line level or cannot group errors by order, that limitation is itself useful information for the review. The goal is not to force identical systems but to make the scoring rules explicit enough that the two reports can be read side by side. Once the reports arrive, check that the sample sizes match and that the correction rule was applied as agreed before drawing any conclusion about relative accuracy."
+        ]
+      }
+    ],
+    "faq": [],
+    "searchIntent": "How can I compare order accuracy when one warehouse counts perfect orders and another counts correct lines?"
+  },
+  {
     "briefId": "first-pick-price-comparison",
     "slug": "comparing-first-pick-quote-flat-per-unit-fee",
     "category": "Fulfillment",
