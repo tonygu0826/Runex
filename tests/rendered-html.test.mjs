@@ -315,3 +315,42 @@ test("all crawlers may search, use and train on published pages but not APIs", a
     assert.equal(allowed(path), false, path);
   }
 });
+
+test("guide quote links follow the specific job without changing category defaults", async () => {
+  for (const [slug, service, label, detail] of [
+    ["cross-docking-coordination-short-transfer-window", "crossdock", "Request a cross-docking quote", "outbound pickup cutoff"],
+    ["specifying-which-lot-pick-picking-instruction", "fulfillment", "Request a fulfillment quote", "lot-selection rules"],
+    ["handling-supplier-dimension-weight-changes-existing-sku", "warehousing"],
+    ["checking-timed-out-carrier-booking-rebooking", "transportation"],
+  ]) {
+    const response = await render("/insights/" + slug);
+    assert.equal(response.status, 200, slug);
+    const article = (await response.text()).match(/<article>([\s\S]*?)<\/article>/)?.[1] || "";
+    const links = [...article.matchAll(/href="\/contact\?service=([^"]+)"[^>]*>([^<]*)/g)];
+    assert.deepEqual(links.map(m => m[1]), label ? [service, service] : [service], slug);
+    if (label) {
+      assert.ok(article.includes(detail), slug);
+      assert.deepEqual(links.map(m => m[2].trim()), [label, label], slug);
+    }
+  }
+});
+
+test("the e-commerce section separates fulfillment from Amazon replenishment", async () => {
+  const home = await (await render("/")).text();
+  const brand = home.match(/E-COMMERCE BRANDS([\s\S]*?)<\/article>/)?.[1] ?? "";
+  assert.match(brand, /href="\/solutions\/warehousing-fulfillment-canada"[^>]*>Fulfill customer orders/);
+  assert.match(brand, /href="\/solutions\/fba-ecommerce-prep-canada"[^>]*>Prepare stock for Amazon FBA/);
+});
+
+test("storage and pick and pack have distinct quote choices in the relevant sections", async () => {
+  const page = await (await render("/solutions/warehousing-fulfillment-canada")).text();
+  for (const id of ["service-page-hero", "quote-preparation"]) {
+    const section = page.match(new RegExp(`<section[^>]*(?:class="[^"]*|id=")${id}"[^>]*>([\\s\\S]*?)</section>`))?.[1] ?? "";
+    assert.match(section, /href="\/contact\?service=warehousing"[^>]*>Request a storage quote/);
+    assert.match(section, /href="\/contact\?service=fulfillment"[^>]*>Get a pick and pack quote/);
+  }
+  const orders = page.match(/<section[^>]*id="section-2"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+  assert.match(orders, /wholesale orders/);
+  assert.match(orders, /href="\/contact\?service=fulfillment"/);
+  assert.doesNotMatch(orders, /service=warehousing/);
+});

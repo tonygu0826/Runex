@@ -1,6 +1,6 @@
 // Focused paths for existing operational guides. No changes to article evidence,
 // publication quality gates, canonical URLs or the automatic editorial pool.
-export const inquiryPaths: Record<string, { title: string; text: string; serviceSlug: string; query: string }> = {
+export const inquiryPaths: Record<string, { title: string; text: string; serviceSlug: string; query: string; quoteLabel?: string }> = {
   "preparing-marketplace-bound-inventory-without-assumptions": {
     title: "What does a Canadian FBA prep centre need to quote a shipment?",
     text: "Send the warehouse your current shipment plan, written prep instructions, units per SKU and a photo of the incoming packaging. Separate the units ready for dispatch from those that need inspection, labels or repacking so you can compare prep charges on the same basis.",
@@ -45,6 +45,18 @@ export const inquiryPaths: Record<string, { title: string; text: string; service
     title: "What can identify unmarked inner cartons?",
     text: "For a mixed shipment from China, ask the supplier for a packing record linking each outer carton number to its contents. Keep the inner cartons grouped with the marked case. If the record permits more than one SKU, hold those units for confirmation before labeling.",
     serviceSlug: "warehousing-fulfillment-canada", query: "warehousing",
+  },
+  "specifying-which-lot-pick-picking-instruction": {
+    title: "Need a quote for pick and pack?",
+    text: "Send your monthly order count, average items per order and any lot-selection rules.",
+    serviceSlug: "warehousing-fulfillment-canada", query: "fulfillment",
+    quoteLabel: "Request a fulfillment quote",
+  },
+  "cross-docking-coordination-short-transfer-window": {
+    title: "How do I get a cross-docking quote for a tight transfer window?",
+    text: "Send the inbound arrival window, the outbound pickup cutoff and the number of pallets or cartons for each destination. Flag any freight that needs sorting or relabeling before pickup.",
+    serviceSlug: "transportation-cross-docking-canada", query: "crossdock",
+    quoteLabel: "Request a cross-docking quote",
   },
   "coordinating-cross-docking-short-transfer-window": {
     title: "What if damage is found just before pickup?",

@@ -1,7 +1,9 @@
 export type ServiceSection = {
   heading: string;
+  navLabel?: string;
   paragraphs: string[];
   bullets?: string[];
+  quote?: { query: string; label: string };
 };
 
 export type LogisticsService = {
@@ -20,7 +22,7 @@ export type LogisticsService = {
   quoteQuery: string;
   quoteLabel: string;
   sections: ServiceSection[];
-  faq: Array<{ question: string; answer: string }>;
+  faq: Array<{ question: string; answer: string; quoteLabel?: string }>;
 };
 
 export const services: LogisticsService[] = [
@@ -29,31 +31,35 @@ export const services: LogisticsService[] = [
     number: "01",
     quoteExample: "We receive 12 pallets a month, hold up to 25 and ship 400 orders to Calgary and Edmonton. Each order averages two items. Please separate receiving, monthly storage, first and additional picks, packaging and delivery by postal code.",
     quoteQuery: "warehousing",
-    quoteLabel: "Request a warehouse quote",
+    quoteLabel: "Request a storage quote",
     title: "Warehousing and fulfillment in Canada",
     shortTitle: "Warehousing & fulfillment",
-    metaTitle: "3PL Warehousing & Fulfillment in Canada | Runex Logistics",
-    description: "Compare Canadian 3PL costs for receiving, storage, pick and pack, and returns. Request a Runex quote based on your pallet counts and monthly order mix.",
-    summary: "Outsource receiving, storage, inventory control and order fulfillment in Canada. Share your inbound volume and order mix for a warehouse quote.",
+    metaTitle: "Warehousing & Order Fulfillment Services in Canada | Runex",
+    description: "Compare Canadian 3PL costs for pallet storage, pick and pack, and returns. Get a storage or order fulfillment quote based on your stock and monthly orders.",
+    summary: "Runex offers warehousing and order fulfillment services in Canada. Request storage by pallet or carton, or get a pick and pack quote for your monthly orders.",
     keyAnswer: "Runex provides Canadian 3PL services for importers, distributors and direct-to-consumer brands. We receive and store inventory, pick and pack orders, stage outbound shipments and process returns. For US brands holding stock in Canada, the first decision is which products to keep locally and how often to replenish them.",
     items: ["Inbound receiving", "Storage and inventory control", "Pick and pack", "Outbound staging", "Returns processing"],
     idealFor: ["Importers and distributors", "Direct-to-consumer brands", "Businesses adding warehouse capacity", "Operations with changing order volume"],
     planningInputs: ["Product list with SKU counts, carton dimensions and weights", "Monthly inbound pallets or loose cartons and peak storage needs", "Typical and peak order volume, lines per order and units per line", "Destination postal codes, packaging instructions and expected returns"],
     sections: [
       {
-        heading: "Receive inventory against a clear plan",
+        heading: "Can one warehouse store pallets and replenish pick locations?",
+        navLabel: "Pallet storage and replenishment",
         paragraphs: [
-          "Expected quantities, pallet or carton details, handling instructions and timing are documented before freight arrives. The receiving team can then verify what was delivered and separate visible exceptions before they affect available inventory.",
-          "That first check creates a reliable starting point for storage, fulfillment and future outbound work.",
+          "Runex receives pallets and cartons, checks quantities against your packing list and sets aside damaged or unexpected goods for review. Reserve stock can stay on pallets while the team moves cartons to the picking area as needed.",
+          "List the SKUs to keep in reserve, the cartons per pallet and the replenishment trigger. For example, ask us to move a full carton when a pick location drops below ten units.",
         ],
+        quote: { query: "warehousing", label: "Plan warehouse receiving" },
       },
       {
-        heading: "Store, pick and pack with inventory control",
+        heading: "Can retail and wholesale orders share the same stock?",
+        navLabel: "Pick and pack for retail and wholesale",
         paragraphs: [
-          "Inventory is placed into an agreed storage workflow based on product profile, turnover and handling requirements. Physical stock and inventory records remain aligned as goods are received, moved, picked, returned or prepared.",
-          "A defined pick-and-pack process keeps product selection, packaging, labeling and exception handling consistent as order volume changes.",
+          "Yes. Runex can pick and pack direct-to-consumer orders and stage full cases or pallets for wholesale customers from the same inventory in Canada.",
+          "For a fulfillment quote, list monthly parcel orders and items per order separately from wholesale cases or pallets. Include retailer labels, appointment requirements and returns instructions for each channel.",
         ],
         bullets: ["Pallet and carton storage", "Inventory movement", "Order picking", "Packing and labeling", "Replenishment support"],
+        quote: { query: "fulfillment", label: "Get a pick and pack quote" },
       },
       {
         heading: "Connect outbound staging and returns",
@@ -64,10 +70,10 @@ export const services: LogisticsService[] = [
       },
     ],
     faq: [
-      { question: "What does a fulfillment warehouse handle?", answer: "A fulfillment warehouse receives and stores inventory, then picks, packs and stages customer or wholesale orders. It may also handle labeling, replenishment and returns." },
+      { question: "What does a pick and pack warehouse in Canada handle?", answer: "A fulfillment warehouse receives and stores inventory, then picks, packs and stages customer or wholesale orders. It may also handle labeling, replenishment and returns." },
       { question: "How much does warehousing and fulfillment cost?", answer: "Cost depends on receiving volume, storage footprint, inventory turnover, order activity, packaging and special handling. Compare each provider against the same month of orders. Check whether storage is billed per pallet or by space, whether the first pick is included, and how minimum charges and returns affect the total." },
       { question: "What should a supplier in China confirm before shipping to a Canadian warehouse?", answer: "Get the receiving address, appointment process, carton marks and packing list format from the warehouse before dispatch. Ask your Chinese supplier to match each carton to its SKU and quantity, then send the warehouse the final list and the local delivery contact. Flag any discrepancies before booking the dock." },
-      { question: "Can Runex support both storage and order fulfillment?", answer: "Yes. Storage, inventory control, pick and pack, staging and transportation coordination can be connected in one operating plan." },
+      { question: "What should a US importer send for a Canadian warehouse quote?", answer: "Send the monthly number of pallets or loose cartons, peak stock level, carton weights and dimensions, and delivery postal codes. To compare outsourced warehousing solutions in Canada, ask each provider to price receiving, storage and outbound handling separately for the same quantities.", quoteLabel: "Get a storage quote" },
     ],
   },
   {
@@ -78,20 +84,22 @@ export const services: LogisticsService[] = [
     quoteLabel: "Request an FBA prep quote",
     title: "Amazon FBA prep in Canada",
     shortTitle: "FBA & e-commerce prep",
-    metaTitle: "Amazon FBA Prep in Canada | Labeling & Packing | Runex",
+    metaTitle: "Amazon FBA Prep Centre in Canada | Labeling & Packing | Runex",
     description: "Get an Amazon FBA prep quote in Canada for FNSKU labeling, poly bagging, kitting and carton preparation. Share unit counts and your shipment plan.",
-    summary: "Prepare marketplace inventory in Canada with inspection, FNSKU labeling, poly bagging and carton preparation. Get a quote by SKU for Amazon FBA or other e-commerce orders.",
+    summary: "Runex prepares marketplace inventory in Canada for Amazon FBA. Get a quote by SKU for inspection, FNSKU labeling, poly bagging and carton preparation before shipping.",
     keyAnswer: "FBA and e-commerce preparation turns inbound inventory into shipment-ready units, cartons or pallets. Runex can connect receiving, quantity verification, inspection, labeling, repacking, quality control, staging and dispatch while using the seller's current marketplace shipment plan as the final reference.",
     items: ["Inbound verification", "Inspection and labeling", "Kitting and repacking", "Carton and pallet prep", "Dispatch staging"],
     idealFor: ["Marketplace sellers importing into Canada", "Brands needing labeling or repacking", "Inventory with product-specific preparation", "Sellers planning replenishment shipments"],
     planningInputs: ["Product/SKU list, unit counts and inbound carton or pallet profile", "Current marketplace shipment plan and destination", "Labels, packaging, inspection and kitting instructions", "Expected arrival, target dispatch date and exception contact"],
     sections: [
       {
-        heading: "Verify inventory before preparation",
+        heading: "Can Runex inspect and label Amazon FBA inventory in Canada?",
+        navLabel: "FBA inspection and labeling",
         paragraphs: [
-          "Expected products, quantities and preparation instructions are matched to the physical freight before work begins. Mixed products, unreadable labels or visible damage move into an exception process instead of continuing automatically.",
-          "Identifying missing information early protects the shipment schedule and prevents repeated rework.",
+          "Runex can verify incoming quantities, inspect units and apply FNSKU labels using the seller’s current shipment plan. For each SKU, list how many units need labels only and how many also need bagging or repacking.",
+          "Send a packaging photo and flag any exceptions before dispatch. Agree on who can approve rework if the team finds mixed products, unreadable barcodes or visible damage.",
         ],
+        quote: { query: "fba", label: "Get an FBA prep quote" },
       },
       {
         heading: "Prepare units, cartons and pallets",
@@ -110,7 +118,7 @@ export const services: LogisticsService[] = [
       },
     ],
     faq: [
-      { question: "What information is needed for an FBA prep quote?", answer: "Send the product and SKU list, unit and carton counts, arrival timing, required prep steps and current marketplace shipment plan. Flag inspection, kitting, repacking, storage or returns work so the scope can be discussed separately." },
+      { question: "What does an Amazon FBA prep centre in Canada need for a quote?", answer: "Send the product and SKU list, unit and carton counts, arrival timing, required prep steps and current marketplace shipment plan. Flag inspection, kitting, repacking, storage or returns work so the scope can be discussed separately." },
       { question: "How are FBA preparation costs and timing confirmed?", answer: "The work depends on product quantities, prep instructions, packaging and inspection needs, storage and dispatch requirements. Request an itemized scope and confirm timing for your shipment before booking transport; this page does not promise a fixed price or turnaround." },
       { question: "Where in Canada can my shipment be handled?", answer: "Include the inbound origin and planned Canadian destination in your inquiry. Confirm the receiving location and onward transport arrangement with Runex before routing freight." },
       { question: "Can the prep team cover an existing barcode with an FNSKU label?", answer: "Send the current label file and a photo of the unit showing all barcodes. Confirm which code must scan for each SKU and which codes may be covered. Ask for a sample scan before covering conflicting barcodes or relabeling the batch." },
@@ -130,26 +138,30 @@ export const services: LogisticsService[] = [
     shortTitle: "Transportation & cross-docking",
     metaTitle: "Cross-Docking & Container Unloading in Canada | Runex",
     description: "Plan container unloading, cross-docking and local distribution in Canada. Request a quote by load type, destination count and pickup window.",
-    summary: "Unload floor-loaded containers or transfer pallets between trucks in Canada. Plan sorting, staging and local delivery by destination and pickup window.",
+    summary: "Arrange cross-docking in Canada for pallets or floor-loaded containers. Request container unloading and palletizing services, sorting and local distribution by destination and pickup window.",
     keyAnswer: "Cross-docking connects inbound unloading with sorting, consolidation, brief staging and onward transportation. It works best when quantities, destinations, pickup timing and exception rules are confirmed before arrival, giving every warehouse and carrier handoff a clear owner.",
     items: ["Inbound unloading", "Sorting and consolidation", "Short-term staging", "Pickup and transfer coordination", "Delivery scheduling"],
     idealFor: ["Import freight with confirmed destinations", "Warehouse-to-warehouse transfers", "Time-sensitive distribution", "Hybrid loads combining transfer and storage"],
     planningInputs: ["Origin, destination and receiving appointment constraints", "Pallet/carton counts, dimensions, weight and whether freight is floor-loaded", "Unloading, sorting, repalletizing or short-term storage needs", "Inbound/outbound time windows, documents and exception contact"],
     sections: [
       {
-        heading: "Plan inbound and outbound together",
+        heading: "What should a US shipper confirm before a Canadian cross-dock transfer?",
+        navLabel: "Transfers from the US",
         paragraphs: [
-          "Expected freight, pallet or carton counts, sorting instructions, outbound destinations and pickup timing should be confirmed before the inbound vehicle arrives.",
-          "A connected plan makes it easier to identify true exceptions and keep time-sensitive freight moving.",
+          "Confirm the Canadian receiving location and appointment with Runex before dispatch. Send the inbound carrier’s arrival window, each outbound pickup time and the quantity for each destination.",
+          "Name the person who can approve temporary staging or reschedule a pickup if the inbound truck arrives late.",
         ],
+        quote: { query: "crossdock", label: "Request a cross-docking quote" },
       },
       {
-        heading: "Unload, sort, consolidate and stage",
+        heading: "Can Runex unload one container for several Canadian destinations?",
+        navLabel: "Container unloading and sorting",
         paragraphs: [
-          "Freight can move through unloading, destination sorting, consolidation or deconsolidation, pallet handling and short-term outbound staging according to the agreed workflow.",
-          "If part of a load is not ready to move, that inventory can enter a separate storage process instead of holding the complete transfer.",
+          "Runex can unload a container, sort cartons by destination and stage each shipment for its own pickup. Tell us how the freight is loaded, the carton or pallet count for each stop and the pickup windows.",
+          "If only part of the load can leave on arrival, identify which goods need storage and for how long. Ask for separate prices for unloading, pallet materials, staging and delivery.",
         ],
         bullets: ["Container or trailer unloading", "Destination sorting", "Consolidation and deconsolidation", "Pallet handling", "Short-term staging"],
+        quote: { query: "crossdock", label: "Plan a multi-stop transfer" },
       },
       {
         heading: "Coordinate pickup, transfer and delivery",
@@ -161,7 +173,7 @@ export const services: LogisticsService[] = [
     ],
     faq: [
       { question: "What should I send for a cross-docking quote?", answer: "Include origin and destination, pallet or carton counts, dimensions, weight, loading method, handling tasks and inbound/outbound windows. Identify any appointment restrictions, paperwork and the contact who can approve exceptions." },
-      { question: "Who handles a shipment from China after customs release in Canada?", answer: "Agree with your freight forwarder who will confirm release, arrange the local move and send the delivery reference and arrival time. Give the warehouse the packing list and destination split for unloading and sorting. Confirm the outbound carrier and pickup window separately. A warehouse booking does not include international freight or customs clearance by default." },
+      { question: "Who handles the warehouse handoff after customs release in Canada?", answer: "For a shipment from China, ask your freight forwarder to confirm release and identify who will deliver the freight. Confirm the receiving appointment with Runex and send the packing list, delivery reference, unloading instructions and quantities for storage or onward delivery. Arrange international freight and customs clearance separately unless your agreement expressly includes them.", quoteLabel: "Plan the warehouse handoff" },
       { question: "How does a floor-loaded container affect the quote?", answer: "Share the number and weight of loose cartons, the SKU mix and the pallet count needed for each destination. Ask for unloading, sorting, pallet materials and any waiting or temporary storage to be priced separately so you can compare the same work." },
       { question: "Can I book a same-day transfer or assume a fixed handling rate?", answer: "Confirm the handling scope, receiving location, timing and quote for the specific movement before dispatch. Sorting, unloading, pallet work, temporary storage and transport coordination can change the work required; this page does not promise a fixed rate or same-day availability." },
       { question: "What if outbound transport is not ready?", answer: "Flag that uncertainty before arrival. The plan needs to distinguish freight ready to transfer from freight requiring a separate storage workflow, and identify who decides the next step." },
