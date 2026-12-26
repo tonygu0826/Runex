@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { serviceFocus } from "../app/insights/service-focus.mjs";
 import { manualEditorialBriefs, legacyBriefs } from "../scripts/seo-editorial-briefs.mjs";
 import { editorialFoundation } from "../scripts/seo-editorial-foundation.mjs";
 import { extractExistingArticleSignals } from "../scripts/seo-quality.mjs";
@@ -22,8 +23,8 @@ const articles = extractExistingArticleSignals(beforeAuto);
 const afterTwoApprovals = manualEditorialBriefs.length - 41 + 2;
 const empty = () => ({ version: 1, briefs: [], refillPending: false, consecutiveFailures: 0 });
 const validate = (raw, existingBriefs = manualEditorialBriefs) => validateProposedBrief(raw, { existingArticles: articles, existingBriefs });
-const approved = (candidate) => ({ ...candidate, review: { approved: true, model: "mock-only", at: "2026-10-12T20:00:00Z", rationale: "The cited principles support the distinct task and its conditional recommendations." } });
-const reviews = (candidates, extra = {}) => ({ reviews: candidates.map((item) => ({ id: item.id, accept: true, supported: true, distinct: true,
+const approved = (candidate) => ({ ...candidate, review: { approved: true, buyerFit: true, model: "mock-only", at: "2026-10-12T20:00:00Z", rationale: "The cited principles support the distinct task and its conditional recommendations." } });
+const reviews = (candidates, extra = {}) => ({ reviews: candidates.map((item) => ({ id: item.id, accept: true, supported: true, distinct: true, buyerFit: true,
   reason: "The cited identity and instruction principles support this distinct operational decision.", ...extra })) });
 
 test("new automatic candidates must cite approved principles and pass the existing topic gates", () => {
@@ -37,6 +38,7 @@ test("new automatic candidates must cite approved principles and pass the existi
   assert.throws(() => validate({ ...candidates[0], evidence: ["A rule", "A rule"] }), /evidence/);
   assert.throws(() => validate({ ...candidates[0], plan: { ...candidates[0].plan, keyAnswer: "This always works for every warehouse operator." } }), /unsupported wording/);
   assert.throws(() => validate({ ...candidates[0], area: "Runex provides warehouse services" }), /service claims/);
+  assert.throws(() => validate({ ...candidates[0], readerQuestion: "How should two teams compare revisions before changing a report footer?" }), /relevant logistics service/);
   assert.throws(() => validate({ ...candidates[0], readerQuestion: articles[0].searchIntent }), /overlaps existing coverage/);
   assert.throws(() => validate(candidates[0], [...manualEditorialBriefs, first]), /identifier already exists/);
   assert.throws(() => validate({ ...candidates[0], evidence: legacyBriefs[0].evidence }), /reuse two evidence/);
@@ -47,6 +49,8 @@ test("semantic review cannot approve a partially supported or duplicate candidat
   assert.equal(acceptedSemanticReviews(reviews([candidate]), [candidate]).accepted.size, 1);
   assert.equal(acceptedSemanticReviews(reviews([candidate], { supported: false }), [candidate]).accepted.size, 0);
   assert.equal(acceptedSemanticReviews(reviews([candidate], { distinct: false }), [candidate]).accepted.size, 0);
+  assert.equal(acceptedSemanticReviews(reviews([candidate], { buyerFit: false }), [candidate]).accepted.size, 0);
+  assert.throws(() => acceptedSemanticReviews(reviews([candidate], { buyerFit: undefined }), [candidate]), /Invalid or incomplete/);
   assert.throws(() => acceptedSemanticReviews({ reviews: [] }, [candidate]), /every candidate/);
   assert.throws(() => acceptedSemanticReviews(reviews([{ id: "foreign" }]), [candidate]), /Invalid or incomplete/);
 });
@@ -98,8 +102,13 @@ test("initial bootstrap really proposes, independently reviews and saves only a 
   assert.equal(result.remaining, afterTwoApprovals);
   assert.equal(h.writes.length, 1);
   assert.ok(h.calls[0].messages[1].content.startsWith("PROPOSE_NEW_BRIEFS"));
+  assert.match(h.calls[0].messages[1].content, /short-tail Canadian service topic[\s\S]*long-tail buyer question/);
   assert.ok(h.calls[1].messages[1].content.startsWith("INDEPENDENT_SEMANTIC_REVIEW"));
-  assert.ok(h.pool.briefs.every((item) => item.review.approved));
+  assert.match(h.calls[1].messages[1].content, /Set buyerFit to true only if/);
+  for (const brief of h.pool.briefs) {
+    assert.ok(brief.review.approved && brief.review.buyerFit);
+    assert.ok(h.calls[1].messages[1].content.includes(`"shortTail":"${serviceFocus(brief).shortTail}"`));
+  }
   assert.equal(h.pool.refillPending, false);
   validateAutoStore(h.pool);
   assert.equal(inspectEditorialPool(beforeAuto, [...manualEditorialBriefs, ...h.pool.briefs]).remaining, afterTwoApprovals);
@@ -111,6 +120,22 @@ test("a healthy initialized pool makes no provider call or repository write", as
   assert.equal((await h.run()).status, "skipped");
   assert.equal(h.calls.length, 0);
   assert.equal(h.writes.length, 0);
+});
+
+test("refill saves only buyer decisions tied to their service and retries reported mismatches", async () => {
+  const h = harness({ responder(request, number, candidates) {
+    if (number === 1) return { briefs: refillCandidates() };
+    if (number === 2) {
+      const result = reviews(candidates);
+      result.reviews[0].buyerFit = false;
+      result.reviews[0].reason = "The title only describes an internal lookup and does not guide a buyer.";
+      return result;
+    }
+    return { briefs: [], reason: "No further supported decision." };
+  } });
+  assert.equal((await h.run()).added, 1);
+  assert.match(h.calls[2].messages[1].content, /does not guide a buyer/);
+  assert.deepEqual(h.pool.briefs.map(brief => brief.readerQuestion), [refillCandidates()[1].readerQuestion]);
 });
 
 test("low inventory saves only reviewed progress and keeps a partial refill pending", async () => {
@@ -147,10 +172,14 @@ test("a concurrent article change aborts a stale replenishment write", async () 
 
 test("the final remote recheck protects approved history and newly consumed questions", () => {
   const first = approved(validate(refillCandidates()[0]));
+  delete first.review.buyerFit; // Historical approvals remain valid.
   const second = approved(validate(refillCandidates()[1], [...manualEditorialBriefs, first]));
   const baseStore = { ...empty(), briefs: [first] };
   const nextStore = { ...empty(), briefs: [first, second] };
   assert.equal(validatePendingPool({ baseStore, nextStore, source: beforeAuto }).remaining, afterTwoApprovals);
+  const missingFit = structuredClone(nextStore);
+  delete missingFit.briefs[1].review.buyerFit;
+  assert.throws(() => validatePendingPool({ baseStore, nextStore: missingFit, source: beforeAuto }), /positive service and buyer question review/);
   assert.throws(() => validatePendingPool({ baseStore, nextStore: { ...nextStore, briefs: [second] }, source: beforeAuto }), /delete or modify/);
   const newArticle = { ...second.reviewedPlan, slug: "recently-covered", publishedAt: "2026-10-12" };
   const changedSource = beforeAuto.replace(marker, `${marker}\n${JSON.stringify(newArticle, null, 2)},`);

@@ -1,6 +1,7 @@
 import { readFile, appendFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { serviceFocus } from "../app/insights/service-focus.mjs";
 import { editorialBriefs } from "./seo-editorial-briefs.mjs";
 import autoPool from "./seo-auto-briefs.json" with { type: "json" };
 import { extractExistingArticleSignals, extractPublicationRecords, normalizeWords } from "./seo-quality.mjs";
@@ -37,15 +38,19 @@ export function inspectEditorialPool(source, briefs = editorialBriefs) {
       questions.add(question);
     }
   }
-  const unused = unusedEditorialBriefs(briefs, extractExistingArticleSignals(source));
-  return { total: briefs.length, consumed: briefs.length - unused.length, remaining: unused.length, level: capacityLevel(unused.length), unused };
+  const unconsumed = unusedEditorialBriefs(briefs, extractExistingArticleSignals(source));
+  // Older automatic reviews predate the buyer-fit check. Keep unmatched
+  // records for duplicate detection without counting them as reserve.
+  const unused = unconsumed.filter(brief => !brief.review || serviceFocus(brief));
+  const held = unconsumed.length - unused.length;
+  return { total: briefs.length, consumed: briefs.length - unconsumed.length, held, remaining: unused.length, level: capacityLevel(unused.length), unused };
 }
 
 export function healthSummary(health) {
   return `## SEO editorial capacity\n\n` +
     `| Total briefs | Consumed | Unused | Review state |\n| --- | --- | --- | --- |\n` +
     `| ${health.total} | ${health.consumed} | ${health.remaining} | ${health.level} |\n\n` +
-    `At one publication per day this is at most ${health.remaining} further publishing days; quality rejections may reduce usable capacity. ` +
+    `Held for service matching: ${health.held ?? 0}. At one publication per day this is at most ${health.remaining} further publishing days; quality rejections may reduce usable capacity. ` +
     `Replenishment starts at ${REPLENISH_AT} unused briefs. Retired and superseded articles count as existing coverage.\n`;
 }
 

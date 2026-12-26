@@ -222,3 +222,36 @@ test("planning and final generation use complete keyword slugs without changing 
   assert.deepEqual(extractExistingArticleSignals(h.writes[0]).slice(1), archive);
   assert.throws(() => validateTopicPlan(plan, granularBriefs, [{ title: "Unrelated", slug: result.article.slug }]), /existing URL slug/);
 });
+
+test("keeps the same buyer decision in the shortlist, approved plan, writing and repairs", async () => {
+  const draft = unitDraft();
+  draft.excerpt += " This always works.";
+  const h = harness([unitPlan, draft, { replacements: [{ field: "excerpt", text: unitPlan.excerpt }] }]);
+  const result = await h.run();
+  for (const call of h.calls) {
+    assert.match(call.messages[1].content, /"shortTail":\s*"Fulfillment Canada"/);
+    assert.ok(call.messages[1].content.includes(unitPlan.searchIntent));
+  }
+  assert.match(h.calls[1].messages[1].content, /"longTail": "mapping inner pack and case quantities"/);
+  assert.ok(result.article.keywords.includes("mapping inner pack and case quantities"));
+  assert.equal(result.article.searchIntent, unitPlan.searchIntent);
+  assert.equal(h.writes.length, 1);
+});
+
+test("a generic draft with matching labels cannot be written, even on the final request", async () => {
+  const draft = unitDraft();
+  draft.sections = draft.sections.map(s => ({ ...s, paragraphs: s.paragraphs.map(p =>
+    p.replace(/\b(picking|fulfillment|pick and pack)\b/gi, "handling")) }));
+  const h = harness([unitPlan, draft], { env: { DEEPSEEK_API_KEY: "mock-only", SEO_GENERATION_MAX_ATTEMPTS: "2" } });
+  await assert.rejects(h.run(), /specific long-tail decision in the article paragraphs/);
+  assert.equal(h.writes.length, 0);
+});
+
+test("rejects a generic plan before drafting and recovers on a focused phrase", async () => {
+  const generic = { ...unitPlan, keywords: ["case pack quantities", "unit conversions", "selling units"] };
+  const h = harness([generic, unitPlan, unitDraft()]);
+  await h.run();
+  assert.match(h.calls[1].messages[1].content, /PLAN_ONLY/);
+  assert.ok(h.logs.some(line => line.includes("long-tail keyword phrase")));
+  assert.equal(h.writes.length, 1);
+});

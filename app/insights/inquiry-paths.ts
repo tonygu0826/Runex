@@ -1,6 +1,22 @@
-// Focused paths for existing operational guides. No changes to article evidence,
-// publication quality gates, canonical URLs or the automatic editorial pool.
-export const inquiryPaths: Record<string, { title: string; text: string; serviceSlug: string; query: string; quoteLabel?: string }> = {
+import type { Article } from "./articles";
+import { serviceFocus } from "./service-focus.mjs";
+
+type InquiryPath = {
+  title: string;
+  text: string;
+  serviceSlug: string;
+  query: string;
+  linkLabel?: string;
+  quoteLabel?: string;
+};
+
+export const inquiryPaths: Record<string, InquiryPath> = {
+  "comparing-first-pick-quote-flat-per-unit-fee": {
+    title: "What should I send for a pick and pack quote?",
+    text: "Group a month of orders by item count. Include an example with three units of the same SKU and ask whether the warehouse would bill one pick or three.",
+    serviceSlug: "warehousing-fulfillment-canada", query: "fulfillment",
+    linkLabel: "order fulfillment in Canada", quoteLabel: "Get a pick and pack quote",
+  },
   "preparing-marketplace-bound-inventory-without-assumptions": {
     title: "What does a Canadian FBA prep centre need to quote a shipment?",
     text: "Send the warehouse your current shipment plan, written prep instructions, units per SKU and a photo of the incoming packaging. Separate the units ready for dispatch from those that need inspection, labels or repacking so you can compare prep charges on the same basis.",
@@ -99,6 +115,27 @@ export const inquiryPaths: Record<string, { title: string; text: string; service
     serviceSlug: "warehousing-fulfillment-canada", query: "warehousing",
   },
 };
+
+const quoteInputs: Record<string, string> = {
+  warehousing: "Include incoming pallets or cartons per month, peak inventory and how long goods typically stay in storage.",
+  fulfillment: "Share monthly orders, items per order, packaging instructions and any returns or wholesale requirements.",
+  fba: "List units per SKU and the labels, packaging and destination splits in your current shipment plan.",
+  crossdock: "Include the loading method, carton or pallet count by destination, arrival window and outbound pickup times.",
+  transportation: "Send pickup and delivery postal codes, shipment dimensions and weight, dock access and appointment windows.",
+  "3pl": "Send your inbound volume, peak stock, typical order and delivery postal codes. Ask for separate receiving, storage, fulfillment and delivery costs.",
+};
+
+// Only called with articles returned by the release-aware public selector.
+export function articleInquiryPath(article: Pick<Article, "slug" | "publishedAt" | "briefId" | "searchIntent">): InquiryPath | undefined {
+  const curated = inquiryPaths[article.slug];
+  if (curated) return curated;
+  if (article.publishedAt < "2026-12-27" || !article.briefId || !article.searchIntent) return;
+
+  const focus = serviceFocus({ id: article.briefId, readerQuestion: article.searchIntent });
+  if (!focus || !quoteInputs[focus.key]) return;
+  const { serviceSlug, query, linkLabel, quoteLabel } = focus;
+  return { title: "What to send for a quote", text: quoteInputs[focus.key], serviceSlug, query, linkLabel, quoteLabel };
+}
 
 export const featuredServiceInsights: Record<string, string[]> = {
   "transportation-cross-docking-canada": [
