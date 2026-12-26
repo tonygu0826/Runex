@@ -43,9 +43,9 @@ export default function SolutionsPage() {
         <div className="detail-intro">
           <div>
             <p className="eyebrow dark"><span /> What we handle</p>
-            <h2 id="solutions-heading">Choose the workflow that matches your freight.</h2>
+            <h2 id="solutions-heading">How do I compare 3PL providers in Canada?</h2>
           </div>
-          <p>Need several services under one 3PL contract? Tell Runex about your receiving, order preparation and delivery requirements. Ask for separate charges and confirm who books each carrier.</p>
+          <p>Give Runex and other third-party logistics providers in Canada the same inbound volume, peak stock level, typical order and delivery postal codes. Compare charges for receiving, storage, picking, packaging and delivery. If you want one 3PL contract, confirm who books each carrier and who handles a missed pickup.</p>
         </div>
         <div className="detail-grid">
           {services.map((service) => (
@@ -69,7 +69,7 @@ export default function SolutionsPage() {
           <li><b>01</b><span><strong>Map the route</strong>List the origin, city, province and postal code for each delivery.</span></li>
           <li><b>02</b><span><strong>Split the load</strong>Show how many pallets, cartons or orders go to each destination.</span></li>
           <li><b>03</b><span><strong>Separate charges</strong>Compare receiving, storage and handling separately from delivery.</span></li>
-          <li><b>04</b><span><strong>Confirm the dock</strong>Confirm capacity, receiving address and appointment before dispatch.</span></li>
+          <li><b>04</b><span><strong>Confirm the dock</strong>Check capacity, the receiving address and appointment requirements before dispatch.</span></li>
         </ol>
       </section>
 

@@ -56,6 +56,15 @@ export default async function ServicePage({ params }: PageProps) {
   const relatedInsights = [...featured, ...publishedArticles.filter((article) =>
     categoryMap[service.slug]?.includes(article.category) && !featuredSlugs.includes(article.slug))].slice(0, 3);
   const quoteHref = `/contact?service=${service.quoteQuery}`;
+  const alternateQuote = service.sections.find(({ quote }) => quote && quote.query !== service.quoteQuery)?.quote;
+  const quoteButtons = (
+    <>
+      <Link className="button button-primary" href={quoteHref}>{service.quoteLabel} <Arrow /></Link>
+      {alternateQuote && (
+        <Link className="button quote-alternative" href={`/contact?service=${alternateQuote.query}`}>{alternateQuote.label} <Arrow /></Link>
+      )}
+    </>
+  );
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -95,7 +104,7 @@ export default async function ServicePage({ params }: PageProps) {
         <h1>{service.title}</h1>
         <p>{service.summary}</p>
         <div className="service-hero-actions">
-          <Link className="button button-primary" href={quoteHref}>{service.quoteLabel} <Arrow /></Link>
+          {quoteButtons}
           <a className="button button-secondary" href="#quote-preparation">What to include</a>
         </div>
         <div className="service-tags" aria-label="Core service capabilities">
@@ -112,10 +121,10 @@ export default async function ServicePage({ params }: PageProps) {
           <small>ON THIS PAGE</small>
           <a href="#quick-answer">Quick answer</a>
           <a href="#quote-preparation">Quote preparation</a>
-          {service.sections.map((section, index) => <a href={`#section-${index + 1}`} key={section.heading}>0{index + 1} {section.heading}</a>)}
+          {service.sections.map((section, index) => <a href={`#section-${index + 1}`} key={section.heading}>0{index + 1} {section.navLabel ?? section.heading}</a>)}
           <a href="#faq">Common questions</a>
           {relatedInsights.length > 0 && <a href="#operational-insights">Related insights</a>}
-          <Link className="side-cta" href={quoteHref}>Discuss your operation <Arrow /></Link>
+          <Link className="side-cta" href={alternateQuote ? "#quote-preparation" : quoteHref}>{alternateQuote ? "Choose a quote" : "Discuss your operation"} <Arrow /></Link>
         </aside>
 
         <div className="service-main">
@@ -139,7 +148,7 @@ export default async function ServicePage({ params }: PageProps) {
             <p>Estimates are fine for a first conversation. Flag any details that still need confirmation before you book.</p>
             <ul>{service.planningInputs.map((item) => <li key={item}>{item}</li>)}</ul>
             <p><strong>Example quote request:</strong> “{service.quoteExample}”</p>
-            <Link className="button button-primary" href={quoteHref}>{service.quoteLabel} <Arrow /></Link>
+            <div className="quote-actions">{quoteButtons}</div>
           </section>
 
           {service.sections.map((section, index) => (
@@ -148,6 +157,9 @@ export default async function ServicePage({ params }: PageProps) {
               <h2>{section.heading}</h2>
               {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               {section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
+              {section.quote && (
+                <Link className="section-quote" href={`/contact?service=${section.quote.query}`}>{section.quote.label} <Arrow /></Link>
+              )}
             </section>
           ))}
 
@@ -158,6 +170,7 @@ export default async function ServicePage({ params }: PageProps) {
               <details key={item.question}>
                 <summary>{item.question}</summary>
                 <p>{item.answer}</p>
+                {item.quoteLabel && <Link className="section-quote" href={quoteHref}>{item.quoteLabel} <Arrow /></Link>}
               </details>
             ))}
           </section>
@@ -196,7 +209,9 @@ export default async function ServicePage({ params }: PageProps) {
 
       <section className="page-cta">
         <div><small>READY TO PLAN THE WORKFLOW?</small><h2>Tell us what you receive, store, prepare and deliver.</h2></div>
-        <Link className="button button-primary" href={quoteHref}>Contact Runex <Arrow /></Link>
+        {alternateQuote
+          ? <Link className="button button-primary" href="#quote-preparation">Choose a quote <Arrow /></Link>
+          : <Link className="button button-primary" href={quoteHref}>Contact Runex <Arrow /></Link>}
       </section>
       <SiteFooter />
     </main>

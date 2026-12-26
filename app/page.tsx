@@ -15,24 +15,24 @@ export const metadata: Metadata = {
 const serviceCards = [
   {
     number: "01",
-    title: "Warehousing & 3PL",
-    text: "Flexible storage, inventory control, pick and pack, cross-docking and distribution built around your operation.",
+    title: "Warehousing & fulfillment",
+    text: "Store pallets and cartons, replenish pick locations and ship online orders or wholesale cases from the same inventory.",
     label: "Storage to delivery",
-    linkLabel: "Warehousing and fulfillment",
+    linkLabel: "Storage and pick-and-pack services",
     href: "/solutions/warehousing-fulfillment-canada",
   },
   {
     number: "02",
-    title: "FBA & E-commerce",
-    text: "FBA preparation, labeling, inspection, returns and fulfillment that keep marketplace orders moving.",
+    title: "Amazon FBA prep",
+    text: "Check incoming units, apply FNSKU labels and prepare cartons for the destinations in your Amazon shipment plan.",
     label: "Marketplace ready",
     linkLabel: "Amazon FBA prep in Canada",
     href: "/solutions/fba-ecommerce-prep-canada",
   },
   {
     number: "03",
-    title: "Transportation",
-    text: "Reliable pickup, transfer and final-mile coordination with one team keeping every handoff visible.",
+    title: "Cross-docking & transport",
+    text: "Unload containers, sort freight by destination and coordinate outbound pickup and final-mile delivery.",
     label: "Canada-wide reach",
     linkLabel: "Cross-docking and delivery",
     href: "/solutions/transportation-cross-docking-canada",
@@ -44,19 +44,22 @@ const solutionCards = [
     type: "IMPORTERS & DISTRIBUTORS",
     title: "Keep inbound freight moving",
     text: "For goods arriving from China or other origins, plan receiving in Canada, pallet handling, short- or long-term storage and onward distribution.",
-    href: "/solutions/transportation-cross-docking-canada",
+    links: [{ label: "Plan unloading and distribution", href: "/solutions/transportation-cross-docking-canada" }],
   },
   {
     type: "E-COMMERCE BRANDS",
-    title: "Prepare every order correctly",
-    text: "Handle labeling, FBA prep, pick and pack, returns and replenishment with a workflow designed for marketplace requirements.",
-    href: "/solutions/fba-ecommerce-prep-canada",
+    title: "Where are you shipping next?",
+    text: "For orders going to customers, choose pick and pack. For stock going to Amazon, choose FBA prep.",
+    links: [
+      { label: "Fulfill customer orders", href: "/solutions/warehousing-fulfillment-canada" },
+      { label: "Prepare stock for Amazon FBA", href: "/solutions/fba-ecommerce-prep-canada" },
+    ],
   },
   {
     type: "GROWING OPERATIONS",
-    title: "Add capacity without adding complexity",
-    text: "Use flexible warehouse space and coordinated transportation while keeping one point of contact across the operation.",
-    href: "/solutions/warehousing-fulfillment-canada",
+    title: "Plan for peak inventory",
+    text: "Need flexible warehouse space? Compare your usual pallet count with peak inventory so we can plan storage capacity and replenishment.",
+    links: [{ label: "Explore warehouse storage", href: "/solutions/warehousing-fulfillment-canada" }],
   },
 ];
 
@@ -99,9 +102,9 @@ export default function Home() {
         <div className="section-heading">
           <div>
             <p className="eyebrow dark"><span /> What we do</p>
-            <h2 id="services-title">A complete logistics operation under one roof.</h2>
+            <h2 id="services-title">3PL services in Canada</h2>
           </div>
-          <p>Scale capacity up or down without losing control. Runex connects warehousing, order preparation and transportation into one practical workflow.</p>
+          <p>Runex coordinates receiving, inventory control, order preparation and distribution. Choose a service to see what it covers and what to send for a quote.</p>
         </div>
         <div className="service-grid">
           {serviceCards.map((service) => (
@@ -118,16 +121,20 @@ export default function Home() {
       <section className="solutions section-shell" id="solutions" aria-labelledby="solutions-title">
         <div className="solutions-intro">
           <p className="eyebrow"><span /> Built around your operation</p>
-          <h2 id="solutions-title">Practical logistics for the way your business actually runs.</h2>
-          <p>Clear ownership, fewer handoffs and a plan that adjusts as volume changes.</p>
+          <h2 id="solutions-title">What happens after your freight arrives?</h2>
+          <p>Use the next destination and the time your goods will spend in the warehouse to plan the work.</p>
         </div>
         <div className="solution-list">
           {solutionCards.map((solution, index) => (
             <article key={solution.type}>
               <span>0{index + 1}</span>
               <div><small>{solution.type}</small><h3>{solution.title}</h3></div>
-              <p>{solution.text}</p>
-              <Link href={solution.href} aria-label={`Explore ${solution.type.toLowerCase()} logistics`}><Arrow /></Link>
+              <div className="solution-options">
+                <p>{solution.text}</p>
+                {solution.links.map(({ href, label }) => (
+                  <Link key={href} href={href}>{label} <Arrow /></Link>
+                ))}
+              </div>
             </article>
           ))}
         </div>

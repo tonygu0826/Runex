@@ -115,7 +115,11 @@ export default async function ArticlePage({ params }: PageProps) {
               <section className="article-inquiry" aria-label="Plan this work with Runex">
                 <h2>{inquiryPath.title}</h2>
                 <p>{inquiryPath.text}</p>
-                <p><Link href={`/solutions/${inquiryPath.serviceSlug}`}>Review {relatedService?.shortTitle ?? "the service scope"}</Link> or <Link href={`/contact?service=${inquiryPath.query}`}>send your requirements</Link>.</p>
+                <p>
+                  <Link href={`/solutions/${inquiryPath.serviceSlug}`}>Review {relatedService?.shortTitle ?? "the service scope"}</Link>
+                  {inquiryPath.quoteLabel ? ". " : " or "}
+                  <Link href={`/contact?service=${inquiryPath.query}`}>{inquiryPath.quoteLabel ?? "send your requirements"}</Link>.
+                </p>
               </section>
             )}
             {article.sections.map((section, index) => (
@@ -157,7 +161,9 @@ export default async function ArticlePage({ params }: PageProps) {
                 <h2>Request a logistics quote</h2>
                 <p>Share your quantities, destinations and timing in the form or <a href="mailto:info@runexlogi.com?subject=Runex%20Logistics%20Inquiry"><u>email our team</u></a>.</p>
               </div>
-              <Link className="button button-primary" href={quoteQuery ? `/contact?service=${quoteQuery}` : "/contact"}>Get a Quote <Arrow /></Link>
+              <Link className="button button-primary" href={quoteQuery ? `/contact?service=${quoteQuery}` : "/contact"}>
+                {inquiryPath?.quoteLabel ?? "Get a Quote"} <Arrow />
+              </Link>
             </section>
           </div>
         </div>
