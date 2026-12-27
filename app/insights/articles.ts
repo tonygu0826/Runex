@@ -22,6 +22,90 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "cross-dock-route-cost",
+    "slug": "regional-cross-dock-worth-quoting-instead-direct-store-delivery",
+    "category": "Distribution",
+    "title": "When a Regional Cross-Dock Is Worth Quoting Instead of Direct Store Delivery",
+    "description": "Quote a regional cross-dock when combined inbound, handling and local route costs beat direct delivery to the same stores, after checking shared routes and extra unloading work.",
+    "excerpt": "A regional cross-dock is worth quoting when combined inbound transport, handling and local route costs beat direct delivery to the same stores, including extra unloading and reloading work.",
+    "keywords": [
+      "regional cross-dock quote comparison",
+      "direct delivery to several stores",
+      "cross-docking in Canada",
+      "shared route delivery windows",
+      "largest store sensitivity check"
+    ],
+    "publishedAt": "2026-12-29",
+    "modifiedAt": "2026-12-29",
+    "readTime": "5 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "Compare direct delivery to the same stores with the combined cost of inbound transport, cross-dock handling and local routes.",
+      "Include any extra unloading and reloading work and check which stores can share a route within their delivery windows.",
+      "Recalculate both options without the largest store to see whether one destination drives the case for a cross-dock."
+    ],
+    "sources": [],
+    "keyAnswer": "A regional cross-dock is worth quoting when the combined cost of inbound transport, cross-dock handling and local routes is lower than direct delivery to the same stores. Include any extra unloading and reloading work, check which stores can share a route within their delivery windows, and recalculate both options without the largest store to see whether one destination drives the case for cross-docking in Canada.",
+    "sections": [
+      {
+        "heading": "What the cross-dock quote must include to be comparable with direct delivery",
+        "paragraphs": [
+          "A cross-dock quote is only useful if it covers the same scope as the direct delivery option. Start by listing every store, the quantity and timing of each delivery, and the transport and handling steps each option requires. For direct delivery, that means the cost of moving freight from the origin to each store, including any carrier charges, fuel or accessorials that apply. For the cross-dock option, the combined cost must include inbound transport to the cross-dock, the handling work performed there, and the local routes that deliver to the same stores.",
+          "Ask the provider to separate these cost lines so you can see what is being compared. A single bundled rate can hide whether the saving comes from transport, handling or route density. If the cross-dock quote includes work that direct delivery does not, such as receiving, counting, sorting or staging, those tasks belong in the comparison. Likewise, if direct delivery avoids a handling step that the cross-dock requires, the quote should show that difference rather than leaving it implicit."
+        ],
+        "bullets": [
+          "List each store, delivery quantity and required delivery window for both options.",
+          "Separate inbound transport, cross-dock handling and local route costs in the quote.",
+          "Identify any task included in one option but not the other, such as receiving or staging."
+        ]
+      },
+      {
+        "heading": "Checking shared routes and delivery windows across the stores",
+        "paragraphs": [
+          "Cross-docking can change the route structure because freight for several stores may arrive together and then leave on local routes. Check which stores can share a route within their delivery windows before treating the cross-dock option as workable. A shared route may reduce transport cost, but it can also change arrival times or require a store to accept a different delivery sequence. The quote should reflect the routes that are actually feasible, not an idealised route plan.",
+          "For each store, confirm the delivery window and whether the store can accept a shared route without extra waiting or handling. If a store has a narrow window or requires a specific arrival time, it may need a dedicated route or a different schedule. Those constraints affect the local route cost and should be included before comparing the two options. A route that looks cheaper on paper may not be usable if it misses a window or creates additional unloading work at the store."
+        ]
+      },
+      {
+        "heading": "Accounting for extra unloading and reloading work",
+        "paragraphs": [
+          "Cross-docking adds handling steps that direct delivery may not require. Freight may be unloaded at the cross-dock, sorted or staged, and reloaded for local routes. Each of those steps takes time and labour, and the quote should state who performs the work and how it is charged. If the inbound freight arrives on pallets or in cartons that need to be broken down, that work belongs in the comparison. If the local route requires reloading in a different sequence, the cost of that reloading should be visible.",
+          "The same check applies at the store. Direct delivery may involve one unloading event, while a cross-dock route may deliver freight that has been rehandled and requires a different unloading sequence. Ask whether the store can accept the delivery in the condition and sequence the cross-dock route produces. If extra unloading or reloading work is needed at either the cross-dock or the store, include it in the cost for the cross-dock option. Leaving it out makes the comparison incomplete."
+        ]
+      },
+      {
+        "heading": "Recalculating both options without the largest store",
+        "paragraphs": [
+          "One large store can dominate the cost comparison and make a cross-dock look better or worse than it is for the rest of the network. Recalculate both options without the largest store to see whether the case for cross-docking depends on that single destination. Use the same cost lines and the same route assumptions for the remaining stores. If the cross-dock still costs less without the largest store, the case is broader than one destination. If the advantage disappears, the decision may depend on how that store is served.",
+          "This sensitivity check also helps identify where the cross-dock adds value. For example, if the largest store receives direct deliveries on a dedicated route, removing it may leave a group of smaller stores that can share a local route from the cross-dock. In that case, the cross-dock may be worth quoting for the smaller stores even if the largest store stays on direct delivery. The check is a way to test the assumption, not a prediction of savings."
+        ]
+      },
+      {
+        "heading": "What to send and confirm before choosing a provider",
+        "paragraphs": [
+          "Before requesting quotes, send each provider the same store list, delivery quantities, delivery windows and any store-specific receiving constraints. Include the freight profile, such as pallet or carton dimensions and weights, and any handling requirements that affect unloading or reloading. Ask each provider to quote both direct delivery and the cross-dock option using those inputs, with the cost lines separated. Confirm which tasks are included in each quote and whether any work is excluded.",
+          "When comparing responses, check that the quotes use the same assumptions about routes, delivery windows and handling. If a provider assumes a shared route that a store cannot accept, or excludes unloading work that the cross-dock requires, the comparison is not like for like. Ask the provider to confirm the route plan and the handling steps in writing before you choose. The goal is a clear comparison of the same stores and the same work, not a single lowest number."
+        ],
+        "bullets": [
+          "Send the same store list, quantities, windows and receiving constraints to every provider.",
+          "Ask for direct delivery and cross-dock costs to be quoted separately with handling lines visible.",
+          "Confirm the route plan and any excluded work before treating a quote as comparable."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Does a cross-dock quote need to include the cost of unloading at the store?",
+        "answer": "Yes, if the cross-dock route changes how freight is unloaded at the store, that work belongs in the comparison. The quote should state whether store unloading is included or handled separately so both options are measured on the same basis."
+      },
+      {
+        "question": "What if only some stores can share a route within their delivery windows?",
+        "answer": "Quote the cross-dock option using the routes that are actually feasible for those stores. Stores that cannot share a route may need a dedicated route or remain on direct delivery. The comparison should reflect the mixed plan rather than assuming every store can share."
+      }
+    ],
+    "searchIntent": "When is a regional cross-dock worth quoting instead of direct delivery to several stores?"
+  },
+  {
     "briefId": "order-accuracy-denominator",
     "slug": "perfect-order-versus-correct-line-accuracy",
     "category": "Fulfillment",
