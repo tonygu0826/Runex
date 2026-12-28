@@ -22,6 +22,88 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "oversize-crate-receiving-route",
+    "slug": "measurements-send-warehouse-accepts-oversized-crates",
+    "category": "3PL & Warehousing",
+    "title": "Measurements to Send Before a Warehouse Accepts Oversized Crates",
+    "description": "Send packed crate dimensions and weight, then confirm door clearances, turns and any tilting restrictions before the warehouse accepts the booking.",
+    "excerpt": "A short guide to the crate measurements and handling restrictions a Canadian warehouse needs before it agrees to receive oversized crates from China.",
+    "keywords": [
+      "oversized crate receiving measurements",
+      "packed crate dimensions and weight",
+      "warehouse route door clearance check",
+      "tilting and rotating restrictions",
+      "warehousing services in Canada"
+    ],
+    "publishedAt": "2026-12-30",
+    "modifiedAt": "2026-12-30",
+    "readTime": "5 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "Send the packed dimensions and weight of each oversized crate, including runners and projecting hardware, to the Canadian warehouse.",
+      "Ask the warehouse to check the route from the unloading point to the proposed storage space, including door clearances and turns.",
+      "Identify any restrictions on tilting or rotating the crates so the warehouse can assess the handling plan before accepting the booking."
+    ],
+    "sources": [],
+    "keyAnswer": "Send the packed dimensions and weight of each oversized crate, including runners and projecting hardware, so the warehouse can assess the booking. Ask it to check the route from the unloading point to the proposed storage space, including door clearances and turns, and state any restriction on tilting or rotating the crates.",
+    "sections": [
+      {
+        "heading": "What to measure on each packed crate",
+        "paragraphs": [
+          "Before a Canadian warehouse can decide whether it can accept an oversized crate from China, it needs the crate's packed dimensions and weight. Measure the crate as it will arrive, not the product inside. Include the full length, width and height of the outer crate, and add any runners, skids, projecting hardware, straps or corner protectors that extend beyond the main panels. A crate that measures 120 cm wide on its panels may present a wider footprint once runners are attached, and that difference affects whether it fits through a door or onto a storage position.",
+          "Record the weight of each crate as packed, including the crate itself and any internal bracing. If several crates make up one shipment, list each crate separately rather than sending a single total. The warehouse uses per-crate dimensions and weight to judge handling equipment, floor loading and storage space. A single average figure can hide the one crate that is too tall for a doorway or too heavy for the proposed handling method."
+        ],
+        "bullets": [
+          "Length, width and height of the packed crate, including runners and projecting hardware.",
+          "Packed weight of each crate, including the crate and internal supports.",
+          "Any irregular shape or protrusion that changes the crate's effective footprint."
+        ]
+      },
+      {
+        "heading": "Why the route from unloading point to storage space matters",
+        "paragraphs": [
+          "Crate size alone does not confirm that a warehouse can receive it. The route from the unloading point to the proposed storage space may include doorways, turns, ramps, lifts or narrow aisles. A crate that fits a storage bay may still be unable to pass through a receiving door or turn a corner without being tilted or rotated. Ask the warehouse to check the route using the packed dimensions you provide, including door clearances and turns, before it accepts the booking.",
+          "This check is a conversation, not a formality. The warehouse may identify a route that works only if the crate is handled in a particular orientation, or it may find that the proposed storage space cannot be reached without removing a door or using different equipment. Raising these points before the booking is accepted gives you time to adjust the crate, choose a different storage area or reconsider the shipment plan. A hypothetical example: a crate 2.4 m long may pass through a 2.5 m door but fail to turn into a 2.2 m aisle; the warehouse can flag that turn only if it has the packed length and the route details."
+        ]
+      },
+      {
+        "heading": "Stating tilting and rotating restrictions before acceptance",
+        "paragraphs": [
+          "Some crates must stay upright, some may be rotated onto a different face, and some cannot be tilted at all. If the contents or packaging impose a restriction on tilting or rotating the crate, state it clearly before the warehouse assesses the booking. The warehouse needs that instruction to judge whether its handling plan can respect the restriction along the route and during storage. A restriction discovered after the crate arrives may leave the warehouse unable to move it without violating the instruction.",
+          "Describe the restriction in practical terms: whether the crate may be tilted, rotated or laid on its side, and whether any orientation must be maintained during unloading, movement and storage. If there is no restriction, say so explicitly so the warehouse does not assume one. This information belongs with the dimensions and weight, because the handling plan depends on both the crate's size and the way it may be moved."
+        ]
+      },
+      {
+        "heading": "What to confirm with the warehouse before it agrees to receive the crates",
+        "paragraphs": [
+          "Before the warehouse accepts the booking, confirm that it has reviewed the packed dimensions and weight of each crate, checked the route from the unloading point to the proposed storage space including door clearances and turns, and received any tilting or rotating restrictions. Ask the warehouse to state whether it can handle the crates as described or whether it needs a change to the crate, the route or the storage plan. A clear confirmation at this stage helps both parties avoid a mismatch when the crates arrive.",
+          "Keep the confirmed details with the booking record so the receiving team works from the same measurements and restrictions. If the crate dimensions or handling restrictions change after the booking is accepted, send the revised details and ask the warehouse to recheck the route before the shipment arrives. This is part of planning warehousing services in Canada for oversized freight: the warehouse can assess the booking only when it has the packed measurements, the route information and the handling restrictions in hand."
+        ],
+        "bullets": [
+          "Confirm the warehouse has the packed dimensions and weight for each crate.",
+          "Confirm the route check covers door clearances and turns from unloading point to storage space.",
+          "Confirm any tilting or rotating restriction is recorded and understood.",
+          "Ask the warehouse to state whether it accepts the booking as described or needs changes."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Should I send dimensions for the product or the packed crate?",
+        "answer": "Send the packed crate dimensions and weight, including runners and projecting hardware. The warehouse needs the size and weight of the crate as it will arrive, not the product inside."
+      },
+      {
+        "question": "What if the crate can be tilted but not rotated?",
+        "answer": "State that restriction clearly before the warehouse assesses the booking. The warehouse can then check whether its handling plan and route respect the permitted movement."
+      },
+      {
+        "question": "Do I need to send route details myself?",
+        "answer": "You provide the packed crate dimensions and weight; the warehouse checks the route from the unloading point to the proposed storage space, including door clearances and turns, using those measurements."
+      }
+    ],
+    "searchIntent": "What measurements should I send a Canadian warehouse before it agrees to receive oversized crates from China?"
+  },
+  {
     "briefId": "cross-dock-route-cost",
     "slug": "regional-cross-dock-worth-quoting-instead-direct-store-delivery",
     "category": "Distribution",
