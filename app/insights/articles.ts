@@ -109,7 +109,7 @@ export const articles: Article[] = [
     "briefId": "order-accuracy-denominator",
     "slug": "perfect-order-versus-correct-line-accuracy",
     "category": "Fulfillment",
-    "title": "Comparing Perfect-Order and Correct-Line Accuracy Across Two Warehouses",
+    "title": "Order Accuracy vs. Line Accuracy: How to Compare Two Fulfillment Warehouses",
     "description": "Compare warehouse order accuracy using the same sample. See how three incorrect lines can affect one order or three, and what to ask each 3PL.",
     "excerpt": "Three wrong lines can affect one customer or three. Ask both warehouses to score the same sample by order and by line before comparing their accuracy.",
     "keywords": [
@@ -161,7 +161,20 @@ export const articles: Article[] = [
         ]
       }
     ],
-    "faq": [],
+    "faq": [
+      {
+        "question": "How do I compare order accuracy across two fulfillment providers?",
+        "answer": "Give both providers the same sample of orders with customer details removed. Ask what percentage of orders shipped without errors and what percentage of individual order lines were correct. Make sure both providers count split shipments and multiple units of the same SKU the same way."
+      },
+      {
+        "question": "Can two warehouses have the same line accuracy but ship different numbers of incorrect orders?",
+        "answer": "Yes. Suppose each warehouse gets 47 of 50 lines right across 10 orders. If one warehouse makes all three mistakes on a single order, it ships nine correct orders. If the other makes one mistake on each of three orders, it ships only seven correct orders."
+      },
+      {
+        "question": "Should a picking error count if the packer fixes it before shipping?",
+        "answer": "Count it as an error when measuring first-pass picking accuracy. If the right items and quantities shipped, count the order as correct in the shipping report. Ask each 3PL to report corrected picks separately so you can compare how much rework each warehouse needed."
+      }
+    ],
     "searchIntent": "How can I compare order accuracy when one warehouse counts perfect orders and another counts correct lines?"
   },
   {
@@ -7362,9 +7375,9 @@ export const articles: Article[] = [
     "briefId": "warehouse-export-field-mapping",
     "slug": "mapping-inventory-export-fields-another-system-consumes-them",
     "category": "3PL & Warehousing",
-    "title": "Mapping Inventory Export Fields Before Another System Consumes Them",
-    "description": "Define each export field's meaning, unit and empty-value treatment, then confirm the mapping with the receiving team.",
-    "excerpt": "Map field meaning, units and empty values, test a sample export, and get receiving-team confirmation before replacing a report.",
+    "title": "How to Check a 3PL Inventory Report Before Importing It Into Your System",
+    "description": "Check item codes, units per case and blank quantities in a sample warehouse inventory file before replacing your current report.",
+    "excerpt": "Test a sample file from your 3PL. Check that item codes, case quantities and blank fields mean the same thing in both systems.",
     "keywords": [
       "inventory export field mapping",
       "field meaning and unit definition",
@@ -7374,8 +7387,8 @@ export const articles: Article[] = [
       "replacing an existing reporting input"
     ],
     "publishedAt": "2026-09-26",
-    "modifiedAt": "2026-09-26",
-    "readTime": "7 min read",
+    "modifiedAt": "2026-12-28",
+    "readTime": "3 min read",
     "qualityGatePassed": true,
     "operationalBasis": [
       "An export mapping should define each field's meaning, unit and permitted empty-value treatment.",
@@ -7383,81 +7396,64 @@ export const articles: Article[] = [
       "The receiving team should confirm the mapping before the export replaces an existing reporting input."
     ],
     "sources": [],
-    "keyAnswer": "An export mapping should state, for every field, what it means, which unit it uses and how an empty value is permitted to appear. A sample export should then be checked for preserved identifiers and consistent row-level interpretation, and the receiving team should confirm the mapping before the export replaces an existing reporting input.",
+    "keyAnswer": "Ask your 3PL for a sample inventory report and a description of each column. If the file shows 10 cases of 12 units, your system should show 120 units, not 10. Check the SKU, unit of measure and blank quantities, then compare the new report with your current one before switching.",
     "sections": [
       {
-        "heading": "Writing Down What Each Export Field Means and Which Unit It Uses",
+        "heading": "Does quantity mean units, cases or pallets?",
         "paragraphs": [
-          "An inventory export is only as useful as the agreement behind its columns. Before a file is handed to another system, each field should have a written meaning that a reader can apply without asking the person who built the report. A field named quantity is not self-explanatory: it could mean units, cases, pallets or the number of records in a line. The mapping should say which one, and it should say which unit the number is expressed in.",
-          "The same discipline applies to identifiers, dates, statuses and reference numbers. If a field carries an item code, the mapping should state whether it is the warehouse's internal code, a client code or a supplier code, and whether leading characters are part of the value. If a field carries a date, the mapping should state what the date represents and the format supplied. If a field carries a status, the mapping should list the permitted values rather than leaving the receiving team to infer them from a sample.",
-          "A practical way to test the written meaning is to ask whether two people reading the mapping would interpret a row the same way. Where the answer is uncertain, the field needs a sharper definition, not a footnote. This is also the point to record which fields are required for the receiving system to function and which are informational, so that a missing optional field does not stall the whole file."
-        ],
-        "bullets": [
-          "State the meaning of each field in plain language, not just its column heading.",
-          "State the unit for every numeric field, including quantities and weights.",
-          "Identify which code system each identifier belongs to.",
-          "List permitted values for status and category fields.",
-          "Mark which fields the receiving system requires and which are optional."
+          "Start with an item you sell both by the case and by the unit. Ask the warehouse to send a sample row for that item. If the quantity is 10, can someone on your team tell how many individual units are in stock without calling the warehouse?",
+          "Write down what each column means. For a case count, include the number of units per case for that SKU. A case of one product might hold six units while a case of another holds twelve. Check which code identifies the product: your SKU, the supplier’s code or the warehouse’s own item number.",
+          "A date can cause the same problem. Ask whether it refers to the day the warehouse received the goods, the day staff counted them or the time the report was created. Compare reports that cover the same point in time."
         ]
       },
       {
-        "heading": "Deciding How Empty Values Should Appear in the Export",
+        "heading": "How should the file show a missing value?",
         "paragraphs": [
-          "Empty values cause more downstream confusion than almost any other part of an export, because an empty cell can mean several different things. It might mean the value is genuinely unknown, that the field does not apply to this row, that the value is zero, or that the export process failed to populate it. An export mapping should define the permitted empty-value treatment for each field so the receiving team can tell these cases apart.",
-          "The decision is not only about what appears in the cell. It is also about what the receiving system will do when it encounters that value. A field that is allowed to be blank in one context may need an explicit placeholder in another, and a numeric field that is blank may be read as zero by some systems and as an error by others. The mapping should state the agreed treatment and the reason for it, so the choice can be revisited if the receiving system changes.",
-          "It is worth agreeing on a small set of conventions rather than a different rule for every column. For example, the mapping might state that unknown values are left empty, that not-applicable values use a defined marker, and that zero is written as zero rather than left blank. Whatever conventions are chosen, they should be written down and applied consistently across the export."
-        ],
-        "bullets": [
-          "Distinguish unknown, not applicable, zero and failed-to-populate cases.",
-          "State what the receiving system does with each empty-value treatment.",
-          "Keep the number of conventions small and apply them consistently.",
-          "Record the reason for each convention so it can be reviewed later."
+          "Suppose your system shows 15 units on hand. The next warehouse file has a blank quantity. If your system treats that blank as zero, it could stop taking orders for an item still on the shelf. If it keeps the old count, it could continue selling an item that has sold out.",
+          "Agree with the warehouse on how to show zero stock, an unknown quantity and a field that does not apply. Test what your system does in each case. Decide which missing values should put a row on hold for review and which can be left blank."
         ]
       },
       {
-        "heading": "Checking a Sample Export for Preserved Identifiers and Consistent Rows",
+        "heading": "Do the item codes and quantities survive a test import?",
         "paragraphs": [
-          "A sample export should be checked for preserved identifiers and consistent row-level interpretation. Preserved identifiers means that reference numbers, item codes and lot or batch identifiers arrive in the receiving file exactly as they were held in the source, including leading zeros, separators and any prefix that forms part of the value. A sample that has been opened in a spreadsheet and saved again can quietly change these values, so the check should compare the exported value with the source value rather than trusting the visual appearance of the cell.",
-          "Consistent row-level interpretation means that each row can be read on its own terms. If a row represents an item at a location, the mapping should make clear which fields identify the item and which identify the location. If a row represents a movement, the mapping should make clear which fields identify the source and destination. A sample that mixes these meanings, or that relies on the order of rows to convey information, will be difficult for another system to consume reliably.",
-          "The sample check is also the moment to look for values that fall outside the agreed conventions. A status value that was not listed, a unit that does not match the mapping, or an empty cell in a field marked as required are all signs that the mapping and the export do not yet agree. These findings should be resolved before the file is used for anything beyond testing."
+          "Import a small sample into a test system. Compare the original warehouse file with the records your team sees after the import. Check these cases before you accept the file:"
         ],
         "bullets": [
-          "Compare exported identifiers with source values, including leading zeros and separators.",
-          "Confirm that each row can be interpreted without relying on row order.",
-          "Check that status, unit and required-field conventions hold across the sample.",
-          "Resolve any value that falls outside the agreed mapping before wider use."
+          "An item code such as 00124 still has both leading zeros. Hyphens and other characters are intact.",
+          "Two rows for the same SKU in different locations show the right count in each location.",
+          "A case quantity converts to individual units exactly once. If ten cases of twelve show up as 1,440 units, check whether both systems multiplied the count by twelve.",
+          "Stock on hold stays separate from stock available to sell, even if the warehouse changes the order of the rows."
         ]
       },
       {
-        "heading": "Confirming the Mapping With the Team That Will Consume the Report",
+        "heading": "Who should check the new report?",
         "paragraphs": [
-          "The receiving team should confirm the mapping before the export replaces an existing reporting input. Confirmation is not a formality; it is the step where the people who will use the file check that the field meanings, units and empty-value treatments match what their system and their process expect. A mapping that looks complete on paper can still fail if the receiving team reads a field differently or if their system cannot accept a value the export produces.",
-          "Confirmation works best when the receiving team is given the written mapping and the sample export together, so they can trace a field from its definition to its value in a row. Questions that arise at this stage are useful: they show where the mapping is ambiguous or where an assumption has been carried over from the previous report. The answers should be folded back into the mapping so that the agreed version is the one that gets used.",
-          "It is also worth confirming who on the receiving side can approve a change to the mapping later. Field meanings and units can drift when source systems are updated, and a named owner on each side keeps that drift visible rather than letting it appear as a data discrepancy."
-        ],
-        "bullets": [
-          "Provide the written mapping and the sample export together for review.",
-          "Ask the receiving team to confirm field meanings, units and empty-value treatments.",
-          "Fold their answers back into the mapping so one agreed version exists.",
-          "Name an owner on each side who can approve later mapping changes."
+          "Give the sample and the column definitions to someone who uses the report to place orders or promise stock to customers. Ask them to find one SKU, explain how many units they can sell and show which stock they left out.",
+          "If their answer differs from the warehouse count, trace the difference back to the original row. Correct the file or the import rules, then repeat the test. Keep the agreed column definitions with the sample and name a contact on each team who can approve future changes."
         ]
       },
       {
-        "heading": "Replacing an Existing Reporting Input Only After That Confirmation",
+        "heading": "When is it safe to switch reports?",
         "paragraphs": [
-          "Replacing an existing reporting input is a change to someone else's workflow, even when the new export is technically better. The safe sequence is to confirm the mapping first, then run the new export alongside the existing input for a period, and only then retire the old one. Running in parallel lets the receiving team compare the two sources and raise differences while the old input is still available as a reference.",
-          "During the parallel period, differences should be investigated rather than averaged away. A difference might come from a field meaning that was never written down, a unit that changed, or an empty-value convention that the receiving system handles differently. Each difference is evidence about the mapping, and the mapping should be updated if the evidence shows it was incomplete.",
-          "The old input should be retired only when the receiving team confirms that the new export meets their needs and that no unresolved differences remain. Keeping a note of what changed, when, and who confirmed it gives the next review a starting point and avoids re-litigating decisions that were already made."
-        ],
-        "bullets": [
-          "Run the new export alongside the existing input before retiring the old one.",
-          "Investigate differences as evidence about the mapping rather than ignoring them.",
-          "Retire the old input only after the receiving team confirms the replacement.",
-          "Record what changed, when and who confirmed it."
+          "Run the old and new reports side by side for an agreed period. Compare each SKU and location, not just the total. Five extra units in one location and five missing in another can cancel each other out in the total while leaving both locations wrong.",
+          "Before retiring the old report, resolve each difference and ask the team using the new file to sign off. Record the switch date and the version they approved so the next person reviewing a change can repeat the same checks."
         ]
       }
     ],
-    "faq": [],
+    "faq": [
+      {
+        "question": "What should I ask a 3PL for before connecting its inventory report to my system?",
+        "answer": "Ask for a sample file and a list explaining each column. Check whether the warehouse uses your SKU or its own item code, whether quantities are in units or cases, and which fields can be blank. Test an item code with leading zeros to make sure it arrives unchanged."
+      },
+      {
+        "question": "Does a blank quantity mean the warehouse is out of stock?",
+        "answer": "Not necessarily. A blank can mean the quantity is unknown or missing from the file. Agree on how the warehouse will report zero stock and test how your system handles both a blank and a zero."
+      },
+      {
+        "question": "When can I switch off my old inventory report?",
+        "answer": "Run both reports side by side until the team using the new file can explain every difference. Check units, item codes and missing values, then get the team's approval before retiring the old report."
+      }
+    ],
     "searchIntent": "How should inventory export fields be mapped before a report is consumed by a different system?"
   },
   {

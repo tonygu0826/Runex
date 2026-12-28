@@ -8,10 +8,10 @@ import { trackOpenAIAdsLeadCreated } from "../openai-ads";
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
 const quoteHints: Record<string, string> = {
-  [serviceQueryValues.warehousing]: "Include inbound pallets per month, peak storage, SKU count and how long stock stays.",
+  [serviceQueryValues.warehousing]: "How many pallets arrive each month? Include your peak pallet count, number of SKUs and typical storage time.",
   [serviceQueryValues.fulfillment]: "Include orders per month, items per order, packaging, returns and destination postal codes.",
   [serviceQueryValues.fba]: "List units by SKU, FNSKU labels, poly bags, carton counts and the destinations in your shipment plan.",
-  [serviceQueryValues.crossdock]: "Include load type, pallet or carton counts by destination, staging time and pickup windows.",
+  [serviceQueryValues.crossdock]: "Where do you need to transfer the freight? List pallets or loose cartons per destination, arrival and pickup times, and any sorting or palletizing needed.",
   [serviceQueryValues.transportation]: "Include pickup and delivery postal codes, dimensions, weight, dock access and appointment windows.",
 };
 

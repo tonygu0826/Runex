@@ -16,9 +16,9 @@ const serviceCards = [
   {
     number: "01",
     title: "Warehousing & fulfillment",
-    text: "Store pallets and cartons, replenish pick locations and ship online orders or wholesale cases from the same inventory.",
+    text: "Store pallets and cartons in Canada. Ship online orders and wholesale cases from the same stock, and restock returned items after inspection.",
     label: "Storage to delivery",
-    linkLabel: "Storage and pick-and-pack services",
+    linkLabel: "Pallet storage and order fulfillment",
     href: "/solutions/warehousing-fulfillment-canada",
   },
   {
@@ -32,8 +32,8 @@ const serviceCards = [
   {
     number: "03",
     title: "Cross-docking & transport",
-    text: "Unload containers, sort freight by destination and coordinate outbound pickup and final-mile delivery.",
-    label: "Canada-wide reach",
+    text: "Unload containers, sort cartons by destination and move freight from one truck to another without putting it into storage.",
+    label: "Transfers and delivery",
     linkLabel: "Cross-docking and delivery",
     href: "/solutions/transportation-cross-docking-canada",
   },
@@ -43,8 +43,11 @@ const solutionCards = [
   {
     type: "IMPORTERS & DISTRIBUTORS",
     title: "Keep inbound freight moving",
-    text: "For goods arriving from China or other origins, plan receiving in Canada, pallet handling, short- or long-term storage and onward distribution.",
-    links: [{ label: "Plan unloading and distribution", href: "/solutions/transportation-cross-docking-canada" }],
+    text: "Importing goods from China or elsewhere? Send pre-sold pallets straight to customers. Keep the rest in short- or long-term storage for future orders.",
+    links: [
+      { label: "Plan unloading and distribution", href: "/solutions/transportation-cross-docking-canada" },
+      { label: "Store inventory in Canada", href: "/solutions/warehousing-fulfillment-canada" },
+    ],
   },
   {
     type: "E-COMMERCE BRANDS",

@@ -41,6 +41,27 @@ For example, a fulfillment guide can compare first-pick and per-unit prices
 using the same orders. Its link leads to the fulfillment section of the
 business and its quote form selects pick and pack.
 
+### Use the buyer's language
+
+Keep the original search query in analytics. In headings and answers, use
+the words buyers use for the job. A search for a city is not evidence of a
+local facility. Distinguish the delivery address from a required transfer
+or storage location and confirm availability before dispatch.
+
+| English for customers | Plain Chinese for reports | What to check |
+| --- | --- | --- |
+| Cross-docking | 货物中转，按目的地分货后直接装车发走 | The next shipment is planned; little or no storage. |
+| Truck-to-truck transfer | 换车转运 | Freight changes trucks. |
+| Container unloading | 拆柜卸货 | Unloading alone does not imply an onward transfer. |
+| Palletizing | 打托（把货码到托盘上） | Confirm whether pallets and wrapping are needed. |
+| Pallet storage | 按托盘存货 | Ask how many pallets and for how long. |
+| Order fulfillment / pick and pack | 订单代发 / 拣货打包 | Use 电商一件代发 for individual online orders, not wholesale cases. |
+| Amazon FBA prep | 亚马逊 FBA 入仓前的验货、贴标和包装 | List only the steps the seller needs. |
+
+For a quote or supplier comparison, write two or three questions that can
+be answered from the article and its approved evidence. A missing buyer FAQ
+is flagged for editorial review, not an additional generation request.
+
 The shortlist uses the service and buyer intent together, prioritizing curated
 buyer questions and independently reviewed additions. If a combination runs
 out, it tries the same intent, then other commercial questions, then the
