@@ -22,6 +22,93 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "fba-direct-stock-split",
+    "slug": "much-stock-hold-direct-orders-fba-transfer",
+    "category": "FBA & E-commerce",
+    "title": "How Much Stock to Hold for Direct Orders Before an FBA Transfer",
+    "description": "Set aside stock for confirmed direct orders and expected demand until the next usable receipt, then compare the remainder with your planned FBA replenishment quantity.",
+    "excerpt": "A practical way to size the direct-order reserve at your Canadian 3PL before releasing units for Amazon FBA prep in Canada.",
+    "keywords": [
+      "direct order stock reserve",
+      "FBA replenishment quantity comparison",
+      "stock split before FBA transfer",
+      "Canadian 3PL direct orders",
+      "FBA prep Canada"
+    ],
+    "publishedAt": "2026-12-31",
+    "modifiedAt": "2026-12-31",
+    "readTime": "3 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "Set aside stock for confirmed direct orders and estimate additional demand until the next usable receipt at the Canadian 3PL.",
+      "Compare the remaining units with the planned FBA replenishment quantity and flag any shortfall before releasing the transfer.",
+      "Test a later receipt date to see whether the proposed split would leave direct orders uncovered."
+    ],
+    "sources": [],
+    "keyAnswer": "Leave enough stock at your Canadian 3PL to cover confirmed direct orders plus estimated additional demand until the next usable receipt. Then compare the remaining units with your planned FBA replenishment quantity and flag any shortfall before releasing the transfer for Amazon FBA prep in Canada.",
+    "sections": [
+      {
+        "heading": "Starting From Confirmed Direct Orders",
+        "paragraphs": [
+          "Begin with the direct orders you have already confirmed and that will be fulfilled from stock held at your Canadian 3PL. These are commitments, not forecasts, so their quantities should be set aside first. The reserve is the number of units that must stay at the 3PL to honour those orders before any stock is released for Amazon FBA prep in Canada.",
+          "List each confirmed order with its SKU and quantity, and total them by SKU. This confirmed total is the floor for your direct-order stock reserve. If the same SKU appears on both direct orders and the planned FBA transfer, the confirmed direct quantity is the first claim on available units."
+        ],
+        "bullets": [
+          "Identify every confirmed direct order that will ship from the 3PL.",
+          "Total confirmed quantities by SKU to establish the minimum reserve.",
+          "Keep the confirmed list separate from estimated future demand."
+        ]
+      },
+      {
+        "heading": "Estimating Demand Until the Next Usable Receipt",
+        "paragraphs": [
+          "Confirmed orders are only part of the reserve. Between now and the next usable receipt at the 3PL, additional direct orders may arrive. Estimate that additional demand for each SKU and add it to the confirmed total. The result is the full direct-order reserve you need to protect before releasing units.",
+          "The estimate should be based on your own order history or a documented planning assumption, and it should cover the period until the next receipt is actually usable at the 3PL. A receipt that is scheduled but not yet available does not reduce the reserve. State the receipt date and the demand estimate together so the split can be reviewed if either changes."
+        ],
+        "bullets": [
+          "Add estimated additional direct demand to the confirmed total.",
+          "Use a documented basis for the estimate rather than an informal guess.",
+          "Tie the estimate to the date the next receipt becomes usable at the 3PL."
+        ]
+      },
+      {
+        "heading": "Comparing the Remainder With the Planned FBA Replenishment Quantity",
+        "paragraphs": [
+          "Subtract the direct-order reserve from the units available at the 3PL. The remainder is what can be considered for the FBA transfer. Compare that remainder with your planned FBA replenishment quantity. If the remainder is smaller than the planned quantity, flag the shortfall before releasing any units for Amazon FBA prep in Canada.",
+          "A shortfall is a decision point, not an automatic cancellation. You can reduce the FBA transfer, delay it, or confirm additional supply. What matters is that the shortfall is visible before the transfer is released, so the direct-order reserve is not quietly consumed by the FBA shipment."
+        ],
+        "bullets": [
+          "Calculate available units minus the direct-order reserve.",
+          "Compare the remainder with the planned FBA replenishment quantity.",
+          "Flag any shortfall and decide how to close it before release."
+        ]
+      },
+      {
+        "heading": "Testing a Later Receipt Date Before Releasing the Transfer",
+        "paragraphs": [
+          "Before releasing the transfer, test a later receipt date. If the next usable receipt arrives later than planned, the direct-order reserve must cover a longer period. Recalculate the estimated additional demand for that longer window and check whether the proposed split would leave direct orders uncovered.",
+          "This test is a sensitivity check, not a prediction. It shows whether the split depends on the receipt arriving on time. If a modest delay would exhaust the reserve, the FBA transfer may need to be reduced or held until the receipt is confirmed. Record the later-date test alongside the split so the decision is traceable."
+        ],
+        "bullets": [
+          "Recalculate estimated demand for a later usable receipt date.",
+          "Check whether the proposed split still covers direct orders.",
+          "Adjust or hold the FBA transfer if the reserve would be exhausted."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Should the direct-order reserve include orders that are not yet confirmed?",
+        "answer": "Confirmed orders form the minimum reserve. Estimated additional demand is added on top, using a documented basis, so the reserve covers the period until the next usable receipt without treating forecasts as commitments."
+      },
+      {
+        "question": "What if the planned FBA replenishment quantity is larger than the remainder?",
+        "answer": "Flag the shortfall before releasing the transfer. You can reduce the FBA quantity, delay the transfer, or confirm additional supply, but the direct-order reserve should be protected first."
+      }
+    ],
+    "searchIntent": "How much stock should I leave at my Canadian 3PL for direct orders before sending units to FBA?"
+  },
+  {
     "briefId": "oversize-crate-receiving-route",
     "slug": "measurements-send-warehouse-accepts-oversized-crates",
     "category": "3PL & Warehousing",
