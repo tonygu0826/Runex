@@ -22,6 +22,84 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "warehouse-location-parcel-spend",
+    "slug": "higher-storage-fees-parcel-delivery-cost",
+    "category": "3PL & Warehousing",
+    "title": "Higher Storage Fees, Lower Parcel Cost: Comparing Canadian Warehouse Locations",
+    "description": "Compare Canadian warehouse locations by pricing the same parcels to sample postal codes, weighting quotes by order volume and adding inbound freight cost.",
+    "excerpt": "A higher storage fee can still be the cheaper location if parcel delivery savings outweigh it. Price the same parcels, weight by order volume, and add inbound cost.",
+    "keywords": [
+      "higher storage fees parcel delivery cost",
+      "Canadian warehouse location comparison",
+      "parcel quote by destination postal code",
+      "weighted parcel delivery savings",
+      "cost of getting stock to warehouse"
+    ],
+    "publishedAt": "2027-01-01",
+    "modifiedAt": "2027-01-01",
+    "readTime": "4 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "Ask each warehouse to price the same parcel sizes and service levels from its location to a sample of destination postal codes.",
+      "Weight each parcel quote by the number of orders going to that destination and compare the delivery savings with the extra storage fees.",
+      "Add any difference in the cost of getting stock to each warehouse before choosing a location."
+    ],
+    "sources": [],
+    "keyAnswer": "It can, but only if the delivery savings on your actual order mix outweigh the extra storage fees. Ask each warehouse to price the same parcel sizes and service levels to a sample of destination postal codes, weight those quotes by how many orders go to each destination, and add any difference in the cost of getting stock to each location before choosing.",
+    "sections": [
+      {
+        "heading": "Why a higher storage fee can still produce a lower total cost",
+        "paragraphs": [
+          "A warehouse quote has several cost lines, and storage is only one of them. Parcel delivery charges often vary by the distance from the warehouse to the customer's postal code, so a location closer to where most orders go can reduce delivery spend even when its storage rate is higher. The question is whether those delivery savings, across your actual order mix, are larger than the extra storage fees.",
+          "This comparison is about total cost for the same set of orders, not about which warehouse has the lowest storage rate. Before requesting quotes for warehousing services in Canada, gather your order history by destination postal code, typical parcel sizes and service levels, and the cost of getting stock to each candidate location. That information lets you compare locations on a like-for-like basis."
+        ]
+      },
+      {
+        "heading": "Pricing the same parcel sizes and service levels to sample destination postal codes",
+        "paragraphs": [
+          "Ask each warehouse to price the same parcel sizes and service levels from its location to a sample of destination postal codes. The sample should reflect where your orders actually go, not just the largest cities. Include a mix of nearby and distant postal codes so the comparison shows how delivery cost changes with distance from each warehouse.",
+          "Specify the parcel dimensions, weight, packaging and service level for each sample so every warehouse quotes the same thing. If one quote assumes a different box size or a slower service, the delivery savings will not be comparable. Ask each warehouse to show the quote by destination postal code so you can see where the differences come from."
+        ]
+      },
+      {
+        "heading": "Weighting parcel quotes by order volume to estimate delivery savings",
+        "paragraphs": [
+          "A parcel quote for one postal code is not the same as your delivery cost. Weight each parcel quote by the number of orders going to that destination to estimate the delivery spend for your order mix. For example, if 60 percent of orders go to one region and 40 percent to another, the quote for the larger region carries more weight in the comparison.",
+          "This weighted parcel delivery savings figure shows how much each warehouse would save or cost across your actual orders. It also helps you see whether a location's advantage depends on a few high-volume destinations. If the savings disappear when you remove the largest destination, the case for that location is weaker."
+        ]
+      },
+      {
+        "heading": "Comparing delivery savings with the extra storage fees",
+        "paragraphs": [
+          "Once you have the weighted delivery cost for each location, compare it with the storage fees. The higher storage fee is justified only if the delivery savings on your order mix are larger. Use the same storage period and inventory profile for each quote so the comparison is fair.",
+          "A simple hypothetical example: Warehouse A charges a higher monthly storage fee but has lower weighted parcel delivery cost because it is closer to most destinations. Warehouse B has lower storage fees but higher delivery cost. If the delivery savings at A exceed the extra storage fees, A has the lower total cost for that order mix. If the order mix shifts toward destinations closer to B, the result can reverse."
+        ]
+      },
+      {
+        "heading": "Adding the cost of getting stock to each warehouse before deciding",
+        "paragraphs": [
+          "Storage and parcel delivery are not the only costs that change with location. Add any difference in the cost of getting stock to each warehouse before choosing a location. Inbound freight, receiving and any transfer costs can offset delivery savings, especially if one location is much farther from your supplier or port.",
+          "Ask each warehouse what inbound cost it would expect for your typical shipments and whether those costs are included in the quote. Compare the total of storage, weighted parcel delivery and inbound cost for each location. The location with the lowest total is the one to discuss further, but confirm that the assumptions behind each quote match your actual order and inbound patterns."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "What should I send to each warehouse to get comparable parcel quotes?",
+        "answer": "Send a sample of destination postal codes with the number of orders going to each, plus the parcel dimensions, weight, packaging and service level for those orders. Ask each warehouse to quote the same sample so the delivery costs can be weighted by your order volume."
+      },
+      {
+        "question": "How do I know if higher storage fees are worth the delivery savings?",
+        "answer": "Weight each warehouse's parcel quotes by your order volume to estimate delivery spend for your order mix, then compare the difference with the extra storage fees. The higher storage fee is worth it only if the delivery savings are larger, and you should also add any difference in inbound freight cost."
+      },
+      {
+        "question": "What inbound costs should I include when comparing warehouse locations?",
+        "answer": "Include the cost of getting stock to each warehouse, such as inbound freight and receiving, because those costs can offset parcel delivery savings. Ask each warehouse what it would expect for your typical shipments and whether those costs are included in the quote."
+      }
+    ],
+    "searchIntent": "Could a Canadian warehouse with higher storage fees lower my total parcel delivery cost?"
+  },
+  {
     "briefId": "fba-direct-stock-split",
     "slug": "much-stock-hold-direct-orders-fba-transfer",
     "category": "FBA & E-commerce",
