@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Arrow, SiteFooter, SiteHeader } from "../components/site-chrome";
 import { getPublishedArticles } from "./publications";
 
@@ -61,7 +62,7 @@ export default async function InsightsPage({ searchParams }: InsightsPageProps) 
       <section className="insights-hero">
         <p className="eyebrow"><span /> Runex knowledge centre</p>
         <h1>Practical logistics insights.</h1>
-        <p>Clear answers about warehousing, fulfillment, FBA preparation and freight movement in Canada.</p>
+        <p>Choosing a warehouse in Canada? Learn how to compare <Link className="underline underline-offset-4" href="/solutions/warehousing-fulfillment-canada">storage and fulfillment quotes</Link>, prepare inventory for Amazon FBA and plan freight deliveries.</p>
       </section>
 
       <section className="insights-index" aria-labelledby="latest-insights">

@@ -6,13 +6,13 @@ export const revalidate = 0;
 
 const coreTopics = [
   "Canadian 3PL warehousing",
-  "warehouse fulfillment Canada",
-  "FBA prep Canada",
+  "pallet storage and order fulfillment in Canada",
+  "Amazon FBA prep in Canada",
   "e-commerce fulfillment",
   "inventory control",
-  "cross-docking Canada",
-  "transportation coordination",
-  "value-added warehouse services",
+  "cross-docking in Canada",
+  "container unloading and palletizing",
+  "freight pickup and delivery",
 ];
 
 export function GET() {

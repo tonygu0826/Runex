@@ -4,6 +4,35 @@ import { articleInquiryPath } from "../app/insights/inquiry-paths.ts";
 import { publicationReleaseAt } from "../app/insights/publication-time.mjs";
 import { buyerBriefs } from "../scripts/seo-buyer-briefs.mjs";
 
+test("warehouse comparison guides keep FAQ sources, service links and quote choices aligned", async t => {
+  t.mock.timers.enable({ apis: ["Date"], now: Date.parse(publicationReleaseAt("2026-12-28")) });
+  const { default: worker } = await import("../dist/server/index.js");
+  const origin = "https://runexlogi.com";
+  const read = async path => {
+    const response = await worker.fetch(new Request(origin + path), {}, { waitUntil() {}, passThroughOnException() {} });
+    assert.equal(response.status, 200, path);
+    return response.text();
+  };
+  const storage = "/solutions/warehousing-fulfillment-canada";
+  const service = await read(storage);
+  const { questions } = JSON.parse(await read("/faq.json"));
+  for (const [slug, query] of [
+    ["perfect-order-versus-correct-line-accuracy", "fulfillment"],
+    ["mapping-inventory-export-fields-another-system-consumes-them", "warehousing"],
+  ]) {
+    const path = "/insights/" + slug;
+    assert.ok(service.includes('href="' + path + '"'), path);
+    const article = (await read(path)).match(/<article>([\s\S]*?)<\/article>/)?.[1] ?? "";
+    assert.ok(article.includes('href="' + storage + '"'));
+    const targets = [...article.matchAll(/href="\/contact\?service=([^"]+)"/g)].map(m => m[1]);
+    assert.deepEqual(targets, [query, query]);
+    const answers = questions.filter(item => item.source === origin + path + "#faq");
+    assert.ok(answers.length >= 2 && answers.length <= 3);
+    const faq = article.match(/<section[^>]*id="faq"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+    assert.equal((faq.match(/<details>/g) ?? []).length, answers.length);
+  }
+});
+
 test("buyer guidance links the planned question to a matching service and quote", () => {
   for (const [id, service, query, details] of [
     ["fba-seller-label-separation", "fba-ecommerce-prep-canada", "fba", /units per SKU/],

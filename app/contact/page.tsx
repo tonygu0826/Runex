@@ -40,15 +40,15 @@ export default function ContactPage() {
         </div>
         <aside className="project-brief">
           <small>WHAT TO INCLUDE</small>
-          <h2>A useful project brief</h2>
+          <h2>Details for your quote</h2>
           <ul>{briefItems.map((item) => <li key={item}>{item}</li>)}</ul>
         </aside>
       </section>
 
       <section className="response-band">
-        <div><b>01</b><span><strong>You share the requirement</strong>Describe the freight, volume, workflow and timing.</span></div>
-        <div><b>02</b><span><strong>We clarify the operation</strong>Identify handling details, exceptions and delivery needs.</span></div>
-        <div><b>03</b><span><strong>We map the next step</strong>Build a practical service plan around the requirement.</span></div>
+        <div><b>01</b><span><strong>Describe the shipment</strong>Tell us what is arriving, how much and when.</span></div>
+        <div><b>02</b><span><strong>List the work you need</strong>Specify what to unload, store, pack or transfer.</span></div>
+        <div><b>03</b><span><strong>Confirm before shipping</strong>Check the address, appointment and charges with Runex.</span></div>
       </section>
 
       <SiteFooter />

@@ -11,7 +11,7 @@ import {
 } from "./seo-generation-policy.mjs";
 import { extractExistingArticleSignals, findTopicCollision, jaccard, normalizeWords, slugifyTitle } from "./seo-quality.mjs";
 import { checkSearchFocus, searchTarget, searchInstructions } from "./seo-search-focus.mjs";
-import { buyerShortlist } from "./seo-buyer-mix.mjs";
+import { briefIntent, buyerShortlist } from "./seo-buyer-mix.mjs";
 import { editorialBriefs } from "./seo-editorial-briefs.mjs";
 import { REPLENISH_AT } from "./seo-editorial-health.mjs";
 import { hasArticlePublishedOn } from "./check-seo-publication.mjs";
@@ -20,6 +20,16 @@ import {
   assertDraftFollowsPlan, assertSupportedWording, buildTopicPlanningPrompt,
   GENERATION_BUDGET_MS, rotateBriefs, unusedEditorialBriefs, validateTopicPlan,
 } from "./seo-topic-planner.mjs";
+
+// A provider comparison can sit in the operations slot, and an FBA brief
+// can be about fees. Use the question as well as the scheduled category.
+function wantsBuyerFaq(brief) {
+  const topic = `${brief.area} ${brief.readerQuestion}`;
+  return briefIntent(brief) === "quote"
+    || /\b(quotes?|quoting|fees?|charges?|pricing|surcharges?|billing|billed)\b/i.test(topic)
+    || (/\b(compare|comparing|choose|choosing|selecting)\b/i.test(topic)
+      && /\b(warehouses?|providers?|carriers?|3pls?)\b/i.test(topic));
+}
 
 export async function generateSeoArticle({
   env = process.env,
@@ -104,7 +114,10 @@ export async function generateSeoArticle({
   - Give practical operational guidance, trade-offs, decision points, limitations and questions a buyer should ask.
   - Do not give legal, customs, tax or regulatory advice.
   - Use 3-6 descriptive sections with 1-3 substantial paragraphs each. Bullets are optional.
-  - FAQs are optional; include 0-3 only when they add information not already covered.
+  - ${wantsBuyerFaq(attemptBriefs[0])
+    ? "Write 2-3 distinct buyer questions in faq. Address what to compare and what to send or confirm before requesting a quote for the selected service."
+    : "For other buying decisions, include 2-3 useful follow-up questions in faq when supported. For a purely operational guide, an empty array is fine."}
+  - Use questions a customer would actually ask. Give a direct, self-contained answer in 1-3 sentences, based on the brief and explained in the article. Keep relevant units and conditions. Do not copy paragraphs, invent details, or fill gaps with generic advice.
   - Use Canadian context only where supported by the brief. Do not imply nationwide facilities or coverage details.
   - Copy the approved title exactly; it has already been checked against the 90-character limit.
   - Description must be a complete, natural sentence between 70 and 160 characters.
@@ -320,6 +333,10 @@ export async function generateSeoArticle({
       const chosen = briefs.find(brief => brief.id === plan.briefId);
       const result = validateGeneratedArticle(generated, [chosen]);
       const longTail = checkSearchFocus(chosen, result.article);
+      // Flag gaps for editorial review without retrying or blocking publication.
+      if (wantsBuyerFaq(chosen) && new Set(result.article.faq.map(item => item.question.toLowerCase())).size < 2) {
+        logger.warn(`Buyer FAQ review: ${chosen.id} has fewer than two distinct questions.`);
+      }
       logger.log(`Validated service and buyer phrase: ${plan.searchTarget.shortTail} / ${longTail}`);
       result.article.searchIntent = plan.searchIntent;
       validated = result;

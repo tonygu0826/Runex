@@ -11,6 +11,18 @@ type InquiryPath = {
 };
 
 export const inquiryPaths: Record<string, InquiryPath> = {
+  "mapping-inventory-export-fields-another-system-consumes-them": {
+    title: "What should I include in a warehouse quote request?",
+    text: "Send a sample report with dummy item codes, the units per case and how often you need stock updates. Ask whether the storage rate includes that report or if a custom file costs extra.",
+    serviceSlug: "warehousing-fulfillment-canada", query: "warehousing",
+    linkLabel: "warehousing and inventory control in Canada", quoteLabel: "Request a storage quote",
+  },
+  "perfect-order-versus-correct-line-accuracy": {
+    title: "Comparing pick and pack quotes?",
+    text: "Give each 3PL your monthly order count, typical lines per order and units per line. Ask how they report errors and who pays for a replacement shipment if the warehouse ships the wrong item.",
+    serviceSlug: "warehousing-fulfillment-canada", query: "fulfillment",
+    linkLabel: "order fulfillment in Canada", quoteLabel: "Get a pick and pack quote",
+  },
   "comparing-first-pick-quote-flat-per-unit-fee": {
     title: "What should I send for a pick and pack quote?",
     text: "Group a month of orders by item count. Include an example with three units of the same SKU and ask whether the warehouse would bill one pick or three.",

@@ -18,7 +18,7 @@ const topics = {
   warehousing: "outsourced warehousing and storage, or receiving supplier shipments in Canada",
   fulfillment: "Canadian order fulfillment services and pick and pack quotes",
   fba: "Canadian FBA prep quotes and marketplace inventory preparation",
-  crossdock: "cross-docking, container unloading and palletizing, or the warehouse handoff after release",
+  crossdock: "cross-docking (moving freight to an outbound load with little or no storage), container unloading, palletizing or receiving goods after release. Unloading a container alone is not cross-docking",
   transportation: "comparing delivery options and freight quotes in Canada",
 };
 
@@ -34,6 +34,7 @@ export function searchTarget(brief) {
 }
 
 export const searchInstructions = `Use the selected brief's searchTarget throughout. The short-tail topic belongs to the Canadian service page. Use a natural form of its service name in your keyAnswer and in the body. Use Canada or Canadian only as a buyer context. Never copy a keyword list or force a location into a heading.
+Use the terms Canadian and US buyers use when requesting a quote. Describe the actual work in plain English; explain unfamiliar warehouse terms and avoid literal translations or internal process labels.
 The long-tail question is the specific buyer decision to answer. Put its distinguishing terms in the title, answer it directly in the opening and demonstrate the decision in the body using the supplied evidence. Include one specific phrase of at least four space-separated words in keywords using at least two distinguishing terms from that question. Keep that phrase when writing the article. State what a buyer should send, compare, calculate or confirm before choosing a provider. Avoid general service overviews and unsupported claims. Write the answer directly without pasting a search query into a sentence. For comparisons, define what each measure counts. Check the direction of any claimed change using the same inputs and a small hypothetical example. If a change depends on assumptions, make them explicit. The site adds the service and quote links. Do not write links or a sales pitch.`;
 
 const generic = new Set(normalizeWords("could how where there would need needs should send provider canadian canada warehouse warehousing fulfillment fulfilment 3pl logistics service services compare quote"));

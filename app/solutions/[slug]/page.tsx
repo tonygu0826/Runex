@@ -184,7 +184,7 @@ export default async function ServicePage({ params }: PageProps) {
           {relatedInsights.length > 0 && (
             <section className="service-insights" id="operational-insights" aria-labelledby="operational-insights-title">
               <small>RELATED OPERATIONAL INSIGHTS</small>
-              <h2 id="operational-insights-title">Continue researching this workflow</h2>
+              <h2 id="operational-insights-title">Guides for planning your shipment</h2>
               <div>
                 {relatedInsights.map((article) => (
                   <Link href={`/insights/${article.slug}`} key={article.slug}>
@@ -202,7 +202,7 @@ export default async function ServicePage({ params }: PageProps) {
       <section className="related-services" aria-labelledby="related-services-title">
         <div className="related-services-heading">
           <p className="eyebrow"><span /> Connected services</p>
-          <h2 id="related-services-title">Build the rest of the workflow.</h2>
+          <h2 id="related-services-title">Other services you may need</h2>
         </div>
         <div>
           {relatedServices.map((item) => (

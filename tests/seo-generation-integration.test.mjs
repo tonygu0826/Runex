@@ -48,6 +48,19 @@ test("plans first against the real archive, then validates and writes exactly on
   assert.equal(articles[0].briefId, unitPlan.briefId);
   assert.deepEqual(articles.slice(1), archive);
   assert.ok(result.wordCount >= 450 && result.article.qualityGatePassed);
+  assert.ok(!h.logs.some(line => line.includes("Buyer FAQ review")));
+});
+
+test("a provider comparison in an operations slot requests buyer FAQs without retrying a valid draft", async () => {
+  const searchIntent = "How do I compare each, inner-pack and case quantities from two fulfillment providers?";
+  const brief = { ...granularBriefs[0], intent: "operations", readerQuestion: searchIntent };
+  const h = harness([{ ...unitPlan, searchIntent }, unitDraft()], { briefs: [brief] });
+  const { article } = await h.run();
+  assert.match(h.calls[1].messages[1].content, /2-3 distinct buyer questions/);
+  assert.ok(h.logs.some(line => line.includes("Buyer FAQ review")));
+  assert.equal(h.calls.length, 2);
+  assert.equal(h.writes.length, 1);
+  assert.deepEqual(article.faq, []);
 });
 
 test("a rejected buyer plan falls back without reusing the blocked question", async () => {

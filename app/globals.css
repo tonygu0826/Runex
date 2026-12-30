@@ -296,6 +296,7 @@ button, input, textarea, select { font: inherit; }
 .detail-intro { display: grid; grid-template-columns: 1.2fr .8fr; align-items: end; gap: 70px; max-width: 1280px; margin: 0 auto 58px; }
 .detail-intro h2 { max-width: 760px; margin: 0; color: var(--navy); font-size: clamp(40px, 4vw, 62px); line-height: 1.04; letter-spacing: -.045em; }
 .detail-intro > p { margin: 0; color: var(--steel); font-size: 16px; line-height: 1.8; }
+.detail-intro > p a { color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
 .detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 1280px; margin: auto; border: 1px solid var(--line); }
 .detail-card { min-width: 0; overflow-wrap: anywhere; scroll-margin-top: 24px; min-height: 520px; display: flex; flex-direction: column; padding: 40px; background: white; border-right: 1px solid var(--line); }
 .detail-card:last-child { border-right: 0; }

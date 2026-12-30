@@ -36,7 +36,7 @@ export default function SolutionsPage() {
       <section className="page-hero">
         <p className="eyebrow"><span /> Connected logistics services</p>
         <h1>3PL solutions in Canada.</h1>
-        <p>Choose storage and fulfillment for recurring orders, FBA preparation for marketplace shipments or cross-docking for freight ready to move on arrival.</p>
+        <p>Need to store pallets, ship online orders or prepare inventory for Amazon FBA? If the next truck is already booked, ask about cross-docking instead of storage.</p>
       </section>
 
       <section className="detail-section" aria-labelledby="solutions-heading">
@@ -45,7 +45,7 @@ export default function SolutionsPage() {
             <p className="eyebrow dark"><span /> What we handle</p>
             <h2 id="solutions-heading">How do I compare 3PL providers in Canada?</h2>
           </div>
-          <p>Give Runex and other third-party logistics providers in Canada the same inbound volume, peak stock level, typical order and delivery postal codes. Compare charges for receiving, storage, picking, packaging and delivery. If you want one 3PL contract, confirm who books each carrier and who handles a missed pickup.</p>
+          <p>Ask Runex and other third-party logistics providers to quote the same month of shipments. For <Link href="/solutions/warehousing-fulfillment-canada">warehousing and order fulfillment</Link>, compare receiving fees, pallet storage at peak volume, order preparation and delivery to the same postal codes. If you want one 3PL contract, confirm who books each carrier and who handles a missed pickup.</p>
         </div>
         <div className="detail-grid">
           {services.map((service) => (
