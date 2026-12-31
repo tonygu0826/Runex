@@ -22,6 +22,95 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "wholesale-retail-order-mix",
+    "slug": "comparing-3pl-canada-quotes-wholesale-units-dominate",
+    "category": "3PL & Warehousing",
+    "title": "Comparing 3PL Canada Quotes When Wholesale Units Dominate",
+    "description": "Price wholesale case picks and retail unit picks separately against the same order history, then add pallet preparation and appointment work before comparing totals.",
+    "excerpt": "Compare 3PL Canada quotes by pricing wholesale case picks and retail unit picks separately on the same order history, then adding pallet preparation and appointment work.",
+    "keywords": [
+      "wholesale case picks versus retail unit picks",
+      "3PL Canada quote comparison",
+      "pallet preparation and appointment work",
+      "wholesale and retail order mix",
+      "same order history for both quotes"
+    ],
+    "publishedAt": "2027-01-02",
+    "modifiedAt": "2027-01-02",
+    "readTime": "6 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "Price wholesale case picks and retail unit picks separately against the same order history for both 3PL quotes.",
+      "Include the pallet preparation and appointment work for wholesale shipments before combining the two channel totals.",
+      "Recalculate the comparison with a different mix of wholesale and retail orders while keeping total units constant."
+    ],
+    "sources": [],
+    "keyAnswer": "Ask each provider quoting 3PL services in Canada to price wholesale case picks and retail unit picks separately against the same order history, then add the pallet preparation and appointment work wholesale shipments require before combining the two channel totals. Recalculate with a different wholesale and retail mix while keeping total units constant to see how sensitive the comparison is.",
+    "sections": [
+      {
+        "heading": "Why a unit-heavy, shipment-light order mix distorts a single blended rate",
+        "paragraphs": [
+          "Third-party logistics services in Canada cover the warehouse work behind your orders: receiving stock, storing it, picking it for each order, preparing it for shipment and coordinating the handoff to a carrier. When wholesale orders account for most units but only a small share of shipments, a single blended rate per order or per unit can hide very different work. A wholesale shipment may involve picking full cases, building and wrapping pallets, and coordinating a delivery appointment, while a retail order may involve picking individual units and packing them for parcel dispatch. If a provider quotes one blended figure, you cannot see how much of the total comes from each type of work, and a small change in the wholesale share can move the total in ways the blended rate does not show.",
+          "The distortion works in both directions. A blended rate that looks low on a unit basis may be built on assumptions about how many wholesale shipments there are, how many cases are picked per shipment, and how much pallet preparation and appointment time each one takes. Because wholesale units are concentrated in fewer shipments, the per-unit cost of that shipment-level work can be high even when the unit count is large. Comparing quotes on a single blended number makes it hard to tell whether a provider is pricing the wholesale work cheaply or simply spreading it across more units."
+        ]
+      },
+      {
+        "heading": "Splitting the order history into wholesale case picks and retail unit picks for each quote",
+        "paragraphs": [
+          "The practical fix is to give every provider the same order history and ask for two separate price lines: one for wholesale case picks and one for retail unit picks. A case pick is the work of selecting a full case or carton of a product for a wholesale order; a unit pick is selecting an individual item for a retail order. Each line should state the quantity basis the provider is pricing, such as cases picked for wholesale and units picked for retail, so the two quotes can be compared on identical counts.",
+          "Ask each provider to show the pick charge, any order-level or shipment-level charge, and any minimum that applies to each channel. If one provider prices wholesale by the case and another by the pallet, ask both to restate the same order history in a common unit so the comparison is like for like. Keep the retail and wholesale lines separate in the quote document rather than accepting a single blended figure, because the split is what lets you see where the two providers actually differ."
+        ],
+        "bullets": [
+          "Confirm the count of wholesale case picks and retail unit picks used in each quote.",
+          "Ask how each provider treats a wholesale order that includes both full cases and loose units.",
+          "Request that order-level charges be shown separately for each channel."
+        ]
+      },
+      {
+        "heading": "Adding pallet preparation and appointment work before totalling the two channels",
+        "paragraphs": [
+          "Wholesale shipments usually carry work that retail parcel orders do not: building a stable pallet, wrapping or labelling it, and arranging or confirming a delivery appointment with the receiving location. Pallet preparation includes assembling cases onto a pallet and securing the load; appointment work includes scheduling and confirming the delivery window with the receiver. These tasks are often priced separately from picking, so a quote that stops at the pick charge can understate the wholesale channel.",
+          "Before adding the two channel totals together, ask each provider to price the pallet preparation and appointment work for the wholesale shipments in the same order history. State how many pallets and how many appointments the history implies, or ask the provider to state its assumption. If one provider includes pallet preparation in its case-pick rate and another lists it separately, restate both so the same tasks are inside the total. Only then combine the wholesale total and the retail total into one comparison figure."
+        ]
+      },
+      {
+        "heading": "Testing the comparison with a different wholesale and retail mix at the same total units",
+        "paragraphs": [
+          "A quote comparison built on one order history is a snapshot. To see how sensitive the comparison is, recalculate both providers' quotes with a different mix of wholesale and retail orders while keeping total units constant. For example, if the original history has 10,000 units split 8,000 wholesale and 2,000 retail, test a split of 6,000 wholesale and 4,000 retail. The total units stay the same, but the number of wholesale shipments, case picks, pallets and appointments changes, and so does the retail pick count.",
+          "Use the providers' stated rates to recalculate each channel total under the new mix, and compare the revised totals. If the ranking of the two providers changes when the mix shifts, the original comparison depended on the assumed mix rather than on a clear cost difference. Ask each provider to confirm which rates are fixed and which are assumptions, and note any minimum charges that would apply under the new mix. This test does not predict future volume; it shows which quote is more exposed to a change in channel mix."
+        ]
+      },
+      {
+        "heading": "What to send each provider so both quotes use the same order history",
+        "paragraphs": [
+          "Send every provider the same order history file and a short note explaining how it is split. The file should identify each order as wholesale or retail, show the units and cases on each line, and state the total units for each channel. Include the number of wholesale shipments and the pallet and appointment count you expect, or ask the provider to state its assumption if you cannot supply it. Ask each provider to return the quote in the same two-channel format so the totals can be compared directly.",
+          "Before requesting the quote, confirm with each provider how it counts a case pick when a wholesale order contains mixed cases, whether retail unit picks include any pack-level handling, and how pallet preparation and appointment work are charged. Ask what information is missing from your file that would change the price. Keeping the order history and the assumptions identical across providers is what makes the final comparison meaningful."
+        ],
+        "bullets": [
+          "Order history file with wholesale and retail orders identified.",
+          "Unit and case counts for each channel, plus total units.",
+          "Expected number of wholesale shipments, pallets and delivery appointments.",
+          "A request for separate wholesale and retail price lines and stated assumptions."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Should I ask for one blended rate or separate wholesale and retail prices?",
+        "answer": "Ask for separate prices for wholesale case picks and retail unit picks against the same order history, then add pallet preparation and appointment work before combining the two channel totals. A blended rate hides how much of the cost comes from the unit-heavy wholesale work."
+      },
+      {
+        "question": "What wholesale work should be included before comparing totals?",
+        "answer": "Include pallet preparation and delivery appointment work for the wholesale shipments in the order history, because these tasks are often priced separately from picking. Ask each provider to state whether these tasks are inside its case-pick rate or listed as separate charges."
+      },
+      {
+        "question": "How do I test whether the comparison depends on my current order mix?",
+        "answer": "Recalculate both quotes with a different split of wholesale and retail orders while keeping total units constant, using each provider's stated rates. If the ranking changes, the original comparison was sensitive to the assumed mix rather than showing a clear cost difference."
+      }
+    ],
+    "searchIntent": "How should I compare Canadian 3PL quotes when wholesale orders account for most units but few shipments?"
+  },
+  {
     "briefId": "warehouse-location-parcel-spend",
     "slug": "higher-storage-fees-parcel-delivery-cost",
     "category": "3PL & Warehousing",
