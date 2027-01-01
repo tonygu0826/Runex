@@ -22,6 +22,77 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    "briefId": "poly-bag-fit-trial",
+    "slug": "poly-bag-fit-tests-ordering-fba-prep-materials",
+    "category": "FBA & E-commerce",
+    "title": "Poly Bag Fit Tests Before Ordering FBA Prep Materials",
+    "description": "Trial the proposed poly bag on the largest packed unit in each size group, check label readability after handling, and compare with current prep instructions.",
+    "excerpt": "Before ordering poly bags for a batch, trial the bag on the largest packed unit in each size group, check the label stays flat and readable, and compare with current prep instructions.",
+    "keywords": [
+      "poly bag fit test",
+      "Amazon FBA prep in Canada",
+      "largest packed unit per size group",
+      "label readability after bagging",
+      "current prep instructions comparison"
+    ],
+    "publishedAt": "2027-01-03",
+    "modifiedAt": "2027-01-03",
+    "readTime": "4 min read",
+    "qualityGatePassed": true,
+    "operationalBasis": [
+      "Trial the proposed poly bag on the largest packed product in each size group and check whether it closes without distorting the unit.",
+      "Test whether the intended label stays flat and readable after bagging and handling the sample.",
+      "Compare the sample with the seller's current prep instructions before ordering bags for the full batch."
+    ],
+    "sources": [],
+    "keyAnswer": "Before ordering poly bags for a batch, trial the proposed bag on the largest packed product in each size group and check that it closes without distorting the unit. Then confirm the intended label stays flat and readable after bagging and handling, and compare the sample with your current prep instructions before buying bags for the full batch; this is the same check Amazon FBA prep in Canada should run before materials are ordered.",
+    "sections": [
+      {
+        "heading": "Why the largest packed unit in each size group sets the bag size",
+        "paragraphs": [
+          "When you order poly bags for an FBA batch, the bag has to fit every unit in a size group, not just the typical one. The largest packed product in each size group is the limiting case: if the bag closes around that unit without distortion, it will generally fit the smaller units in the same group. Testing only a mid-sized or average unit can hide a tight fit that appears later when the largest units are packed.",
+          "Start by identifying the largest packed unit in each size group you plan to send. Pack it as it will be prepared, then try the proposed bag. The bag should close without stretching the unit out of shape or leaving the product exposed. If the bag is too small, the unit may bulge, the closure may not hold, or the label may sit unevenly. If it is too large, the bag may be loose and the label may shift during handling. The trial tells you which side of that trade-off you are on before you commit to a full order."
+        ]
+      },
+      {
+        "heading": "Checking closure without distorting the unit",
+        "paragraphs": [
+          "A poly bag that closes is not automatically a good fit. Close the bag on the largest packed unit and look at the product inside: the unit should keep its shape, and the bag should not pull tight across corners or edges. Check that the closure can be made consistently, not just once with extra care. If the bag requires stretching or the closure sits under tension, the same problem will repeat across the batch.",
+          "Also consider how the bag will be handled after closure. A bag that fits loosely may allow the product to move inside, while a bag that fits tightly may be harder to close without distortion. The trial should reflect the handling the bagged unit will receive before it reaches the marketplace. If the closure or fit looks marginal on the largest unit, test a different bag size or confirm with your prep provider before ordering for the full batch."
+        ]
+      },
+      {
+        "heading": "Testing label flatness and readability after handling",
+        "paragraphs": [
+          "The label is part of the prep, so test it on the bagged sample rather than on the bare product. Apply the intended label to the bagged unit, then handle the sample as it would be handled during packing and staging. Check that the label stays flat and readable: no wrinkles, no curling at the edges, and no part of the label hidden by the bag or the product. A label that reads clearly on a flat surface can become unreadable once the bag is closed and the unit is moved.",
+          "Readability matters because the label is what identifies the unit later. If the bag material or fit causes the label to lift or crease, the issue will repeat across the batch. Test with the actual label you plan to use, not a placeholder, and check it after handling rather than immediately after application. If the label does not stay flat, the bag size or label placement may need to change before you order materials for the full batch."
+        ]
+      },
+      {
+        "heading": "Comparing the sample with current prep instructions before the full order",
+        "paragraphs": [
+          "Before you order bags for the full batch, compare the bagged sample with your current prep instructions. The instructions are the reference for how the unit should be prepared, and the sample should match them. Check the bag type, closure, label placement, and any other prep steps named in the instructions. If the sample differs from the instructions, resolve the difference before ordering, because the full batch will follow the sample you approve.",
+          "This comparison also catches changes that may have occurred since the last batch. If the prep instructions have been updated, the bag that worked before may no longer be the right choice. Confirm that the proposed bag and the sample prep still align with the current instructions. If anything is unclear or conflicting, ask before ordering. The goal is to order bags that fit the largest unit, keep the label readable, and match the instructions the batch will be prepared under."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "question": "Do I need to test every size in a size group?",
+        "answer": "Test the largest packed unit in each size group. If the bag fits that unit without distortion and the label stays readable, the smaller units in the same group are generally covered by the same trial."
+      },
+      {
+        "question": "What if the label stays flat on the sample but curls after handling?",
+        "answer": "Treat that as a failed trial for that bag and label combination. Check whether the bag size, label placement, or label material needs to change, and retest the sample before ordering for the full batch."
+      },
+      {
+        "question": "Can I order bags for the full batch once the largest unit fits?",
+        "answer": "Only after the sample also keeps the label flat and readable after handling and matches your current prep instructions. If either check fails, resolve it before placing the full order."
+      }
+    ],
+    "searchIntent": "What should I test before buying poly bags for a batch of FBA products?"
+  },
+  {
     "briefId": "wholesale-retail-order-mix",
     "slug": "comparing-3pl-canada-quotes-wholesale-units-dominate",
     "category": "3PL & Warehousing",
